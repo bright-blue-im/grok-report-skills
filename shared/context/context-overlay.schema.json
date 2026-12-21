@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bright-blue-im/grok-report-skills/shared/context/context-overlay.schema.json",
+  "title": "Context & Event Overlay",
+  "description": "Weather, school-holiday bands and verified event light-beams that a time-series report graph can draw over its data. Produced by scripts/fetch-context.mjs and stored under the 'contextOverlay' key of a graph's data JSON.",
+  "type": "object",
+  "required": ["start", "end"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1, "default": 1 },
+    "region": { "type": "string", "description": "Human label for the weather/holiday region, e.g. 'London'." },
+    "start": { "$ref": "#/$defs/date" },
+    "end": { "$ref": "#/$defs/date" },
+    "timezone": { "type": "string", "description": "IANA timezone used for daily aggregation, e.g. 'Europe/London'." },
+    "isSample": { "type": "boolean", "description": "true when the overlay contains illustrative sample values rather than fetched data." },
+    "weather": {
+      "type": "object",
+      "required": ["granularity", "points"],
+      "properties": {
+        "granularity": { "enum": ["daily", "hourly"] },
+        "unitTemp": { "type": "string", "default": "°C" },
+        "unitPrecip": { "type": "string", "default": "mm" },
+        "source": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date"],
+            "properties": {
+              "date": { "$ref": "#/$defs/date" },
+              "hour": { "type": "integer", "minimum": 0, "maximum": 23 },
+              "time": { "type": "string", "description": "Local ISO time for hourly points, e.g. 2026-06-26T14:00." },
+              "tempMax": { "type": ["number", "null"] },
+              "tempMin": { "type": ["number", "null"] },
+              "tempMean": { "type": ["number", "null"] },
+              "temp": { "type": ["number", "null"], "description": "Hourly temperature." },
+              "precipMm": { "type": ["number", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "bands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "start", "end"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "kind": { "enum": ["school_holiday", "half_term", "travel_period", "other"] },
+          "region": { "type": "string" },
+          "start": { "$ref": "#/$defs/date" },
+          "end": { "$ref": "#/$defs/date" },
+          "color": { "type": "string" },
+          "source": { "type": "string" },
+          "sourceUrl": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "category"],
+        "properties": {
+          "id": { "type": "string" },
+          "date": { "$ref": "#/$defs/date" },
+          "endDate": { "$ref": "#/$defs/date" },
+          "hour": { "type": "integer", "minimum": 0, "maximum": 23, "description": "For hourly graphs such as fleet-replay-map." },
+          "at": { "type": "number", "description": "Optional fractional position (0..1 or point index) when the graph maps by index." },
+          "label": { "type": "string" },
+          "category": { "enum": ["weather", "holiday", "travel_delay", "major_event", "other"] },
+          "liftPct": { "type": "number" },
+          "liftLabel": { "type": "string", "description": "Display text for the callout pill, e.g. '+34%' or 'Airports +46%'." },
+          "color": { "type": "string" },
+          "note": { "type": "string" },
+          "source": { "type": "string" },
+          "sourceUrl": { "type": "string" }
+        },
+        "anyOf": [{ "required": ["date"] }, { "required": ["hour"] }, { "required": ["at"] }]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "license": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}

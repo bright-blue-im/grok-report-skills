@@ -41,6 +41,7 @@
   </div>
 
   <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script src="../../shared/runtime/context-overlay.js"></script>
   <script>
     (async function () {
       const data = await GrokReport.loadData("./sample-data.json");
@@ -105,60 +106,63 @@
       el("path", { d: areaD, fill: "url(#cb-area)" }, lineGroup);
       el("path", { d: lineD, fill: "none", stroke: "#38bdf8", "stroke-width": "2.8" }, lineGroup);
 
-      // Weather Strip (bottom thermal ribbon)
-      const stripY = 398, stripH = 26;
-      const stripTitle = el("text", { x: padL, y: stripY - 8, fill: "#94a3b8", "font-size": "11", "font-weight": "600" });
-      stripTitle.textContent = "UK MEAN MAX TEMP STRIP (°C) — Cool 6°C → Heatwave 36°C";
+      // Context & Event Overlay: school-holiday bands, event light-beams, weather ribbon.
+      // Uses data.contextOverlay when present; otherwise falls back to the graph's own
+      // point temperatures and index-based events.
+      const year = Number((String(data.dateRange).match(/\b(20\d\d)\b/) || [])[1]) || 2026;
+      const anchors = pts.map((p, i) => ({
+        date: p.date || GrokContextOverlay.parseLabelDate(p.d, year),
+        x: xAt(i)
+      })).filter((a) => a.date);
+      const xOfDateRaw = GrokContextOverlay.scaleFromAnchors(anchors);
+      const xOfDate = (iso) => Math.max(padL, Math.min(padL + W, xOfDateRaw(iso)));
 
-      function tempColor(t) {
-        if (t >= 30) return "#fb7185";
-        if (t >= 23) return "#fb923c";
-        if (t >= 18) return "#fbbf24";
-        if (t >= 13) return "#34d399";
-        if (t >= 9)  return "#38bdf8";
-        return "#3b82f6";
+      let overlayData = data.contextOverlay;
+      if (!overlayData) {
+        overlayData = {
+          weather: { granularity: "daily", points: pts.map((p, i) => ({ date: anchors[i] && anchors[i].date, tempMax: p.temp })) },
+          bands: [],
+          events: (data.events || []).map((ev) => ({ at: ev.idx, label: ev.label, liftLabel: ev.lift, color: ev.color, category: "other" }))
+        };
       }
-
-      const cellW = W / pts.length;
-      const weatherCells = pts.map((p, i) => {
-        const rect = el("rect", {
-          x: (padL + i * cellW + 1).toFixed(1),
+      const stripY = 398, stripH = 26;
+      const overlay = GrokContextOverlay.create(svg, overlayData, {
+        xOfDate,
+        xOfAt: (i) => xAt(i),
+        plot: { left: padL, right: padL + W, top: topY - 10, bottom: botY },
+        pillTop: 6,
+        bandTagsInside: true,
+        bandTagY: topY - 10,
+        beamTop: 50,
+        beamDots: true,
+        yOfDate: (ev) => {
+          const dt = ev.date;
+          if (!dt) return typeof ev.at === "number" ? yAt(pts[Math.round(ev.at)].u) : null;
+          // interpolate series value at the event date
+          const t = GrokContextOverlay.dayNum(dt);
+          const a = anchors.map((q, i) => ({ t: GrokContextOverlay.dayNum(q.date), u: pts[i].u }));
+          if (t <= a[0].t) return yAt(a[0].u);
+          for (let i = 0; i < a.length - 1; i++) {
+            if (t >= a[i].t && t <= a[i + 1].t) {
+              const f = (t - a[i].t) / ((a[i + 1].t - a[i].t) || 1);
+              return yAt(a[i].u + (a[i + 1].u - a[i].u) * f);
+            }
+          }
+          return yAt(a[a.length - 1].u);
+        },
+        weather: {
           y: stripY,
-          width: Math.max(4, cellW - 2.5).toFixed(1),
           height: stripH,
-          rx: 4,
-          fill: tempColor(p.temp),
-          opacity: "0"
-        });
-        return { rect, i };
+          title: (overlayData.region ? overlayData.region.toUpperCase() + " " : "") + "DAILY MAX TEMP STRIP (°C)" + (overlayData.weather && overlayData.weather.source ? " · Open-Meteo" : "") + " — blue = cool, red = heatwave · blue ticks = rain"
+        }
       });
 
       // Month labels below weather strip
       for (let m = 0; m < 12; m++) {
         const mx = padL + ((m + 0.5) / 12) * W;
-        const ml = el("text", { x: mx, y: stripY + stripH + 20, "text-anchor": "middle", fill: "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" });
+        const ml = el("text", { x: mx, y: stripY + stripH + 24, "text-anchor": "middle", fill: "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" });
         ml.textContent = data.months[m];
       }
-
-      // Event Light-Beams & Lift Callouts
-      const beams = data.events.map((ev) => {
-        const bx = xAt(ev.idx);
-        const by = yAt(pts[ev.idx].u);
-        const g = el("g", { opacity: "0" });
-        el("rect", { x: bx - 12, y: topY - 10, width: 24, height: botY - topY + 10, fill: ev.color, opacity: "0.10" }, g);
-        el("line", { x1: bx, y1: topY - 10, x2: bx, y2: botY, stroke: ev.color, "stroke-width": "1.6", "stroke-dasharray": "3 3" }, g);
-        el("circle", { cx: bx, cy: by, r: 6, fill: "#070b14", stroke: ev.color, "stroke-width": "2.6" }, g);
-
-        const pillW = 136;
-        const px = Math.max(padL, Math.min(padL + W - pillW, bx - pillW / 2));
-        el("rect", { x: px, y: 6, width: pillW, height: 42, rx: 9, fill: "#0f172a", stroke: ev.color, "stroke-width": "1.2" }, g);
-        const t1 = el("text", { x: px + pillW / 2, y: 23, "text-anchor": "middle", fill: "#f8fafc", "font-size": "11.5", "font-weight": "700" }, g);
-        t1.textContent = ev.label;
-        const t2 = el("text", { x: px + pillW / 2, y: 39, "text-anchor": "middle", fill: ev.color, "font-size": "12", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
-        t2.textContent = ev.lift;
-
-        return { bx, g };
-      });
 
       const leadDot = el("circle", { cx: padL, cy: yAt(pts[0].u), r: 5, fill: "#f8fafc", stroke: "#38bdf8", "stroke-width": "2.5" });
 
@@ -178,15 +182,7 @@
           leadDot.setAttribute("cy", yAt(interpU).toFixed(1));
           leadDot.setAttribute("opacity", t > 0.98 ? "0" : "1");
 
-          weatherCells.forEach(({ rect, i }) => {
-            const p = GrokReport.clamp01((et * pts.length - i) / 2.2);
-            rect.setAttribute("opacity", (p * 0.9).toFixed(3));
-          });
-
-          beams.forEach(({ bx, g }) => {
-            const p = GrokReport.clamp01((curX - bx + 16) / 36);
-            g.setAttribute("opacity", p.toFixed(3));
-          });
+          overlay.setReveal(t >= 0.999 ? Infinity : curX);
         }
       });
     })();

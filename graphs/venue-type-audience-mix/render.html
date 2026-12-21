@@ -55,6 +55,7 @@
   </div>
 
   <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script src="../../shared/runtime/context-overlay.js"></script>
   <script>
     (async function () {
       const data = await GrokReport.loadData("./sample-data.json");
@@ -164,27 +165,24 @@
       // Leading vertical scanline
       const scanLine = el("line", { x1: padL, y1: topY - 6, x2: padL, y2: botY, stroke: "#f8fafc", "stroke-width": "1.5", "stroke-opacity": "0.55" });
 
-      // Event Light-Beams
-      const beams = data.events.map((ev) => {
-        const bx = xAt(ev.idx);
-        const g = el("g", { opacity: "0" });
-        const beamGrad = el("linearGradient", { id: "beam-" + ev.idx, x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-        el("stop", { offset: "0%", "stop-color": ev.color, "stop-opacity": "0.9" }, beamGrad);
-        el("stop", { offset: "100%", "stop-color": ev.color, "stop-opacity": "0.05" }, beamGrad);
-
-        el("rect", { x: bx - 10, y: topY - 12, width: 20, height: botY - topY + 12, fill: "url(#beam-" + ev.idx + ")", opacity: "0.22" }, g);
-        el("line", { x1: bx, y1: topY - 12, x2: bx, y2: botY, stroke: ev.color, "stroke-width": "1.6", "stroke-dasharray": "3 3" }, g);
-
-        // Pill at top
-        const pillW = 148;
-        const px = Math.max(padL, Math.min(1180 - padR - pillW, bx - pillW / 2));
-        el("rect", { x: px, y: 6, width: pillW, height: 42, rx: 9, fill: "#0f172a", stroke: ev.color, "stroke-width": "1.2" }, g);
-        const t1 = el("text", { x: px + pillW / 2, y: 23, "text-anchor": "middle", fill: "#f8fafc", "font-size": "11.5", "font-weight": "700" }, g);
-        t1.textContent = ev.label;
-        const t2 = el("text", { x: px + pillW / 2, y: 39, "text-anchor": "middle", fill: ev.color, "font-size": "11", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
-        t2.textContent = ev.delta;
-
-        return { ev, bx, g };
+      // Context & Event Overlay (shared/runtime/context-overlay.js):
+      // school-holiday bands + category-coloured event light-beams with lift pills.
+      const year = Number((String(data.dateRange).match(/\b(20\d\d)\b/) || [])[1]) || 2026;
+      const anchors = pts.map((p, i) => ({ date: p.date || GrokContextOverlay.parseLabelDate(p.label, year), x: xAt(i) })).filter((a) => a.date);
+      const xOfDateRaw = GrokContextOverlay.scaleFromAnchors(anchors);
+      const overlayData = data.contextOverlay || {
+        bands: [],
+        events: (data.events || []).map((ev) => ({ at: ev.idx, label: ev.label, liftLabel: ev.delta, color: ev.color, category: "other" }))
+      };
+      const overlay = GrokContextOverlay.create(svg, overlayData, {
+        xOfDate: (iso) => Math.max(padL, Math.min(padL + W, xOfDateRaw(iso))),
+        xOfAt: (i) => xAt(i),
+        plot: { left: padL, right: 1180 - padR, top: topY - 12, bottom: botY },
+        pillTop: 6,
+        beamTop: topY - 12,
+        bandTagsInside: true,
+        bandTagY: botY - 20,
+        weather: null
       });
 
       GrokReport.initGraph({
@@ -209,11 +207,8 @@
           kpiVals.airports.textContent = ((sa / tot) * 100).toFixed(1) + "%";
           kpiVals.campuses.textContent = ((sc / tot) * 100).toFixed(1) + "%";
 
-          // Reveal event light-beams as scanline passes them
-          beams.forEach(({ bx, g }) => {
-            const p = GrokReport.clamp01((curX - bx + 18) / 40);
-            g.setAttribute("opacity", p.toFixed(3));
-          });
+          // Reveal bands + event light-beams as the scanline passes them
+          overlay.setReveal(t >= 0.999 ? Infinity : curX, 40);
         }
       });
     })();

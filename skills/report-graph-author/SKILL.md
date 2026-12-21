@@ -33,3 +33,24 @@ Add a new self-contained, deterministic animated visualization to `graphs/<graph
    - Zero overlapping labels or clipped numbers
    - Strong dark-mode contrast and clean typography (max 2–3 fonts)
    - `preview.gif` is smooth and under 800 KB.
+
+## Adding the Context & Event Overlay (time-series graphs)
+
+Any graph with a date or hour axis can reuse the shared overlay instead of drawing its own bands, beams and weather strip:
+
+1. Include `<script src="../../shared/runtime/context-overlay.js"></script>` after `graph-runtime.js`.
+2. Put a `contextOverlay` block in the data JSON (schema: `shared/context/context-overlay.schema.json`). Generate real context with `node scripts/fetch-context.mjs --start ... --end ... --region ...`.
+3. Give each time point an ISO `date` (or `hour`), build a date → x scale with `GrokContextOverlay.scaleFromAnchors([{ date, x }])`, then call:
+   ```js
+   const overlay = GrokContextOverlay.create(svg, data.contextOverlay, {
+     xOfDate,                                  // or xOfHour for hourly graphs
+     plot: { left, right, top, bottom },
+     pillTop: 6,                               // y of the event callout pills
+     bandTagsInside: true, bandTagY: ...,      // where band tags sit
+     beamDots: true, yOfDate: (ev) => ...,     // optional dot on the series
+     weather: { y, height, title }             // optional weather ribbon
+   });
+   // inside render(t): overlay.setReveal(currentScanX)  (Infinity = final frame)
+   ```
+4. The overlay draws shaded school-holiday bands with tags, category-coloured light-beams (`weather`, `holiday`, `travel_delay`, `major_event`) with lift pills, and a temperature/rain ribbon. It lays pills out without overlap and shows the final state for `?static=1` and print.
+5. Re-render and inspect the preview and PDF as usual.

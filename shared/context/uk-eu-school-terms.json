@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "description": "Reference school-term windows for UK nations and France (Zones A/B/C), 2025–2027. Dates are the days pupils are off school (weekends inside a break are included). School term dates vary by council, academy and school, and schools add inset days, so treat these as reference windows, not exact dates for every school.",
+  "coverage": {
+    "start": "2025-01-01",
+    "end": "2027-12-31",
+    "note": "Bands that begin in late December 2024 are included because they run into January 2025. Summer 2027 end dates for France assume schools return at the start of September."
+  },
+  "compiledOn": "2026-12-21",
+  "regions": {
+    "england-wales": {
+      "label": "England & Wales (Manchester City Council reference)",
+      "sources": [
+        {
+          "name": "Lancashire Evening Post — North West school holidays 2025 (Manchester City Council section)",
+          "url": "https://www.lep.co.uk/education/north-west-england-school-holidays-2025-full-list-term-dates-february-half-term-easter-4924015"
+        },
+        {
+          "name": "UK School Holidays — Manchester 2025/26 and 2026/27",
+          "url": "https://ukschoolholidays.co.uk/england-school-holidays/manchester/"
+        },
+        {
+          "name": "Day Out With The Kids — Manchester 2026/27 (checked against Manchester City Council)",
+          "url": "https://www.dayoutwiththekids.co.uk/hub/school-holidays/england/manchester"
+        }
+      ],
+      "bands": [
+        {
+          "label": "February half term",
+          "kind": "half_term",
+          "start": "2025-02-17",
+          "end": "2025-02-21"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2025-04-07",
+          "end": "2025-04-21"
+        },
+        {
+          "label": "May half term",
+          "kind": "half_term",
+          "start": "2025-05-26",
+          "end": "2025-05-30"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2025-07-23",
+          "end": "2025-08-31"
+        },
+        {
+          "label": "October half term",
+          "kind": "half_term",
+          "start": "2025-10-27",
+          "end": "2025-10-31"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2025-12-20",
+          "end": "2026-01-04"
+        },
+        {
+          "label": "February half term",
+          "kind": "half_term",
+          "start": "2026-02-16",
+          "end": "2026-02-20"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2026-03-30",
+          "end": "2026-04-10"
+        },
+        {
+          "label": "May half term",
+          "kind": "half_term",
+          "start": "2026-05-25",
+          "end": "2026-05-29"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2026-07-22",
+          "end": "2026-08-31"
+        },
+        {
+          "label": "October half term",
+          "kind": "half_term",
+          "start": "2026-10-26",
+          "end": "2026-10-30"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2026-12-21",
+          "end": "2027-01-01"
+        },
+        {
+          "label": "February half term",
+          "kind": "half_term",
+          "start": "2027-02-15",
+          "end": "2027-02-19"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2027-04-05",
+          "end": "2027-04-16"
+        },
+        {
+          "label": "May half term",
+          "kind": "half_term",
+          "start": "2027-05-31",
+          "end": "2027-06-04"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2027-07-23",
+          "end": "2027-08-31"
+        }
+      ]
+    },
+    "scotland": {
+      "label": "Scotland (Glasgow City Council reference)",
+      "sources": [
+        {
+          "name": "GlasgowWorld — Glasgow school holidays 2024/25",
+          "url": "https://www.glasgowworld.com/news/glasgow-school-holidays-20242025-all-of-this-years-school-holiday-dates-in-glasgow-4689799"
+        },
+        {
+          "name": "UK School Holidays — Glasgow 2025/26 and 2026/27",
+          "url": "https://ukschoolholidays.co.uk/scotland-school-holidays/glasgow/"
+        },
+        {
+          "name": "Day Out With The Kids — Glasgow 2026/27 (checked against Glasgow City Council)",
+          "url": "https://www.dayoutwiththekids.co.uk/hub/school-holidays/scotland/glasgow"
+        }
+      ],
+      "bands": [
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2024-12-23",
+          "end": "2025-01-03"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2025-02-17",
+          "end": "2025-02-18"
+        },
+        {
+          "label": "Spring (Easter) break",
+          "kind": "school_holiday",
+          "start": "2025-04-07",
+          "end": "2025-04-21"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2025-06-26",
+          "end": "2025-08-13"
+        },
+        {
+          "label": "October week",
+          "kind": "half_term",
+          "start": "2025-10-13",
+          "end": "2025-10-17"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2025-12-20",
+          "end": "2026-01-04"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2026-02-16",
+          "end": "2026-02-17"
+        },
+        {
+          "label": "Spring (Easter) break",
+          "kind": "school_holiday",
+          "start": "2026-04-03",
+          "end": "2026-04-17"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2026-06-26",
+          "end": "2026-08-11"
+        },
+        {
+          "label": "October week",
+          "kind": "half_term",
+          "start": "2026-10-12",
+          "end": "2026-10-16"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2026-12-21",
+          "end": "2027-01-04"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2027-02-15",
+          "end": "2027-02-16"
+        },
+        {
+          "label": "Easter holiday",
+          "kind": "school_holiday",
+          "start": "2027-04-05",
+          "end": "2027-04-16"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2027-06-28",
+          "end": "2027-08-17"
+        }
+      ]
+    },
+    "northern-ireland": {
+      "label": "Northern Ireland (Department of Education NI)",
+      "sources": [
+        {
+          "name": "Department of Education NI — School holidays",
+          "url": "https://www.education-ni.gov.uk/articles/school-holidays"
+        }
+      ],
+      "bands": [
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2024-12-23",
+          "end": "2025-01-02"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2025-02-13",
+          "end": "2025-02-14"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2025-04-17",
+          "end": "2025-04-25"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2025-07-01",
+          "end": "2025-08-31"
+        },
+        {
+          "label": "October half term",
+          "kind": "half_term",
+          "start": "2025-10-30",
+          "end": "2025-10-31"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2025-12-22",
+          "end": "2026-01-02"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2026-02-12",
+          "end": "2026-02-13"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2026-04-02",
+          "end": "2026-04-10"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2026-07-01",
+          "end": "2026-08-31"
+        },
+        {
+          "label": "October half term",
+          "kind": "half_term",
+          "start": "2026-10-29",
+          "end": "2026-10-30"
+        },
+        {
+          "label": "Christmas holidays",
+          "kind": "school_holiday",
+          "start": "2026-12-21",
+          "end": "2027-01-01"
+        },
+        {
+          "label": "February mid-term break",
+          "kind": "half_term",
+          "start": "2027-02-11",
+          "end": "2027-02-12"
+        },
+        {
+          "label": "Easter holidays",
+          "kind": "school_holiday",
+          "start": "2027-03-25",
+          "end": "2027-04-02"
+        },
+        {
+          "label": "Summer holidays",
+          "kind": "school_holiday",
+          "start": "2027-07-01",
+          "end": "2027-08-31"
+        }
+      ]
+    },
+    "france-a": {
+      "label": "France métropole — Zone A",
+      "sources": [
+        {
+          "name": "calendrier.pro — Vacances scolaires 2024-2025 and 2025-2026",
+          "url": "https://www.calendrier.pro/vacances-scolaires-annee-2025"
+        },
+        {
+          "name": "Service-Public.fr — Vacances scolaires 2026-2027",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18563"
+        }
+      ],
+      "bands": [
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2024-12-21",
+          "end": "2025-01-05"
+        },
+        {
+          "label": "Vacances d'hiver (Zone A)",
+          "kind": "school_holiday",
+          "start": "2025-02-22",
+          "end": "2025-03-09"
+        },
+        {
+          "label": "Vacances de printemps (Zone A)",
+          "kind": "school_holiday",
+          "start": "2025-04-19",
+          "end": "2025-05-04"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2025-05-29",
+          "end": "2025-06-01"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2025-07-05",
+          "end": "2025-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2025-10-18",
+          "end": "2025-11-02"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2025-12-20",
+          "end": "2026-01-04"
+        },
+        {
+          "label": "Vacances d'hiver (Zone A)",
+          "kind": "school_holiday",
+          "start": "2026-02-07",
+          "end": "2026-02-22"
+        },
+        {
+          "label": "Vacances de printemps (Zone A)",
+          "kind": "school_holiday",
+          "start": "2026-04-04",
+          "end": "2026-04-19"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2026-05-14",
+          "end": "2026-05-17"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2026-07-04",
+          "end": "2026-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2026-10-17",
+          "end": "2026-11-01"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2026-12-19",
+          "end": "2027-01-03"
+        },
+        {
+          "label": "Vacances d'hiver (Zone A)",
+          "kind": "school_holiday",
+          "start": "2027-02-13",
+          "end": "2027-02-28"
+        },
+        {
+          "label": "Vacances de printemps (Zone A)",
+          "kind": "school_holiday",
+          "start": "2027-04-10",
+          "end": "2027-04-25"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2027-07-03",
+          "end": "2027-08-31"
+        }
+      ]
+    },
+    "france-b": {
+      "label": "France métropole — Zone B",
+      "sources": [
+        {
+          "name": "calendrier.pro — Vacances scolaires 2024-2025 and 2025-2026",
+          "url": "https://www.calendrier.pro/vacances-scolaires-annee-2025"
+        },
+        {
+          "name": "Service-Public.fr — Vacances scolaires 2026-2027",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18563"
+        }
+      ],
+      "bands": [
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2024-12-21",
+          "end": "2025-01-05"
+        },
+        {
+          "label": "Vacances d'hiver (Zone B)",
+          "kind": "school_holiday",
+          "start": "2025-02-08",
+          "end": "2025-02-23"
+        },
+        {
+          "label": "Vacances de printemps (Zone B)",
+          "kind": "school_holiday",
+          "start": "2025-04-05",
+          "end": "2025-04-21"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2025-05-29",
+          "end": "2025-06-01"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2025-07-05",
+          "end": "2025-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2025-10-18",
+          "end": "2025-11-02"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2025-12-20",
+          "end": "2026-01-04"
+        },
+        {
+          "label": "Vacances d'hiver (Zone B)",
+          "kind": "school_holiday",
+          "start": "2026-02-14",
+          "end": "2026-03-01"
+        },
+        {
+          "label": "Vacances de printemps (Zone B)",
+          "kind": "school_holiday",
+          "start": "2026-04-11",
+          "end": "2026-04-26"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2026-05-14",
+          "end": "2026-05-17"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2026-07-04",
+          "end": "2026-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2026-10-17",
+          "end": "2026-11-01"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2026-12-19",
+          "end": "2027-01-03"
+        },
+        {
+          "label": "Vacances d'hiver (Zone B)",
+          "kind": "school_holiday",
+          "start": "2027-02-20",
+          "end": "2027-03-07"
+        },
+        {
+          "label": "Vacances de printemps (Zone B)",
+          "kind": "school_holiday",
+          "start": "2027-04-17",
+          "end": "2027-05-02"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2027-07-03",
+          "end": "2027-08-31"
+        }
+      ]
+    },
+    "france-c": {
+      "label": "France métropole — Zone C (Paris)",
+      "sources": [
+        {
+          "name": "calendrier.pro — Vacances scolaires 2024-2025 and 2025-2026",
+          "url": "https://www.calendrier.pro/vacances-scolaires-annee-2025"
+        },
+        {
+          "name": "Service-Public.fr — Vacances scolaires 2026-2027",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18563"
+        }
+      ],
+      "bands": [
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2024-12-21",
+          "end": "2025-01-05"
+        },
+        {
+          "label": "Vacances d'hiver (Zone C)",
+          "kind": "school_holiday",
+          "start": "2025-02-15",
+          "end": "2025-03-02"
+        },
+        {
+          "label": "Vacances de printemps (Zone C)",
+          "kind": "school_holiday",
+          "start": "2025-04-12",
+          "end": "2025-04-27"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2025-05-29",
+          "end": "2025-06-01"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2025-07-05",
+          "end": "2025-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2025-10-18",
+          "end": "2025-11-02"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2025-12-20",
+          "end": "2026-01-04"
+        },
+        {
+          "label": "Vacances d'hiver (Zone C)",
+          "kind": "school_holiday",
+          "start": "2026-02-21",
+          "end": "2026-03-08"
+        },
+        {
+          "label": "Vacances de printemps (Zone C)",
+          "kind": "school_holiday",
+          "start": "2026-04-18",
+          "end": "2026-05-03"
+        },
+        {
+          "label": "Pont de l'Ascension",
+          "kind": "school_holiday",
+          "start": "2026-05-14",
+          "end": "2026-05-17"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2026-07-04",
+          "end": "2026-08-31"
+        },
+        {
+          "label": "Vacances de la Toussaint",
+          "kind": "school_holiday",
+          "start": "2026-10-17",
+          "end": "2026-11-01"
+        },
+        {
+          "label": "Vacances de Noël",
+          "kind": "school_holiday",
+          "start": "2026-12-19",
+          "end": "2027-01-03"
+        },
+        {
+          "label": "Vacances d'hiver (Zone C)",
+          "kind": "school_holiday",
+          "start": "2027-02-06",
+          "end": "2027-02-21"
+        },
+        {
+          "label": "Vacances de printemps (Zone C)",
+          "kind": "school_holiday",
+          "start": "2027-04-03",
+          "end": "2027-04-18"
+        },
+        {
+          "label": "Vacances d'été",
+          "kind": "school_holiday",
+          "start": "2027-07-03",
+          "end": "2027-08-31"
+        }
+      ]
+    }
+  }
+}

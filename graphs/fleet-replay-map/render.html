@@ -118,6 +118,7 @@
   </div>
 
   <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script src="../../shared/runtime/context-overlay.js"></script>
   <script>
     (async function () {
       const [data, coast] = await Promise.all([
@@ -192,6 +193,30 @@
         return { row, idx, rGyms, rAir, rCamp };
       });
 
+      // Context & Event Overlay hook (shared/runtime/context-overlay.js).
+      // When data.contextOverlay is present, draws an hourly weather ribbon under the
+      // hour labels plus flight/rail delay or major-event light-beams with callouts.
+      // With no contextOverlay the chart renders exactly as before.
+      let ctxOverlay = null;
+      if (data.contextOverlay && window.GrokContextOverlay) {
+        const co = data.contextOverlay;
+        barsSvg.setAttribute("viewBox", "0 0 700 312");
+        ctxOverlay = GrokContextOverlay.create(barsSvg, co, {
+          xOfHour: (h) => padL + h * colW + colW / 2,
+          xOfDate: null,
+          plot: { left: padL, right: 700 - padR, top: topY, bottom: botY },
+          pillTop: 0,
+          beamTop: topY,
+          bands: false,
+          events: true,
+          weather: co.weather ? { y: 272, height: 16, precip: true, title: null } : null
+        });
+        if (co.weather) {
+          const wl = mk(barsSvg, "text", { x: padL - 8, y: 284, "text-anchor": "end", fill: "#64748b", "font-size": "10", "font-family": "var(--font-mono)" });
+          wl.textContent = "°C";
+        }
+      }
+
       const totalHourlyUnits = data.hourly.reduce((s, r) => s + r.gyms + r.airports + r.campuses, 0);
       const clockEl = document.getElementById("clock");
       const kGross = document.getElementById("kpi-gross");
@@ -229,6 +254,11 @@
           kGross.textContent = GrokReport.fmtGBP(data.totals.grossGbp * frac);
           kVends.textContent = GrokReport.fmtNum(data.totals.vends * frac);
           kTerms.textContent = GrokReport.fmtNum(data.totals.activeTerminals * Math.min(1, Math.pow(et, 0.45)));
+
+          if (ctxOverlay) {
+            const revealX = t >= 0.999 ? Infinity : padL + (Math.min(23, curHourFloat) + 1) * colW;
+            ctxOverlay.setReveal(revealX, 30);
+          }
 
           // Animate city vend dots & ripple rings
           cityEls.forEach(({ c, pulse, glow, dot }, idx) => {

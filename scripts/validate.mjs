@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -90,6 +91,76 @@ if (!fs.existsSync(catalogPath)) {
         if (bytes > 800 * 1024) fail(`graphs/${g.id}/preview.gif exceeds 800 KB limit (${(bytes / 1024).toFixed(1)} KB)`);
       }
     }
+  }
+}
+
+
+// ---- Context & Event Overlay layer ----
+{
+  const need = [
+    "shared/context/context-overlay.schema.json",
+    "shared/context/uk-eu-school-terms.json",
+    "shared/runtime/context-overlay.js",
+    "scripts/fetch-context.mjs"
+  ];
+  for (const f of need) if (!fs.existsSync(path.join(ROOT, f))) fail("Missing context overlay file: " + f);
+
+  const schemaPath = path.join(ROOT, "shared/context/context-overlay.schema.json");
+  if (fs.existsSync(schemaPath)) {
+    try {
+      const sch = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
+      for (const k of ["weather", "bands", "events"]) if (!sch.properties?.[k]) fail("context-overlay.schema.json missing property: " + k);
+    } catch (e) { fail("Invalid JSON in context-overlay.schema.json: " + e.message); }
+  }
+
+  const termsPath = path.join(ROOT, "shared/context/uk-eu-school-terms.json");
+  if (fs.existsSync(termsPath)) {
+    try {
+      const terms = JSON.parse(fs.readFileSync(termsPath, "utf8"));
+      const D = /^\d{4}-\d{2}-\d{2}$/;
+      for (const key of ["england-wales", "scotland", "northern-ireland", "france-a", "france-b", "france-c"]) {
+        const reg = terms.regions?.[key];
+        if (!reg || !Array.isArray(reg.bands) || !reg.bands.length) { fail("uk-eu-school-terms.json missing region " + key); continue; }
+        let prevEnd = "";
+        for (const b of reg.bands) {
+          if (!b.label || !D.test(b.start) || !D.test(b.end)) fail("uk-eu-school-terms.json " + key + ": bad band " + JSON.stringify(b));
+          else if (b.start > b.end) fail("uk-eu-school-terms.json " + key + ": " + b.label + " starts after it ends");
+          else if (b.start <= prevEnd) fail("uk-eu-school-terms.json " + key + ": " + b.label + " overlaps the previous band");
+          if (!["half_term", "school_holiday", "travel_period", "other"].includes(b.kind)) fail("uk-eu-school-terms.json " + key + ": " + b.label + " has invalid kind " + b.kind);
+          prevEnd = b.end;
+        }
+        const years = new Set(reg.bands.flatMap((b) => [b.start.slice(0, 4), b.end.slice(0, 4)]));
+        for (const y of ["2025", "2026", "2027"]) if (!years.has(y)) fail("uk-eu-school-terms.json " + key + ": no bands covering " + y);
+      }
+    } catch (e) { fail("Invalid JSON in uk-eu-school-terms.json: " + e.message); }
+  }
+
+  for (const f of ["shared/runtime/context-overlay.js", "scripts/fetch-context.mjs"]) {
+    const fp = path.join(ROOT, f);
+    if (!fs.existsSync(fp)) continue;
+    try {
+      execFileSync(process.execPath, ["--check", fp], { stdio: "pipe" });
+    } catch (e) { fail("Syntax error in " + f + ": " + String(e.stderr || e.message).split("\n")[0]); }
+    const src = fs.readFileSync(fp, "utf8");
+    if (/^\s*import .* from ["'](?!node:)/m.test(src)) fail(f + " imports a non-builtin module (must stay zero-dependency)");
+  }
+
+  // Any contextOverlay embedded in sample data must satisfy the basic shape.
+  const CATS = ["weather", "holiday", "travel_delay", "major_event", "other"];
+  for (const dir of fs.readdirSync(path.join(ROOT, "graphs"))) {
+    const sp = path.join(ROOT, "graphs", dir, "sample-data.json");
+    if (!fs.existsSync(sp)) continue;
+    let d; try { d = JSON.parse(fs.readFileSync(sp, "utf8")); } catch { continue; }
+    const co = d.contextOverlay;
+    if (!co) continue;
+    if (!co.start || !co.end) fail("graphs/" + dir + ": contextOverlay missing start/end");
+    for (const b of co.bands || []) if (!b.label || !b.start || !b.end || b.start > b.end) fail("graphs/" + dir + ": invalid contextOverlay band " + JSON.stringify(b));
+    for (const e of co.events || []) {
+      if (!e.label || !CATS.includes(e.category)) fail("graphs/" + dir + ": invalid contextOverlay event " + JSON.stringify(e));
+      if (!e.date && e.hour === undefined && e.at === undefined) fail("graphs/" + dir + ": contextOverlay event " + e.label + " needs date, hour or at");
+    }
+    const html = fs.readFileSync(path.join(ROOT, "graphs", dir, "render.html"), "utf8");
+    if (!html.includes("context-overlay.js")) fail("graphs/" + dir + ": has contextOverlay data but render.html does not load shared/runtime/context-overlay.js");
   }
 }
 

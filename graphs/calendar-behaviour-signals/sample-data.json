@@ -22,182 +22,218 @@
     {
       "d": "Jan 5",
       "u": 8200,
-      "temp": 7
+      "temp": 7,
+      "date": "2026-01-05"
     },
     {
       "d": "Jan 15",
       "u": 10900,
-      "temp": 6
+      "temp": 6,
+      "date": "2026-01-15"
     },
     {
       "d": "Jan 25",
       "u": 10400,
-      "temp": 7
+      "temp": 7,
+      "date": "2026-01-25"
     },
     {
       "d": "Feb 5",
       "u": 9800,
-      "temp": 8
+      "temp": 8,
+      "date": "2026-02-05"
     },
     {
       "d": "Feb 15",
       "u": 9600,
-      "temp": 9
+      "temp": 9,
+      "date": "2026-02-15"
     },
     {
       "d": "Feb 25",
       "u": 9500,
-      "temp": 10
+      "temp": 10,
+      "date": "2026-02-25"
     },
     {
       "d": "Mar 5",
       "u": 9700,
-      "temp": 11
+      "temp": 11,
+      "date": "2026-03-05"
     },
     {
       "d": "Mar 15",
       "u": 9900,
-      "temp": 12
+      "temp": 12,
+      "date": "2026-03-15"
     },
     {
       "d": "Mar 25",
       "u": 10200,
-      "temp": 13
+      "temp": 13,
+      "date": "2026-03-25"
     },
     {
       "d": "Apr 5",
       "u": 11800,
-      "temp": 15
+      "temp": 15,
+      "date": "2026-04-05"
     },
     {
       "d": "Apr 15",
       "u": 11300,
-      "temp": 16
+      "temp": 16,
+      "date": "2026-04-15"
     },
     {
       "d": "Apr 25",
       "u": 10500,
-      "temp": 15
+      "temp": 15,
+      "date": "2026-04-25"
     },
     {
       "d": "May 5",
       "u": 11600,
-      "temp": 19
+      "temp": 19,
+      "date": "2026-05-05"
     },
     {
       "d": "May 15",
       "u": 11100,
-      "temp": 18
+      "temp": 18,
+      "date": "2026-05-15"
     },
     {
       "d": "May 25",
       "u": 12900,
-      "temp": 24
+      "temp": 24,
+      "date": "2026-05-25"
     },
     {
       "d": "Jun 5",
       "u": 11800,
-      "temp": 21
+      "temp": 21,
+      "date": "2026-06-05"
     },
     {
       "d": "Jun 15",
       "u": 12600,
-      "temp": 24
+      "temp": 24,
+      "date": "2026-06-15"
     },
     {
       "d": "Jun 26",
       "u": 15400,
-      "temp": 36
+      "temp": 36,
+      "date": "2026-06-26"
     },
     {
       "d": "Jul 5",
       "u": 13200,
-      "temp": 26
+      "temp": 26,
+      "date": "2026-07-05"
     },
     {
       "d": "Jul 15",
       "u": 12800,
-      "temp": 25
+      "temp": 25,
+      "date": "2026-07-15"
     },
     {
       "d": "Jul 25",
       "u": 12400,
-      "temp": 24
+      "temp": 24,
+      "date": "2026-07-25"
     },
     {
       "d": "Aug 5",
       "u": 12100,
-      "temp": 23
+      "temp": 23,
+      "date": "2026-08-05"
     },
     {
       "d": "Aug 15",
       "u": 11900,
-      "temp": 22
+      "temp": 22,
+      "date": "2026-08-15"
     },
     {
       "d": "Aug 25",
       "u": 11700,
-      "temp": 21
+      "temp": 21,
+      "date": "2026-08-25"
     },
     {
       "d": "Sep 5",
       "u": 11200,
-      "temp": 19
+      "temp": 19,
+      "date": "2026-09-05"
     },
     {
       "d": "Sep 15",
       "u": 11600,
-      "temp": 18
+      "temp": 18,
+      "date": "2026-09-15"
     },
     {
       "d": "Sep 25",
       "u": 12300,
-      "temp": 16
+      "temp": 16,
+      "date": "2026-09-25"
     },
     {
       "d": "Oct 5",
       "u": 11400,
-      "temp": 14
+      "temp": 14,
+      "date": "2026-10-05"
     },
     {
       "d": "Oct 15",
       "u": 10900,
-      "temp": 13
+      "temp": 13,
+      "date": "2026-10-15"
     },
     {
       "d": "Oct 25",
       "u": 10600,
-      "temp": 12
+      "temp": 12,
+      "date": "2026-10-25"
     },
     {
       "d": "Nov 5",
       "u": 10200,
-      "temp": 10
+      "temp": 10,
+      "date": "2026-11-05"
     },
     {
       "d": "Nov 15",
       "u": 9900,
-      "temp": 9
+      "temp": 9,
+      "date": "2026-11-15"
     },
     {
       "d": "Nov 27",
       "u": 9400,
-      "temp": 8
+      "temp": 8,
+      "date": "2026-11-27"
     },
     {
       "d": "Dec 5",
       "u": 9600,
-      "temp": 7
+      "temp": 7,
+      "date": "2026-12-05"
     },
     {
       "d": "Dec 15",
       "u": 10100,
-      "temp": 7
+      "temp": 7,
+      "date": "2026-12-15"
     },
     {
       "d": "Dec 25",
       "u": 8900,
-      "temp": 6
+      "temp": 6,
+      "date": "2026-12-25"
     }
   ],
   "events": [
@@ -205,31 +241,2615 @@
       "idx": 1,
       "label": "Jan Fitness",
       "lift": "+24%",
-      "color": "#38bdf8"
+      "color": "#38bdf8",
+      "date": "2026-01-15"
     },
     {
       "idx": 9,
       "label": "Easter Break",
       "lift": "+18%",
-      "color": "#a78bfa"
+      "color": "#a78bfa",
+      "date": "2026-04-06"
     },
     {
       "idx": 17,
       "label": "38°C Heatwave",
       "lift": "+46%",
-      "color": "#fb7185"
+      "color": "#fb7185",
+      "date": "2026-06-26"
     },
     {
       "idx": 26,
       "label": "Uni Term Start",
       "lift": "+31%",
-      "color": "#34d399"
+      "color": "#34d399",
+      "date": "2026-09-15"
     },
     {
       "idx": 32,
       "label": "Black Friday",
       "lift": "-3%",
-      "color": "#94a3b8"
+      "color": "#94a3b8",
+      "date": "2026-11-27"
     }
-  ]
+  ],
+  "contextOverlay": {
+    "version": 1,
+    "region": "London",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "timezone": "Europe/London",
+    "isSample": true,
+    "weather": {
+      "granularity": "daily",
+      "unitTemp": "°C",
+      "unitPrecip": "mm",
+      "source": "Open-Meteo Historical Weather API",
+      "sourceUrl": "https://open-meteo.com/",
+      "points": [
+        {
+          "date": "2026-01-01",
+          "tempMax": 5.7,
+          "tempMin": -0.5,
+          "tempMean": 2.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-02",
+          "tempMax": 3.4,
+          "tempMin": -0.6,
+          "tempMean": 1.7,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-01-03",
+          "tempMax": 2.3,
+          "tempMin": -1.4,
+          "tempMean": 0.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-04",
+          "tempMax": 1.7,
+          "tempMin": -3.2,
+          "tempMean": -0.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-05",
+          "tempMax": 1.4,
+          "tempMin": -3.6,
+          "tempMean": -1.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-06",
+          "tempMax": 3.7,
+          "tempMin": -5.1,
+          "tempMean": -0.9,
+          "precipMm": 1.4
+        },
+        {
+          "date": "2026-01-07",
+          "tempMax": 5.6,
+          "tempMin": 0.7,
+          "tempMean": 2.9,
+          "precipMm": 6.8
+        },
+        {
+          "date": "2026-01-08",
+          "tempMax": 6.8,
+          "tempMin": 2,
+          "tempMean": 3.7,
+          "precipMm": 13.5
+        },
+        {
+          "date": "2026-01-09",
+          "tempMax": 5.7,
+          "tempMin": 2,
+          "tempMean": 3.7,
+          "precipMm": 2.9
+        },
+        {
+          "date": "2026-01-10",
+          "tempMax": 3.3,
+          "tempMin": -1.4,
+          "tempMean": 1.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-11",
+          "tempMax": 9.9,
+          "tempMin": -1.4,
+          "tempMean": 4.5,
+          "precipMm": 2.4
+        },
+        {
+          "date": "2026-01-12",
+          "tempMax": 10.8,
+          "tempMin": 9.3,
+          "tempMean": 10,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-01-13",
+          "tempMax": 10.3,
+          "tempMin": 5.9,
+          "tempMean": 9.4,
+          "precipMm": 12.9
+        },
+        {
+          "date": "2026-01-14",
+          "tempMax": 9.4,
+          "tempMin": -0.7,
+          "tempMean": 4.6,
+          "precipMm": 3.9
+        },
+        {
+          "date": "2026-01-15",
+          "tempMax": 9.4,
+          "tempMin": 5.1,
+          "tempMean": 8.3,
+          "precipMm": 14.6
+        },
+        {
+          "date": "2026-01-16",
+          "tempMax": 9.4,
+          "tempMin": 3.1,
+          "tempMean": 6.8,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-01-17",
+          "tempMax": 10,
+          "tempMin": 5,
+          "tempMean": 7.5,
+          "precipMm": 1.3
+        },
+        {
+          "date": "2026-01-18",
+          "tempMax": 11.2,
+          "tempMin": 6,
+          "tempMean": 8.4,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-01-19",
+          "tempMax": 10.5,
+          "tempMin": 6.5,
+          "tempMean": 8.5,
+          "precipMm": 0.8
+        },
+        {
+          "date": "2026-01-20",
+          "tempMax": 10,
+          "tempMin": 7.4,
+          "tempMean": 8.8,
+          "precipMm": 5.5
+        },
+        {
+          "date": "2026-01-21",
+          "tempMax": 10,
+          "tempMin": 5.3,
+          "tempMean": 8.2,
+          "precipMm": 10.4
+        },
+        {
+          "date": "2026-01-22",
+          "tempMax": 9.6,
+          "tempMin": 7.1,
+          "tempMean": 8.7,
+          "precipMm": 2.5
+        },
+        {
+          "date": "2026-01-23",
+          "tempMax": 8.9,
+          "tempMin": 6.2,
+          "tempMean": 7.2,
+          "precipMm": 3.5
+        },
+        {
+          "date": "2026-01-24",
+          "tempMax": 9.2,
+          "tempMin": 5.6,
+          "tempMean": 7.1,
+          "precipMm": 4
+        },
+        {
+          "date": "2026-01-25",
+          "tempMax": 7.9,
+          "tempMin": 5.6,
+          "tempMean": 6.4,
+          "precipMm": 3.1
+        },
+        {
+          "date": "2026-01-26",
+          "tempMax": 6.3,
+          "tempMin": 4.1,
+          "tempMean": 5.2,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-01-27",
+          "tempMax": 9.6,
+          "tempMin": 5.7,
+          "tempMean": 7,
+          "precipMm": 16.7
+        },
+        {
+          "date": "2026-01-28",
+          "tempMax": 8.9,
+          "tempMin": 1.4,
+          "tempMean": 5,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-01-29",
+          "tempMax": 6.9,
+          "tempMin": 1.8,
+          "tempMean": 4.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-01-30",
+          "tempMax": 10.5,
+          "tempMin": 3.9,
+          "tempMean": 7.3,
+          "precipMm": 5.5
+        },
+        {
+          "date": "2026-01-31",
+          "tempMax": 9.8,
+          "tempMin": 5.6,
+          "tempMean": 7.4,
+          "precipMm": 1.5
+        },
+        {
+          "date": "2026-02-01",
+          "tempMax": 9.3,
+          "tempMin": 5.3,
+          "tempMean": 7,
+          "precipMm": 5.5
+        },
+        {
+          "date": "2026-02-02",
+          "tempMax": 9,
+          "tempMin": 5.5,
+          "tempMean": 6.9,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-02-03",
+          "tempMax": 6.6,
+          "tempMin": 2.9,
+          "tempMean": 4.6,
+          "precipMm": 10
+        },
+        {
+          "date": "2026-02-04",
+          "tempMax": 10.2,
+          "tempMin": 2.9,
+          "tempMean": 6.5,
+          "precipMm": 5.1
+        },
+        {
+          "date": "2026-02-05",
+          "tempMax": 8.3,
+          "tempMin": 6.1,
+          "tempMean": 7.4,
+          "precipMm": 5.2
+        },
+        {
+          "date": "2026-02-06",
+          "tempMax": 10.8,
+          "tempMin": 7.7,
+          "tempMean": 8.8,
+          "precipMm": 9.6
+        },
+        {
+          "date": "2026-02-07",
+          "tempMax": 10.7,
+          "tempMin": 7.1,
+          "tempMean": 8.7,
+          "precipMm": 3.1
+        },
+        {
+          "date": "2026-02-08",
+          "tempMax": 10.6,
+          "tempMin": 6.6,
+          "tempMean": 8.5,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-02-09",
+          "tempMax": 10.2,
+          "tempMin": 6.5,
+          "tempMean": 8.2,
+          "precipMm": 4.4
+        },
+        {
+          "date": "2026-02-10",
+          "tempMax": 11.4,
+          "tempMin": 7.6,
+          "tempMean": 9.1,
+          "precipMm": 3.7
+        },
+        {
+          "date": "2026-02-11",
+          "tempMax": 12.3,
+          "tempMin": 7.9,
+          "tempMean": 10,
+          "precipMm": 2.4
+        },
+        {
+          "date": "2026-02-12",
+          "tempMax": 10.3,
+          "tempMin": 6,
+          "tempMean": 8,
+          "precipMm": 3.5
+        },
+        {
+          "date": "2026-02-13",
+          "tempMax": 9.5,
+          "tempMin": 3.9,
+          "tempMean": 6.2,
+          "precipMm": 2
+        },
+        {
+          "date": "2026-02-14",
+          "tempMax": 5.8,
+          "tempMin": 1.3,
+          "tempMean": 3.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-02-15",
+          "tempMax": 8.2,
+          "tempMin": 3.2,
+          "tempMean": 5.2,
+          "precipMm": 9.1
+        },
+        {
+          "date": "2026-02-16",
+          "tempMax": 9.3,
+          "tempMin": 5.4,
+          "tempMean": 6.5,
+          "precipMm": 2.6
+        },
+        {
+          "date": "2026-02-17",
+          "tempMax": 6.1,
+          "tempMin": 2.1,
+          "tempMean": 4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-02-18",
+          "tempMax": 5.4,
+          "tempMin": 2.3,
+          "tempMean": 4.2,
+          "precipMm": 6.2
+        },
+        {
+          "date": "2026-02-19",
+          "tempMax": 6.9,
+          "tempMin": 4.4,
+          "tempMean": 5.5,
+          "precipMm": 1.3
+        },
+        {
+          "date": "2026-02-20",
+          "tempMax": 11,
+          "tempMin": 4.7,
+          "tempMean": 7.8,
+          "precipMm": 1.7
+        },
+        {
+          "date": "2026-02-21",
+          "tempMax": 13.2,
+          "tempMin": 9,
+          "tempMean": 11.2,
+          "precipMm": 3.9
+        },
+        {
+          "date": "2026-02-22",
+          "tempMax": 13.4,
+          "tempMin": 9.2,
+          "tempMean": 11.8,
+          "precipMm": 2
+        },
+        {
+          "date": "2026-02-23",
+          "tempMax": 13.1,
+          "tempMin": 8.6,
+          "tempMean": 10.5,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-02-24",
+          "tempMax": 14.5,
+          "tempMin": 10.8,
+          "tempMean": 12.2,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-02-25",
+          "tempMax": 16.8,
+          "tempMin": 8.4,
+          "tempMean": 12.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-02-26",
+          "tempMax": 13.4,
+          "tempMin": 9.5,
+          "tempMean": 11.1,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-02-27",
+          "tempMax": 13.4,
+          "tempMin": 8.9,
+          "tempMean": 11.3,
+          "precipMm": 4.7
+        },
+        {
+          "date": "2026-02-28",
+          "tempMax": 10.1,
+          "tempMin": 6,
+          "tempMean": 8.2,
+          "precipMm": 4.2
+        },
+        {
+          "date": "2026-03-01",
+          "tempMax": 12.6,
+          "tempMin": 6.9,
+          "tempMean": 9.8,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-03-02",
+          "tempMax": 14.8,
+          "tempMin": 7.7,
+          "tempMean": 11.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-03",
+          "tempMax": 14.2,
+          "tempMin": 6,
+          "tempMean": 9.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-04",
+          "tempMax": 13.4,
+          "tempMin": 5.2,
+          "tempMean": 8.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-05",
+          "tempMax": 17,
+          "tempMin": 6.9,
+          "tempMean": 11.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-06",
+          "tempMax": 11.1,
+          "tempMin": 7.5,
+          "tempMean": 9.2,
+          "precipMm": 5.4
+        },
+        {
+          "date": "2026-03-07",
+          "tempMax": 10,
+          "tempMin": 7,
+          "tempMean": 8.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-08",
+          "tempMax": 12.7,
+          "tempMin": 7.2,
+          "tempMean": 8.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-09",
+          "tempMax": 14.2,
+          "tempMin": 6.7,
+          "tempMean": 9.8,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-03-10",
+          "tempMax": 12.3,
+          "tempMin": 9.1,
+          "tempMean": 10.1,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-03-11",
+          "tempMax": 12.1,
+          "tempMin": 6.6,
+          "tempMean": 10.1,
+          "precipMm": 1.7
+        },
+        {
+          "date": "2026-03-12",
+          "tempMax": 11.6,
+          "tempMin": 6.5,
+          "tempMean": 9.8,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-03-13",
+          "tempMax": 11.1,
+          "tempMin": 3.1,
+          "tempMean": 7.4,
+          "precipMm": 6.4
+        },
+        {
+          "date": "2026-03-14",
+          "tempMax": 10.5,
+          "tempMin": 1.8,
+          "tempMean": 6,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-03-15",
+          "tempMax": 11.6,
+          "tempMin": 2.4,
+          "tempMean": 6.9,
+          "precipMm": 2.6
+        },
+        {
+          "date": "2026-03-16",
+          "tempMax": 11.7,
+          "tempMin": 5.3,
+          "tempMean": 8.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-17",
+          "tempMax": 13.7,
+          "tempMin": 9,
+          "tempMean": 11.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-18",
+          "tempMax": 17.4,
+          "tempMin": 7.8,
+          "tempMean": 11.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-19",
+          "tempMax": 15.7,
+          "tempMin": 5.4,
+          "tempMean": 10.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-20",
+          "tempMax": 13,
+          "tempMin": 3.6,
+          "tempMean": 8.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-21",
+          "tempMax": 12.4,
+          "tempMin": 2.7,
+          "tempMean": 7.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-22",
+          "tempMax": 11.6,
+          "tempMin": 1.2,
+          "tempMean": 7.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-23",
+          "tempMax": 14.9,
+          "tempMin": 3.8,
+          "tempMean": 9.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-24",
+          "tempMax": 13.1,
+          "tempMin": 8.7,
+          "tempMean": 10.6,
+          "precipMm": 1.9
+        },
+        {
+          "date": "2026-03-25",
+          "tempMax": 8.9,
+          "tempMin": 3.9,
+          "tempMean": 6.9,
+          "precipMm": 3.1
+        },
+        {
+          "date": "2026-03-26",
+          "tempMax": 9.7,
+          "tempMin": 2.1,
+          "tempMean": 5.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-03-27",
+          "tempMax": 11.9,
+          "tempMin": 5.7,
+          "tempMean": 8.9,
+          "precipMm": 1.1
+        },
+        {
+          "date": "2026-03-28",
+          "tempMax": 10.3,
+          "tempMin": 3.9,
+          "tempMean": 7,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-03-29",
+          "tempMax": 10.1,
+          "tempMin": 2.3,
+          "tempMean": 7.1,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-03-30",
+          "tempMax": 11.3,
+          "tempMin": 6.5,
+          "tempMean": 9,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-03-31",
+          "tempMax": 16.5,
+          "tempMin": 7.3,
+          "tempMean": 11.7,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-04-01",
+          "tempMax": 13.8,
+          "tempMin": 8.8,
+          "tempMean": 11.2,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-04-02",
+          "tempMax": 10.6,
+          "tempMin": 5.5,
+          "tempMean": 8.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-03",
+          "tempMax": 16,
+          "tempMin": 7.9,
+          "tempMean": 11.5,
+          "precipMm": 1.5
+        },
+        {
+          "date": "2026-04-04",
+          "tempMax": 14.3,
+          "tempMin": 7.9,
+          "tempMean": 11.3,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-04-05",
+          "tempMax": 13.2,
+          "tempMin": 5.7,
+          "tempMean": 10.4,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-04-06",
+          "tempMax": 14.9,
+          "tempMin": 3.1,
+          "tempMean": 9.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-07",
+          "tempMax": 20.3,
+          "tempMin": 6.6,
+          "tempMean": 13.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-08",
+          "tempMax": 25.9,
+          "tempMin": 9.8,
+          "tempMean": 18,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-09",
+          "tempMax": 21.2,
+          "tempMin": 7.9,
+          "tempMean": 15,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-04-10",
+          "tempMax": 13,
+          "tempMin": 6.5,
+          "tempMean": 9.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-11",
+          "tempMax": 12.9,
+          "tempMin": 8.3,
+          "tempMean": 10.6,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-04-12",
+          "tempMax": 15.2,
+          "tempMin": 7.2,
+          "tempMean": 10.8,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-04-13",
+          "tempMax": 13.5,
+          "tempMin": 4.7,
+          "tempMean": 9.4,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-04-14",
+          "tempMax": 16.6,
+          "tempMin": 5.4,
+          "tempMean": 11.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-15",
+          "tempMax": 17.1,
+          "tempMin": 10.4,
+          "tempMean": 14.1,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-04-16",
+          "tempMax": 17.4,
+          "tempMin": 10.2,
+          "tempMean": 13.4,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-04-17",
+          "tempMax": 17.7,
+          "tempMin": 10.9,
+          "tempMean": 13.9,
+          "precipMm": 0.8
+        },
+        {
+          "date": "2026-04-18",
+          "tempMax": 16.9,
+          "tempMin": 9.5,
+          "tempMean": 13.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-19",
+          "tempMax": 15.8,
+          "tempMin": 6.5,
+          "tempMean": 11.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-20",
+          "tempMax": 13.5,
+          "tempMin": 5.7,
+          "tempMean": 10.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-21",
+          "tempMax": 14.2,
+          "tempMin": 5.9,
+          "tempMean": 10,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-22",
+          "tempMax": 16.6,
+          "tempMin": 6.7,
+          "tempMean": 11.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-23",
+          "tempMax": 18.2,
+          "tempMin": 7,
+          "tempMean": 12.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-24",
+          "tempMax": 19.3,
+          "tempMin": 4.7,
+          "tempMean": 11.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-25",
+          "tempMax": 21.7,
+          "tempMin": 4.7,
+          "tempMean": 13.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-26",
+          "tempMax": 19.5,
+          "tempMin": 7.5,
+          "tempMean": 13.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-27",
+          "tempMax": 21.8,
+          "tempMin": 8,
+          "tempMean": 14.6,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-04-28",
+          "tempMax": 17.5,
+          "tempMin": 8.5,
+          "tempMean": 12.2,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-04-29",
+          "tempMax": 17.9,
+          "tempMin": 8.3,
+          "tempMean": 13.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-04-30",
+          "tempMax": 20.9,
+          "tempMin": 10.8,
+          "tempMean": 15.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-01",
+          "tempMax": 24.3,
+          "tempMin": 10.8,
+          "tempMean": 17.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-02",
+          "tempMax": 22.6,
+          "tempMin": 10.7,
+          "tempMean": 16,
+          "precipMm": 7.8
+        },
+        {
+          "date": "2026-05-03",
+          "tempMax": 19.3,
+          "tempMin": 12.6,
+          "tempMean": 15.4,
+          "precipMm": 1.6
+        },
+        {
+          "date": "2026-05-04",
+          "tempMax": 16.4,
+          "tempMin": 11.6,
+          "tempMean": 13.9,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-05-05",
+          "tempMax": 16.5,
+          "tempMin": 10.7,
+          "tempMean": 13.5,
+          "precipMm": 1.1
+        },
+        {
+          "date": "2026-05-06",
+          "tempMax": 13.4,
+          "tempMin": 8.4,
+          "tempMean": 10.9,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-05-07",
+          "tempMax": 15.1,
+          "tempMin": 7.5,
+          "tempMean": 11.5,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-05-08",
+          "tempMax": 18.6,
+          "tempMin": 8.3,
+          "tempMean": 13.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-09",
+          "tempMax": 21.1,
+          "tempMin": 9.4,
+          "tempMean": 15.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-10",
+          "tempMax": 13.8,
+          "tempMin": 6.4,
+          "tempMean": 11.3,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-05-11",
+          "tempMax": 12,
+          "tempMin": 4.7,
+          "tempMean": 8.8,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-05-12",
+          "tempMax": 15.5,
+          "tempMin": 4.1,
+          "tempMean": 10.8,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-05-13",
+          "tempMax": 13,
+          "tempMin": 7.8,
+          "tempMean": 10.3,
+          "precipMm": 6.1
+        },
+        {
+          "date": "2026-05-14",
+          "tempMax": 11.9,
+          "tempMin": 6,
+          "tempMean": 8.9,
+          "precipMm": 4
+        },
+        {
+          "date": "2026-05-15",
+          "tempMax": 14.5,
+          "tempMin": 5.9,
+          "tempMean": 10.3,
+          "precipMm": 0.8
+        },
+        {
+          "date": "2026-05-16",
+          "tempMax": 15,
+          "tempMin": 5.9,
+          "tempMean": 11,
+          "precipMm": 1.5
+        },
+        {
+          "date": "2026-05-17",
+          "tempMax": 16.5,
+          "tempMin": 8.9,
+          "tempMean": 12.3,
+          "precipMm": 1.6
+        },
+        {
+          "date": "2026-05-18",
+          "tempMax": 15.1,
+          "tempMin": 7.7,
+          "tempMean": 11.4,
+          "precipMm": 3
+        },
+        {
+          "date": "2026-05-19",
+          "tempMax": 17.9,
+          "tempMin": 11.3,
+          "tempMean": 14.1,
+          "precipMm": 4.1
+        },
+        {
+          "date": "2026-05-20",
+          "tempMax": 19.3,
+          "tempMin": 11.8,
+          "tempMean": 15.4,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-05-21",
+          "tempMax": 23.3,
+          "tempMin": 11,
+          "tempMean": 17.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-22",
+          "tempMax": 27.7,
+          "tempMin": 15,
+          "tempMean": 22.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-23",
+          "tempMax": 30.1,
+          "tempMin": 18.8,
+          "tempMean": 24.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-24",
+          "tempMax": 32.6,
+          "tempMin": 16.3,
+          "tempMean": 24.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-25",
+          "tempMax": 33.8,
+          "tempMin": 19,
+          "tempMean": 27.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-26",
+          "tempMax": 34.5,
+          "tempMin": 21.2,
+          "tempMean": 28.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-27",
+          "tempMax": 27.2,
+          "tempMin": 15.7,
+          "tempMean": 22.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-28",
+          "tempMax": 31.2,
+          "tempMin": 15.6,
+          "tempMean": 23.9,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-05-29",
+          "tempMax": 26.8,
+          "tempMin": 18.3,
+          "tempMean": 22.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-30",
+          "tempMax": 30.1,
+          "tempMin": 16.6,
+          "tempMean": 23.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-05-31",
+          "tempMax": 23,
+          "tempMin": 15.8,
+          "tempMean": 19.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-01",
+          "tempMax": 24.4,
+          "tempMin": 13.7,
+          "tempMean": 17.8,
+          "precipMm": 2.2
+        },
+        {
+          "date": "2026-06-02",
+          "tempMax": 19.9,
+          "tempMin": 14,
+          "tempMean": 16.2,
+          "precipMm": 15.5
+        },
+        {
+          "date": "2026-06-03",
+          "tempMax": 19.2,
+          "tempMin": 12.6,
+          "tempMean": 15.1,
+          "precipMm": 4.4
+        },
+        {
+          "date": "2026-06-04",
+          "tempMax": 17.8,
+          "tempMin": 13,
+          "tempMean": 14.8,
+          "precipMm": 10
+        },
+        {
+          "date": "2026-06-05",
+          "tempMax": 17.7,
+          "tempMin": 11.5,
+          "tempMean": 14.6,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-06-06",
+          "tempMax": 17,
+          "tempMin": 12.6,
+          "tempMean": 14.4,
+          "precipMm": 5.9
+        },
+        {
+          "date": "2026-06-07",
+          "tempMax": 18.7,
+          "tempMin": 10.9,
+          "tempMean": 15.2,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-06-08",
+          "tempMax": 17,
+          "tempMin": 10.8,
+          "tempMean": 14.2,
+          "precipMm": 9.9
+        },
+        {
+          "date": "2026-06-09",
+          "tempMax": 17.2,
+          "tempMin": 9,
+          "tempMean": 13.3,
+          "precipMm": 4.5
+        },
+        {
+          "date": "2026-06-10",
+          "tempMax": 17,
+          "tempMin": 9.2,
+          "tempMean": 12.7,
+          "precipMm": 8.7
+        },
+        {
+          "date": "2026-06-11",
+          "tempMax": 17,
+          "tempMin": 9.1,
+          "tempMean": 13,
+          "precipMm": 5.4
+        },
+        {
+          "date": "2026-06-12",
+          "tempMax": 20.9,
+          "tempMin": 13.2,
+          "tempMean": 17.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-13",
+          "tempMax": 19.9,
+          "tempMin": 12.5,
+          "tempMean": 16.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-14",
+          "tempMax": 20.6,
+          "tempMin": 11.6,
+          "tempMean": 16.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-15",
+          "tempMax": 22.3,
+          "tempMin": 12.7,
+          "tempMean": 17.4,
+          "precipMm": 2.9
+        },
+        {
+          "date": "2026-06-16",
+          "tempMax": 26.1,
+          "tempMin": 15,
+          "tempMean": 19.6,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-06-17",
+          "tempMax": 25.4,
+          "tempMin": 16.2,
+          "tempMean": 20.3,
+          "precipMm": 0.9
+        },
+        {
+          "date": "2026-06-18",
+          "tempMax": 25.6,
+          "tempMin": 16.6,
+          "tempMean": 21.1,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-06-19",
+          "tempMax": 30,
+          "tempMin": 17.6,
+          "tempMean": 23.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-20",
+          "tempMax": 25.7,
+          "tempMin": 17.4,
+          "tempMean": 22.1,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-06-21",
+          "tempMax": 30.8,
+          "tempMin": 18.5,
+          "tempMean": 24,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-06-22",
+          "tempMax": 28.7,
+          "tempMin": 17.5,
+          "tempMean": 23,
+          "precipMm": 2.9
+        },
+        {
+          "date": "2026-06-23",
+          "tempMax": 33.6,
+          "tempMin": 18.3,
+          "tempMean": 26,
+          "precipMm": 13.1
+        },
+        {
+          "date": "2026-06-24",
+          "tempMax": 34.7,
+          "tempMin": 21.8,
+          "tempMean": 28.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-25",
+          "tempMax": 31.8,
+          "tempMin": 20.2,
+          "tempMean": 26.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-26",
+          "tempMax": 36.1,
+          "tempMin": 23.4,
+          "tempMean": 30.4,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-06-27",
+          "tempMax": 32.4,
+          "tempMin": 21.8,
+          "tempMean": 26.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-28",
+          "tempMax": 26.2,
+          "tempMin": 16.7,
+          "tempMean": 22.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-29",
+          "tempMax": 24.4,
+          "tempMin": 14.4,
+          "tempMean": 19.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-06-30",
+          "tempMax": 25.4,
+          "tempMin": 17.9,
+          "tempMean": 20.8,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-07-01",
+          "tempMax": 25.4,
+          "tempMin": 15.9,
+          "tempMean": 21,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-02",
+          "tempMax": 26,
+          "tempMin": 16.2,
+          "tempMean": 21.3,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-07-03",
+          "tempMax": 26,
+          "tempMin": 13.6,
+          "tempMean": 20.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-04",
+          "tempMax": 29.6,
+          "tempMin": 15.7,
+          "tempMean": 22.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-05",
+          "tempMax": 28,
+          "tempMin": 16.8,
+          "tempMean": 22.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-06",
+          "tempMax": 31.7,
+          "tempMin": 17.6,
+          "tempMean": 25.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-07",
+          "tempMax": 31.1,
+          "tempMin": 18.9,
+          "tempMean": 25.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-08",
+          "tempMax": 32.7,
+          "tempMin": 20.4,
+          "tempMean": 27,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-09",
+          "tempMax": 34.7,
+          "tempMin": 21.6,
+          "tempMean": 28.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-10",
+          "tempMax": 30.5,
+          "tempMin": 20.7,
+          "tempMean": 25.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-11",
+          "tempMax": 29.2,
+          "tempMin": 17.7,
+          "tempMean": 23.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-12",
+          "tempMax": 29.2,
+          "tempMin": 16.6,
+          "tempMean": 22.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-13",
+          "tempMax": 26.7,
+          "tempMin": 14.7,
+          "tempMean": 21,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-14",
+          "tempMax": 29.6,
+          "tempMin": 16.1,
+          "tempMean": 22.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-15",
+          "tempMax": 28.4,
+          "tempMin": 17.4,
+          "tempMean": 22.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-16",
+          "tempMax": 28.6,
+          "tempMin": 16.5,
+          "tempMean": 22.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-17",
+          "tempMax": 27.8,
+          "tempMin": 15.8,
+          "tempMean": 22.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-18",
+          "tempMax": 22.9,
+          "tempMin": 15.4,
+          "tempMean": 19.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-19",
+          "tempMax": 23,
+          "tempMin": 13.4,
+          "tempMean": 18.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-20",
+          "tempMax": 26,
+          "tempMin": 12.6,
+          "tempMean": 19.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-21",
+          "tempMax": 22.9,
+          "tempMin": 15,
+          "tempMean": 19.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-22",
+          "tempMax": 27.3,
+          "tempMin": 15.5,
+          "tempMean": 21.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-23",
+          "tempMax": 26.3,
+          "tempMin": 16.9,
+          "tempMean": 21.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-24",
+          "tempMax": 28.6,
+          "tempMin": 18,
+          "tempMean": 23.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-25",
+          "tempMax": 28.5,
+          "tempMin": 17.2,
+          "tempMean": 22.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-26",
+          "tempMax": 26.1,
+          "tempMin": 17.7,
+          "tempMean": 21.6,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-07-27",
+          "tempMax": 27.4,
+          "tempMin": 15.9,
+          "tempMean": 21.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-28",
+          "tempMax": 30.1,
+          "tempMin": 18.1,
+          "tempMean": 23.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-29",
+          "tempMax": 33.6,
+          "tempMin": 18.4,
+          "tempMean": 26.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-07-30",
+          "tempMax": 27.8,
+          "tempMin": 19.1,
+          "tempMean": 23.2,
+          "precipMm": 3.3
+        },
+        {
+          "date": "2026-07-31",
+          "tempMax": 25.3,
+          "tempMin": 16.3,
+          "tempMean": 21.2,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-08-01",
+          "tempMax": 26.5,
+          "tempMin": 16.2,
+          "tempMean": 21.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-02",
+          "tempMax": 28.3,
+          "tempMin": 15.5,
+          "tempMean": 22.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-03",
+          "tempMax": 31.3,
+          "tempMin": 18,
+          "tempMean": 24.6,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-08-04",
+          "tempMax": 29.8,
+          "tempMin": 19.4,
+          "tempMean": 23.8,
+          "precipMm": 1.8
+        },
+        {
+          "date": "2026-08-05",
+          "tempMax": 25,
+          "tempMin": 16.4,
+          "tempMean": 21.2,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-08-06",
+          "tempMax": 22.3,
+          "tempMin": 14.3,
+          "tempMean": 18.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-07",
+          "tempMax": 26,
+          "tempMin": 13.6,
+          "tempMean": 20.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-08",
+          "tempMax": 27.6,
+          "tempMin": 14.4,
+          "tempMean": 21.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-09",
+          "tempMax": 32.3,
+          "tempMin": 17.4,
+          "tempMean": 25.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-10",
+          "tempMax": 26.4,
+          "tempMin": 17.7,
+          "tempMean": 22.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-11",
+          "tempMax": 25.4,
+          "tempMin": 16.4,
+          "tempMean": 20.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-12",
+          "tempMax": 32.9,
+          "tempMin": 17.2,
+          "tempMean": 24.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-13",
+          "tempMax": 36.3,
+          "tempMin": 18.9,
+          "tempMean": 28.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-14",
+          "tempMax": 34,
+          "tempMin": 21.7,
+          "tempMean": 28.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-15",
+          "tempMax": 27.4,
+          "tempMin": 19.5,
+          "tempMean": 23.9,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-08-16",
+          "tempMax": 25.2,
+          "tempMin": 17.6,
+          "tempMean": 21.2,
+          "precipMm": 0.9
+        },
+        {
+          "date": "2026-08-17",
+          "tempMax": 26.4,
+          "tempMin": 16.9,
+          "tempMean": 22.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-18",
+          "tempMax": 23.9,
+          "tempMin": 18,
+          "tempMean": 21.2,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-08-19",
+          "tempMax": 23.9,
+          "tempMin": 16.9,
+          "tempMean": 19.8,
+          "precipMm": 2.2
+        },
+        {
+          "date": "2026-08-20",
+          "tempMax": 22.2,
+          "tempMin": 14,
+          "tempMean": 18,
+          "precipMm": 3.6
+        },
+        {
+          "date": "2026-08-21",
+          "tempMax": 21.2,
+          "tempMin": 12.8,
+          "tempMean": 16.7,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-08-22",
+          "tempMax": 22.3,
+          "tempMin": 11.5,
+          "tempMean": 17,
+          "precipMm": 1.6
+        },
+        {
+          "date": "2026-08-23",
+          "tempMax": 24.9,
+          "tempMin": 13.3,
+          "tempMean": 19,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-24",
+          "tempMax": 21.8,
+          "tempMin": 13.6,
+          "tempMean": 17.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-25",
+          "tempMax": 25.4,
+          "tempMin": 15.8,
+          "tempMean": 20.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-08-26",
+          "tempMax": 26.9,
+          "tempMin": 17.3,
+          "tempMean": 21.7,
+          "precipMm": 1.8
+        },
+        {
+          "date": "2026-08-27",
+          "tempMax": 23.3,
+          "tempMin": 17.2,
+          "tempMean": 20,
+          "precipMm": 11.9
+        },
+        {
+          "date": "2026-08-28",
+          "tempMax": 23.4,
+          "tempMin": 15.1,
+          "tempMean": 18.5,
+          "precipMm": 2.9
+        },
+        {
+          "date": "2026-08-29",
+          "tempMax": 20.2,
+          "tempMin": 16.5,
+          "tempMean": 18.1,
+          "precipMm": 7.3
+        },
+        {
+          "date": "2026-08-30",
+          "tempMax": 21.5,
+          "tempMin": 15.7,
+          "tempMean": 18.4,
+          "precipMm": 1.1
+        },
+        {
+          "date": "2026-08-31",
+          "tempMax": 22.2,
+          "tempMin": 13.8,
+          "tempMean": 17.6,
+          "precipMm": 3.1
+        },
+        {
+          "date": "2026-09-01",
+          "tempMax": 20.9,
+          "tempMin": 12.4,
+          "tempMean": 17,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-02",
+          "tempMax": 20.3,
+          "tempMin": 14.9,
+          "tempMean": 17.7,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-09-03",
+          "tempMax": 25.5,
+          "tempMin": 18.2,
+          "tempMean": 21.1,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-09-04",
+          "tempMax": 21.2,
+          "tempMin": 13.9,
+          "tempMean": 18.9,
+          "precipMm": 1.3
+        },
+        {
+          "date": "2026-09-05",
+          "tempMax": 21.7,
+          "tempMin": 12.4,
+          "tempMean": 17.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-06",
+          "tempMax": 26.4,
+          "tempMin": 14.4,
+          "tempMean": 20.3,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-09-07",
+          "tempMax": 24.2,
+          "tempMin": 17.5,
+          "tempMean": 20.8,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-09-08",
+          "tempMax": 17.7,
+          "tempMin": 12.9,
+          "tempMean": 15.4,
+          "precipMm": 19.5
+        },
+        {
+          "date": "2026-09-09",
+          "tempMax": 18.6,
+          "tempMin": 11.7,
+          "tempMean": 15,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-10",
+          "tempMax": 19.3,
+          "tempMin": 11.7,
+          "tempMean": 15.9,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-09-11",
+          "tempMax": 20.8,
+          "tempMin": 15.2,
+          "tempMean": 18,
+          "precipMm": 0.8
+        },
+        {
+          "date": "2026-09-12",
+          "tempMax": 22.9,
+          "tempMin": 12.1,
+          "tempMean": 17.5,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-09-13",
+          "tempMax": 22.5,
+          "tempMin": 17.3,
+          "tempMean": 19.7,
+          "precipMm": 3.4
+        },
+        {
+          "date": "2026-09-14",
+          "tempMax": 23.8,
+          "tempMin": 17.6,
+          "tempMean": 20,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-09-15",
+          "tempMax": 22,
+          "tempMin": 14.1,
+          "tempMean": 18.3,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-09-16",
+          "tempMax": 19.2,
+          "tempMin": 12.2,
+          "tempMean": 15.6,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-09-17",
+          "tempMax": 20.5,
+          "tempMin": 12.8,
+          "tempMean": 16.2,
+          "precipMm": 2.2
+        },
+        {
+          "date": "2026-09-18",
+          "tempMax": 19.9,
+          "tempMin": 10.9,
+          "tempMean": 15.5,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-09-19",
+          "tempMax": 21.9,
+          "tempMin": 16.8,
+          "tempMean": 19.1,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-09-20",
+          "tempMax": 19.8,
+          "tempMin": 12.3,
+          "tempMean": 17.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-21",
+          "tempMax": 22.6,
+          "tempMin": 10,
+          "tempMean": 16.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-22",
+          "tempMax": 25.3,
+          "tempMin": 14.3,
+          "tempMean": 20.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-23",
+          "tempMax": 23.2,
+          "tempMin": 13.5,
+          "tempMean": 19,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-24",
+          "tempMax": 21.1,
+          "tempMin": 10.9,
+          "tempMean": 15.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-25",
+          "tempMax": 23.7,
+          "tempMin": 12.5,
+          "tempMean": 18,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-26",
+          "tempMax": 20.6,
+          "tempMin": 12.3,
+          "tempMean": 16.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-27",
+          "tempMax": 22.2,
+          "tempMin": 13.1,
+          "tempMean": 17.1,
+          "precipMm": 1
+        },
+        {
+          "date": "2026-09-28",
+          "tempMax": 19.6,
+          "tempMin": 13,
+          "tempMean": 16.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-09-29",
+          "tempMax": 25.9,
+          "tempMin": 15.7,
+          "tempMean": 20.5,
+          "precipMm": 2.8
+        },
+        {
+          "date": "2026-09-30",
+          "tempMax": 23.3,
+          "tempMin": 15.1,
+          "tempMean": 20.4,
+          "precipMm": 2.3
+        },
+        {
+          "date": "2026-10-01",
+          "tempMax": 20.1,
+          "tempMin": 13,
+          "tempMean": 16.2,
+          "precipMm": 2
+        },
+        {
+          "date": "2026-10-02",
+          "tempMax": 20.5,
+          "tempMin": 12,
+          "tempMean": 16,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-03",
+          "tempMax": 19.4,
+          "tempMin": 12.1,
+          "tempMean": 15.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-04",
+          "tempMax": 21.3,
+          "tempMin": 11.4,
+          "tempMean": 16,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-05",
+          "tempMax": 21.2,
+          "tempMin": 12.3,
+          "tempMean": 16.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-06",
+          "tempMax": 20.7,
+          "tempMin": 12.7,
+          "tempMean": 16.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-07",
+          "tempMax": 14.7,
+          "tempMin": 8.9,
+          "tempMean": 13.2,
+          "precipMm": 8.3
+        },
+        {
+          "date": "2026-10-08",
+          "tempMax": 14.4,
+          "tempMin": 7.3,
+          "tempMean": 10.7,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-10-09",
+          "tempMax": 19.4,
+          "tempMin": 10.6,
+          "tempMean": 15.5,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-10-10",
+          "tempMax": 14.7,
+          "tempMin": 9.4,
+          "tempMean": 11.8,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-11",
+          "tempMax": 15,
+          "tempMin": 8,
+          "tempMean": 11.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-12",
+          "tempMax": 17.5,
+          "tempMin": 11.3,
+          "tempMean": 14.9,
+          "precipMm": 1.3
+        },
+        {
+          "date": "2026-10-13",
+          "tempMax": 19.7,
+          "tempMin": 11.4,
+          "tempMean": 17,
+          "precipMm": 1.4
+        },
+        {
+          "date": "2026-10-14",
+          "tempMax": 18.6,
+          "tempMin": 9.1,
+          "tempMean": 13.9,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-10-15",
+          "tempMax": 21.1,
+          "tempMin": 14.1,
+          "tempMean": 17.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-16",
+          "tempMax": 15.4,
+          "tempMin": 8.1,
+          "tempMean": 13.1,
+          "precipMm": 5.4
+        },
+        {
+          "date": "2026-10-17",
+          "tempMax": 13.5,
+          "tempMin": 6.9,
+          "tempMean": 9.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-18",
+          "tempMax": 13.9,
+          "tempMin": 8,
+          "tempMean": 10.2,
+          "precipMm": 1.2
+        },
+        {
+          "date": "2026-10-19",
+          "tempMax": 13.6,
+          "tempMin": 8.1,
+          "tempMean": 10.8,
+          "precipMm": 2.7
+        },
+        {
+          "date": "2026-10-20",
+          "tempMax": 12.8,
+          "tempMin": 9,
+          "tempMean": 11.8,
+          "precipMm": 9.5
+        },
+        {
+          "date": "2026-10-21",
+          "tempMax": 11.3,
+          "tempMin": 8.2,
+          "tempMean": 9.8,
+          "precipMm": 11
+        },
+        {
+          "date": "2026-10-22",
+          "tempMax": 14.1,
+          "tempMin": 8.4,
+          "tempMean": 11.2,
+          "precipMm": 5
+        },
+        {
+          "date": "2026-10-23",
+          "tempMax": 13.2,
+          "tempMin": 7.5,
+          "tempMean": 10.5,
+          "precipMm": 15.3
+        },
+        {
+          "date": "2026-10-24",
+          "tempMax": 15.6,
+          "tempMin": 6.9,
+          "tempMean": 10.6,
+          "precipMm": 16.1
+        },
+        {
+          "date": "2026-10-25",
+          "tempMax": 12.8,
+          "tempMin": 8.4,
+          "tempMean": 10.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-26",
+          "tempMax": 16.3,
+          "tempMin": 8,
+          "tempMean": 12.3,
+          "precipMm": 3.5
+        },
+        {
+          "date": "2026-10-27",
+          "tempMax": 16,
+          "tempMin": 8.4,
+          "tempMean": 13.6,
+          "precipMm": 3.6
+        },
+        {
+          "date": "2026-10-28",
+          "tempMax": 15,
+          "tempMin": 7.7,
+          "tempMean": 11.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-29",
+          "tempMax": 15.7,
+          "tempMin": 9.6,
+          "tempMean": 12,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-10-30",
+          "tempMax": 15.2,
+          "tempMin": 8.4,
+          "tempMean": 11.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-10-31",
+          "tempMax": 14.1,
+          "tempMin": 7.2,
+          "tempMean": 10.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-01",
+          "tempMax": 10.2,
+          "tempMin": 6.6,
+          "tempMean": 8.5,
+          "precipMm": 0.4
+        },
+        {
+          "date": "2026-11-02",
+          "tempMax": 11.8,
+          "tempMin": 7.6,
+          "tempMean": 9.7,
+          "precipMm": 0.9
+        },
+        {
+          "date": "2026-11-03",
+          "tempMax": 12.2,
+          "tempMin": 8.2,
+          "tempMean": 9.8,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-11-04",
+          "tempMax": 10.3,
+          "tempMin": 8.6,
+          "tempMean": 9.3,
+          "precipMm": 0.7
+        },
+        {
+          "date": "2026-11-05",
+          "tempMax": 10,
+          "tempMin": 7,
+          "tempMean": 9,
+          "precipMm": 0.1
+        },
+        {
+          "date": "2026-11-06",
+          "tempMax": 11.1,
+          "tempMin": 5.6,
+          "tempMean": 8.3,
+          "precipMm": 1.9
+        },
+        {
+          "date": "2026-11-07",
+          "tempMax": 9.3,
+          "tempMin": 3.5,
+          "tempMean": 6.2,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-08",
+          "tempMax": 9.5,
+          "tempMin": 3.9,
+          "tempMean": 6.3,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-11-09",
+          "tempMax": 8.9,
+          "tempMin": 3.2,
+          "tempMean": 5.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-10",
+          "tempMax": 9.7,
+          "tempMin": 4.3,
+          "tempMean": 7.3,
+          "precipMm": 4.8
+        },
+        {
+          "date": "2026-11-11",
+          "tempMax": 9.5,
+          "tempMin": 7.1,
+          "tempMean": 8.5,
+          "precipMm": 5.4
+        },
+        {
+          "date": "2026-11-12",
+          "tempMax": 7.8,
+          "tempMin": 2.6,
+          "tempMean": 5.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-13",
+          "tempMax": 7,
+          "tempMin": 0.1,
+          "tempMean": 2.9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-14",
+          "tempMax": 9.1,
+          "tempMin": -1.6,
+          "tempMean": 3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-15",
+          "tempMax": 11,
+          "tempMin": 2.7,
+          "tempMean": 6.5,
+          "precipMm": 3.6
+        },
+        {
+          "date": "2026-11-16",
+          "tempMax": 7.5,
+          "tempMin": 3,
+          "tempMean": 5.4,
+          "precipMm": 2.8
+        },
+        {
+          "date": "2026-11-17",
+          "tempMax": 13.4,
+          "tempMin": 4.9,
+          "tempMean": 10.1,
+          "precipMm": 26.3
+        },
+        {
+          "date": "2026-11-18",
+          "tempMax": 12.1,
+          "tempMin": 7.9,
+          "tempMean": 9.8,
+          "precipMm": 4
+        },
+        {
+          "date": "2026-11-19",
+          "tempMax": 9.8,
+          "tempMin": 5.1,
+          "tempMean": 7.4,
+          "precipMm": 8.2
+        },
+        {
+          "date": "2026-11-20",
+          "tempMax": 9.7,
+          "tempMin": 3.8,
+          "tempMean": 6.6,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-11-21",
+          "tempMax": 8.7,
+          "tempMin": 2.1,
+          "tempMean": 5.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-22",
+          "tempMax": 8.4,
+          "tempMin": 3.2,
+          "tempMean": 6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-23",
+          "tempMax": 7,
+          "tempMin": 1.3,
+          "tempMean": 3.4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-24",
+          "tempMax": 6.5,
+          "tempMin": 1.3,
+          "tempMean": 4,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-25",
+          "tempMax": 6,
+          "tempMin": 2.9,
+          "tempMean": 4.6,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-26",
+          "tempMax": 5.6,
+          "tempMin": 1.2,
+          "tempMean": 4.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-11-27",
+          "tempMax": 5.3,
+          "tempMin": 0.9,
+          "tempMean": 2.9,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-11-28",
+          "tempMax": 11.2,
+          "tempMin": 5,
+          "tempMean": 7.4,
+          "precipMm": 7.5
+        },
+        {
+          "date": "2026-11-29",
+          "tempMax": 10.7,
+          "tempMin": 6.8,
+          "tempMean": 8.9,
+          "precipMm": 6.2
+        },
+        {
+          "date": "2026-11-30",
+          "tempMax": 12.7,
+          "tempMin": 6.7,
+          "tempMean": 10.1,
+          "precipMm": 2.8
+        },
+        {
+          "date": "2026-12-01",
+          "tempMax": 13,
+          "tempMin": 10.5,
+          "tempMean": 11.7,
+          "precipMm": 7.8
+        },
+        {
+          "date": "2026-12-02",
+          "tempMax": 13.5,
+          "tempMin": 8.9,
+          "tempMean": 11.9,
+          "precipMm": 17.7
+        },
+        {
+          "date": "2026-12-03",
+          "tempMax": 10.7,
+          "tempMin": 8.9,
+          "tempMean": 9.8,
+          "precipMm": 4.3
+        },
+        {
+          "date": "2026-12-04",
+          "tempMax": 12,
+          "tempMin": 8.9,
+          "tempMean": 10.4,
+          "precipMm": 0.6
+        },
+        {
+          "date": "2026-12-05",
+          "tempMax": 9.7,
+          "tempMin": 8.4,
+          "tempMean": 9,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-12-06",
+          "tempMax": 9.5,
+          "tempMin": 7.9,
+          "tempMean": 8.5,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-12-07",
+          "tempMax": 8.6,
+          "tempMin": 6.2,
+          "tempMean": 7.3,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-12-08",
+          "tempMax": 9.3,
+          "tempMin": 5.6,
+          "tempMean": 7,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-12-09",
+          "tempMax": 11.5,
+          "tempMin": 9.3,
+          "tempMean": 10.5,
+          "precipMm": 4.2
+        },
+        {
+          "date": "2026-12-10",
+          "tempMax": 12.3,
+          "tempMin": 9.5,
+          "tempMean": 10.9,
+          "precipMm": 2.6
+        },
+        {
+          "date": "2026-12-11",
+          "tempMax": 9.6,
+          "tempMin": -0.3,
+          "tempMean": 5.1,
+          "precipMm": 0.5
+        },
+        {
+          "date": "2026-12-12",
+          "tempMax": 10.9,
+          "tempMin": -1.5,
+          "tempMean": 4.7,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-12-13",
+          "tempMax": 10.6,
+          "tempMin": 6.4,
+          "tempMean": 8.1,
+          "precipMm": 1.5
+        },
+        {
+          "date": "2026-12-14",
+          "tempMax": 12.1,
+          "tempMin": 7.7,
+          "tempMean": 10.1,
+          "precipMm": 0
+        },
+        {
+          "date": "2026-12-15",
+          "tempMax": 13.7,
+          "tempMin": 11.1,
+          "tempMean": 12.4,
+          "precipMm": 0.3
+        },
+        {
+          "date": "2026-12-16",
+          "tempMax": 12.7,
+          "tempMin": 5.6,
+          "tempMean": 10.5,
+          "precipMm": 13.4
+        },
+        {
+          "date": "2026-12-17",
+          "tempMax": 9.9,
+          "tempMin": 4.1,
+          "tempMean": 7,
+          "precipMm": 0.2
+        },
+        {
+          "date": "2026-12-18",
+          "tempMax": 10.3,
+          "tempMin": 7.7,
+          "tempMean": 9,
+          "precipMm": 2.9
+        },
+        {
+          "date": "2026-12-19",
+          "tempMax": 9.8,
+          "tempMin": 7.2,
+          "tempMean": 8.3,
+          "precipMm": 8.9
+        },
+        {
+          "date": "2026-12-20",
+          "tempMax": 8.2,
+          "tempMin": 5.7,
+          "tempMean": 7,
+          "precipMm": 0.1
+        }
+      ]
+    },
+    "bands": [
+      {
+        "label": "Easter school break",
+        "kind": "school_holiday",
+        "region": "England & Wales (Manchester City Council reference)",
+        "start": "2026-03-30",
+        "end": "2026-04-10",
+        "source": "shared/context/uk-eu-school-terms.json (reference windows)"
+      },
+      {
+        "label": "Summer holidays",
+        "kind": "school_holiday",
+        "region": "England & Wales (Manchester City Council reference)",
+        "start": "2026-07-22",
+        "end": "2026-08-31",
+        "source": "shared/context/uk-eu-school-terms.json (reference windows)"
+      },
+      {
+        "label": "October half term",
+        "kind": "half_term",
+        "region": "England & Wales (Manchester City Council reference)",
+        "start": "2026-10-26",
+        "end": "2026-10-30",
+        "source": "shared/context/uk-eu-school-terms.json (reference windows)"
+      }
+    ],
+    "events": [
+      {
+        "date": "2026-01-15",
+        "label": "Jan Fitness",
+        "category": "major_event",
+        "liftLabel": "+24%",
+        "color": "#38bdf8"
+      },
+      {
+        "date": "2026-04-06",
+        "label": "Easter Break",
+        "category": "holiday",
+        "liftLabel": "+18%",
+        "color": "#a78bfa"
+      },
+      {
+        "date": "2026-06-26",
+        "label": "38°C Heatwave",
+        "category": "weather",
+        "liftLabel": "+46%",
+        "color": "#fb7185",
+        "note": "Daily max ≥ 28°C on 21 Jun–27 Jun (hottest day 26 Jun: 36.1°C)",
+        "source": "Open-Meteo Historical Weather API",
+        "sourceUrl": "https://open-meteo.com/"
+      },
+      {
+        "date": "2026-09-15",
+        "label": "Uni Term Start",
+        "category": "major_event",
+        "liftLabel": "+31%",
+        "color": "#34d399"
+      },
+      {
+        "date": "2026-11-27",
+        "label": "Black Friday",
+        "category": "other",
+        "liftLabel": "-3%",
+        "color": "#94a3b8"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Open-Meteo Historical Weather API (CC BY 4.0)",
+        "url": "https://open-meteo.com/",
+        "license": "CC BY 4.0"
+      },
+      {
+        "name": "GOV.UK bank holidays",
+        "url": "https://www.gov.uk/bank-holidays.json",
+        "license": "Open Government Licence v3.0"
+      },
+      {
+        "name": "shared/context/uk-eu-school-terms.json (reference windows)"
+      }
+    ],
+    "notes": [
+      "Weather is real London daily data from Open-Meteo for 2026; sales volumes and lift callouts are sample values."
+    ]
+  }
 }

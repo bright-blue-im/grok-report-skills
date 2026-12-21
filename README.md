@@ -7,6 +7,8 @@ Boardroom-grade, animated, PDF-exportable report graphs and Grok Bot skills desi
 - **6 Ready-to-Run Starter Graphs (`graphs/`):** Self-contained, dark boardroom HTML/SVG animated visualizations with deterministic frame capture (`?t=0..1`), Replay controls, always-visible date ranges, and print-ready PDF stylesheets.
 - **11 Boardroom Visual Styles (`shared/theme/styles-catalog.json`):** A curated library of animated visual idioms — Sankey flow rivers, streamgraphs with event light-beams, bar-chart races, UK fleet replay maps, radial 24-hour clocks, isometric planograms, bump charts, ridge-line joyplots, and more.
 - **Zero-Dependency Renderer (`scripts/render.mjs`):** Uses installed `google-chrome` and `ffmpeg` to generate 640×360 `preview.png`, smooth looping `preview.gif`, and crisp landscape PDFs in `outputs/`.
+- **Context & Event Overlay (`shared/context/`, `shared/runtime/context-overlay.js`, `scripts/fetch-context.mjs`):** A shared layer that draws shaded school-holiday bands, category-coloured event light-beams with lift callouts, and a temperature/rain weather ribbon over time-series graphs. `scripts/fetch-context.mjs` builds the overlay from real Open-Meteo weather, GOV.UK / Nager.Date public holidays and curated UK/EU school-term windows.
+- **Three output formats for every graph:** an interactive animated Page (shareable by link, with Replay, hover tooltips and weather/event overlays), a 16:9 boardroom PDF frozen on the final frame, and an animated GIF or PNG for Slack or slides.
 - **Portable Skills + Public Bot Template (`skills/`, `template/`):** Ready to install into your own Grok Bots or share with other Grok Bot users via a Public Bot Template link.
 
 ## Ready Starter Graphs
@@ -54,6 +56,24 @@ node scripts/validate.mjs
 ```
 
 **Requirements:** Node.js 20+, `google-chrome` (or `chromium`), and `ffmpeg`. No `npm install` required.
+
+## Context & Event Overlay
+
+Time-series graphs can carry a `contextOverlay` block in their data JSON (schema: `shared/context/context-overlay.schema.json`):
+
+- `weather` — daily or hourly temperature and precipitation (drawn as a bottom ribbon).
+- `bands` — shaded school holidays, half terms and travel periods with top tags (`shared/context/uk-eu-school-terms.json` holds reference windows for England & Wales, Scotland, Northern Ireland and France Zones A/B/C for 2025–2027).
+- `events` — vertical light-beams coloured by category (`weather`, `holiday`, `travel_delay`, `major_event`) with optional `liftPct` / `liftLabel` callouts and `sourceUrl`.
+
+Build one for any date range and region (no API keys, no npm dependencies):
+
+```bash
+node scripts/fetch-context.mjs --start 2026-06-20 --end 2026-06-30 --region London --out outputs/context-london.json
+node scripts/fetch-context.mjs --start 2026-06-26 --end 2026-06-26 --region London --hourly
+node scripts/fetch-context.mjs --start 2026-04-01 --end 2026-04-30 --region Glasgow --merge path/to/graph-data.json
+```
+
+`shared/runtime/context-overlay.js` renders the overlay in the browser and is wired into `calendar-behaviour-signals` and `venue-type-audience-mix`; `fleet-replay-map` has a hook that draws hourly weather and flight/rail delay callouts when `contextOverlay` is present. Travel delays and major events are added only after they are verified (for example by web search) and carry a source link.
 
 ## How AskBrightBlue Uses This Repo
 1. **Catalog discovery (`skills/report-graph-catalog/SKILL.md`):** When asked *"What visualizations can you build?"*, the bot reads `catalog.json` and attaches each ready graph's preferred preview (`preview.gif` or `preview.png`) directly in its reply.
