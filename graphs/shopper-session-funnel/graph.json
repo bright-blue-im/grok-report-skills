@@ -1,0 +1,20 @@
+{
+  "id": "shopper-session-funnel",
+  "name": "Shopper Session Funnel",
+  "category": "Funnel & Media",
+  "question": "How do machine interactions convert from Screen Touch through Payment to Completed Order?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "Animated Sankey / Flow River",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/shopper-session-funnel/preview.png",
+  "previewGif": "graphs/shopper-session-funnel/preview.gif",
+  "requiredTables": [
+    "events",
+    "brandPerfFunnelDaily",
+    "orders"
+  ],
+  "disclaimers": [
+    "Counts represent distinct machine sessions, not unique identified shoppers."
+  ]
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shopper Session Funnel — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .sf-summary {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; flex-shrink: 0;
+    }
+    .sf-hero { display: flex; align-items: baseline; gap: 12px; }
+    .sf-hero-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: #34d399; }
+    .sf-hero-lbl { font-size: 13px; color: var(--text-secondary); }
+    .sf-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); }
+    .sf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .sf-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .sf-svg-wrap { flex: 1 1 auto; min-height: 0; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Funnel &amp; Media · Animated Sankey / Flow River</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="sf-summary">
+        <div class="sf-hero">
+          <span class="sf-hero-num" id="conv-hero">0.0%</span>
+          <span class="sf-hero-lbl">End-to-end session → completed order conversion (<span class="gr-mono" id="order-hero">0</span> / <span class="gr-mono" id="sess-hero">0</span>)</span>
+        </div>
+        <div class="sf-legend">
+          <span><i style="background:#38bdf8"></i>Active Flow River</span>
+          <span><i style="background:#fb923c"></i>Browse / Timeout Exit</span>
+          <span><i style="background:#fb7185"></i>Payment Drop-off</span>
+        </div>
+      </div>
+      <div class="sf-svg-wrap">
+        <svg id="chart" viewBox="0 0 1180 430" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>Flow Progress</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const data = await GrokReport.loadData("./sample-data.json");
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, parent = svg) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      const defs = el("defs");
+      const maxCount = data.stages[0].count;
+      const nodeXs = [48, 295, 555, 815, 1068];
+      const nodeW = 24;
+      const topAnchor = 82;
+      const maxH = 220;
+
+      const nodes = data.stages.map((st, i) => {
+        const h = (st.count / maxCount) * maxH;
+        return { ...st, i, x: nodeXs[i], y: topAnchor, h };
+      });
+
+      // Clip path for left-to-right flow reveal
+      const clip = el("clipPath", { id: "sf-clip" }, defs);
+      const clipRect = el("rect", { x: 0, y: 0, width: 0, height: 430 }, clip);
+
+      // Ribbons between consecutive stages
+      const riverGroup = el("g", { "clip-path": "url(#sf-clip)" });
+      const ribbonPaths = [];
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const a = nodes[i], b = nodes[i + 1];
+        const grad = el("linearGradient", { id: "rb-" + i, x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
+        el("stop", { offset: "0%", "stop-color": a.color, "stop-opacity": "0.52" }, grad);
+        el("stop", { offset: "100%", "stop-color": b.color, "stop-opacity": "0.52" }, grad);
+
+        const x0 = a.x + nodeW, x1 = b.x;
+        const cx = (x0 + x1) / 2;
+        const y0t = a.y, y0b = a.y + b.h;
+        const y1t = b.y, y1b = b.y + b.h;
+
+        const d = `M ${x0} ${y0t} C ${cx} ${y0t}, ${cx} ${y1t}, ${x1} ${y1t} L ${x1} ${y1b} C ${cx} ${y1b}, ${cx} ${y0b}, ${x0} ${y0b} Z`;
+        el("path", { d, fill: "url(#rb-" + i + ")" }, riverGroup);
+
+        // Center flow guide for particles
+        const cy0 = (y0t + y0b) / 2, cy1 = (y1t + y1b) / 2;
+        ribbonPaths.push({ x0, x1, cy0, cy1, color: b.color });
+
+        // Step conversion pill above ribbon
+        const rate = ((b.count / a.count) * 100).toFixed(1) + "%";
+        const px = (x0 + x1) / 2;
+        el("rect", { x: px - 34, y: 34, width: 68, height: 24, rx: 12, fill: "#0f172a", stroke: "rgba(148,163,184,0.28)" }, riverGroup);
+        const rt = el("text", { x: px, y: 50, "text-anchor": "middle", fill: "#e2e8f0", "font-size": "11.5", "font-weight": "700", "font-family": "var(--font-mono)" }, riverGroup);
+        rt.textContent = "→ " + rate;
+      }
+
+      // Drop-off branches curving cleanly downwards
+      data.dropoffs.forEach((dr, idx) => {
+        const a = nodes[dr.fromIdx];
+        const nextNode = nodes[dr.fromIdx + 1];
+        const dropH = Math.max(12, (dr.count / maxCount) * maxH);
+        const startY = a.y + nextNode.h;
+        const x0 = a.x + nodeW;
+        const endX = x0 + 135;
+        const endY = 345;
+
+        const g = el("linearGradient", { id: "dr-" + idx, x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, defs);
+        el("stop", { offset: "0%", "stop-color": dr.color, "stop-opacity": "0.55" }, g);
+        el("stop", { offset: "100%", "stop-color": dr.color, "stop-opacity": "0.14" }, g);
+
+        const d = `M ${x0} ${startY} C ${x0 + 75} ${startY}, ${endX - 45} ${endY - dropH}, ${endX} ${endY - dropH} L ${endX} ${endY} C ${endX - 65} ${endY}, ${x0 + 60} ${startY + dropH}, ${x0} ${startY + dropH} Z`;
+        el("path", { d, fill: "url(#dr-" + idx + ")" }, riverGroup);
+
+        el("rect", { x: endX + 8, y: endY - 34, width: 175, height: 42, rx: 9, fill: "#0f172a", stroke: dr.color, "stroke-width": "1.1" }, riverGroup);
+        const lt1 = el("text", { x: endX + 20, y: endY - 16, fill: "#f8fafc", "font-size": "11.5", "font-weight": "600" }, riverGroup);
+        lt1.textContent = dr.label;
+        const lt2 = el("text", { x: endX + 20, y: endY - 1, fill: dr.color, "font-size": "12", "font-weight": "700", "font-family": "var(--font-mono)" }, riverGroup);
+        lt2.textContent = "-" + GrokReport.fmtNum(dr.count) + " (" + ((dr.count / maxCount) * 100).toFixed(1) + "%)";
+      });
+
+      // Flowing glowing particles along the Sankey river
+      const particles = [];
+      ribbonPaths.forEach((rp, rIdx) => {
+        for (let k = 0; k < 4; k++) {
+          const c = el("circle", { cx: rp.x0, cy: rp.cy0, r: 3.2, fill: "#f8fafc", opacity: "0.85" }, riverGroup);
+          particles.push({ rp, phase: (k / 4) + rIdx * 0.13, c });
+        }
+      });
+
+      // Stage bars & crisp labels
+      const nodeEls = nodes.map((n) => {
+        const g = el("g", { opacity: "0" });
+        el("rect", { x: n.x, y: n.y, width: nodeW, height: n.h, rx: 6, fill: n.color }, g);
+        const anchor = n.i === 0 ? "start" : n.i === nodes.length - 1 ? "end" : "middle";
+        const tx = n.i === 0 ? n.x : n.i === nodes.length - 1 ? n.x + nodeW : n.x + nodeW / 2;
+
+        const nameTxt = el("text", { x: tx, y: 18, "text-anchor": anchor, fill: "#cbd5e1", "font-size": "13", "font-weight": "600" }, g);
+        nameTxt.textContent = n.label;
+        const numTxt = el("text", { x: tx, y: n.y + n.h + 24, "text-anchor": anchor, fill: n.color, "font-size": "16", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        numTxt.textContent = GrokReport.fmtNum(n.count);
+        const pctTxt = el("text", { x: tx, y: n.y + n.h + 42, "text-anchor": anchor, fill: "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" }, g);
+        pctTxt.textContent = ((n.count / maxCount) * 100).toFixed(1) + "% of sessions";
+        return { n, g };
+      });
+
+      const convHero = document.getElementById("conv-hero");
+      const orderHero = document.getElementById("order-hero");
+      const sessHero = document.getElementById("sess-hero");
+      const finalOrders = data.stages[data.stages.length - 1].count;
+      const finalConv = (finalOrders / maxCount) * 100;
+
+      GrokReport.initGraph({
+        durationMs: 4200,
+        render(t) {
+          const et = GrokReport.easeInOutCubic(t);
+          const curW = Math.max(40, et * 1180);
+          clipRect.setAttribute("width", curW.toFixed(1));
+
+          convHero.textContent = (finalConv * et).toFixed(1) + "%";
+          orderHero.textContent = GrokReport.fmtNum(finalOrders * et);
+          sessHero.textContent = GrokReport.fmtNum(maxCount * Math.min(1, et * 1.4));
+
+          nodeEls.forEach(({ n, g }) => {
+            const p = GrokReport.clamp01((curW - n.x + 60) / 110);
+            g.setAttribute("opacity", p.toFixed(3));
+          });
+
+          particles.forEach(({ rp, phase, c }) => {
+            const u = (t * 2.2 + phase) % 1;
+            const px = rp.x0 + (rp.x1 - rp.x0) * u;
+            const py = rp.cy0 + (rp.cy1 - rp.cy0) * u;
+            c.setAttribute("cx", px.toFixed(1));
+            c.setAttribute("cy", py.toFixed(1));
+            c.setAttribute("opacity", (Math.sin(u * Math.PI) * 0.9).toFixed(2));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

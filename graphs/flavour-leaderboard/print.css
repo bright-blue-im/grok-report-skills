@@ -1,0 +1,3 @@
+@media print {
+  .fl-callout { opacity: 1 !important; transform: none !important; }
+}

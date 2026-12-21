@@ -1,0 +1,53 @@
+{
+  "isSample": true,
+  "title": "Shopper Session Funnel — Animated Flow River",
+  "subtitle": "Distinct UK machine sessions flowing from initial screen touch to completed vend, with exit drop-off branches",
+  "dateRange": "Peak Trading Hour · 17:00 – 18:00 UTC (Sample)",
+  "disclaimer": "Sample data · Sessions represent distinct machine interactions (no individual shopper ID)",
+  "stages": [
+    {
+      "id": "sessions",
+      "label": "All Sessions",
+      "count": 1200,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "touch",
+      "label": "Screen Touch",
+      "count": 1164,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "buy",
+      "label": "Buy Step",
+      "count": 798,
+      "color": "#22d3ee"
+    },
+    {
+      "id": "payment",
+      "label": "Payment Started",
+      "count": 776,
+      "color": "#a78bfa"
+    },
+    {
+      "id": "order",
+      "label": "Completed Order",
+      "count": 714,
+      "color": "#34d399"
+    }
+  ],
+  "dropoffs": [
+    {
+      "fromIdx": 1,
+      "label": "Browse / Timeout",
+      "count": 366,
+      "color": "#fb923c"
+    },
+    {
+      "fromIdx": 3,
+      "label": "Payment Decline / Cancel",
+      "count": 62,
+      "color": "#fb7185"
+    }
+  ]
+}

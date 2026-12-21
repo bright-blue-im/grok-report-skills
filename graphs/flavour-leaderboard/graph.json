@@ -1,0 +1,21 @@
+{
+  "id": "flavour-leaderboard",
+  "name": "Flavour Leaderboard",
+  "category": "Product, Flavour & Basket",
+  "question": "Which drink flavours lead unit volume and momentum across the estate?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/flavour-leaderboard/preview.png",
+  "previewGif": "graphs/flavour-leaderboard/preview.gif",
+  "requiredTables": [
+    "orders",
+    "orderentries",
+    "vendingMachines"
+  ],
+  "disclaimers": [
+    "Flavour is parsed from product names and is an estimate.",
+    "Currencies are reported separately (GBP)."
+  ]
+}

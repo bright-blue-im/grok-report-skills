@@ -1,0 +1,214 @@
+{
+  "isSample": true,
+  "title": "Audience Mix by Venue Type — Streamgraph",
+  "subtitle": "Weekly unit share across inferred customer bases · Vertical light-beams mark major UK calendar events",
+  "dateRange": "Jan 1 – Dec 31, 2026 (Sample)",
+  "disclaimer": "Sample data · Customer bases inferred from venue type (no individual shopper IDs stored)",
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "segments": [
+    {
+      "key": "gyms",
+      "name": "Gyms (Weekday Routine Adults)",
+      "color": "#38bdf8",
+      "share": 73.8
+    },
+    {
+      "key": "airports",
+      "name": "Airports (Leisure & Travellers)",
+      "color": "#a78bfa",
+      "share": 21.6
+    },
+    {
+      "key": "campuses",
+      "name": "Campuses (Academic Calendar)",
+      "color": "#34d399",
+      "share": 4.6
+    }
+  ],
+  "events": [
+    {
+      "idx": 1,
+      "label": "Jan Fitness Surge",
+      "delta": "Gyms +24%",
+      "color": "#38bdf8"
+    },
+    {
+      "idx": 7,
+      "label": "Easter Travel",
+      "delta": "Airports +29%",
+      "color": "#a78bfa"
+    },
+    {
+      "idx": 12,
+      "label": "Jun 38°C Heatwave",
+      "delta": "Airports +46%",
+      "color": "#fbbf24"
+    },
+    {
+      "idx": 18,
+      "label": "Uni Term Start",
+      "delta": "Campuses +34%",
+      "color": "#34d399"
+    }
+  ],
+  "points": [
+    {
+      "label": "Jan 1",
+      "gyms": 48.2,
+      "airports": 11.4,
+      "campuses": 2.1
+    },
+    {
+      "label": "Jan 15",
+      "gyms": 59.8,
+      "airports": 10.8,
+      "campuses": 3.4
+    },
+    {
+      "label": "Feb 1",
+      "gyms": 56.1,
+      "airports": 11.9,
+      "campuses": 3.6
+    },
+    {
+      "label": "Feb 15",
+      "gyms": 53.4,
+      "airports": 12.6,
+      "campuses": 3.3
+    },
+    {
+      "label": "Mar 1",
+      "gyms": 52,
+      "airports": 13.1,
+      "campuses": 3.5
+    },
+    {
+      "label": "Mar 15",
+      "gyms": 51.4,
+      "airports": 14.2,
+      "campuses": 3.1
+    },
+    {
+      "label": "Apr 1",
+      "gyms": 49.5,
+      "airports": 16.8,
+      "campuses": 2
+    },
+    {
+      "label": "Apr 15",
+      "gyms": 48.8,
+      "airports": 19.4,
+      "campuses": 1.9
+    },
+    {
+      "label": "May 1",
+      "gyms": 51.2,
+      "airports": 17.5,
+      "campuses": 3.2
+    },
+    {
+      "idx": 9,
+      "label": "May 15",
+      "gyms": 52.6,
+      "airports": 18.8,
+      "campuses": 3
+    },
+    {
+      "label": "Jun 1",
+      "gyms": 53.4,
+      "airports": 20.1,
+      "campuses": 2.4
+    },
+    {
+      "label": "Jun 15",
+      "gyms": 55.2,
+      "airports": 22.8,
+      "campuses": 1.8
+    },
+    {
+      "label": "Jun 26",
+      "gyms": 61.8,
+      "airports": 27.9,
+      "campuses": 1.6
+    },
+    {
+      "label": "Jul 15",
+      "gyms": 54.1,
+      "airports": 25.6,
+      "campuses": 1.4
+    },
+    {
+      "label": "Aug 1",
+      "gyms": 50.4,
+      "airports": 26.2,
+      "campuses": 1.3
+    },
+    {
+      "label": "Aug 15",
+      "gyms": 49.8,
+      "airports": 24.1,
+      "campuses": 1.5
+    },
+    {
+      "label": "Sep 1",
+      "gyms": 53.2,
+      "airports": 19.2,
+      "campuses": 2.8
+    },
+    {
+      "label": "Sep 15",
+      "gyms": 54.8,
+      "airports": 17.4,
+      "campuses": 4.1
+    },
+    {
+      "label": "Oct 1",
+      "gyms": 55.4,
+      "airports": 15.8,
+      "campuses": 4.7
+    },
+    {
+      "label": "Oct 15",
+      "gyms": 54.2,
+      "airports": 14.9,
+      "campuses": 4.4
+    },
+    {
+      "label": "Nov 1",
+      "gyms": 52.8,
+      "airports": 13.6,
+      "campuses": 3.9
+    },
+    {
+      "label": "Nov 15",
+      "gyms": 51.6,
+      "airports": 13.2,
+      "campuses": 4
+    },
+    {
+      "label": "Dec 1",
+      "gyms": 49.1,
+      "airports": 15.6,
+      "campuses": 3.4
+    },
+    {
+      "label": "Dec 15",
+      "gyms": 46.8,
+      "airports": 17.9,
+      "campuses": 2.1
+    }
+  ]
+}

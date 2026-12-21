@@ -1,0 +1,21 @@
+{
+  "id": "fleet-replay-map",
+  "name": "UK Fleet Sales Replay",
+  "category": "Venue & Machine Performance",
+  "question": "How do UK machine sales light up city-by-city across a full 24-hour trading day?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "UK Animated Sales Replay + Synced Stacked Bars",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/fleet-replay-map/preview.png",
+  "previewGif": "graphs/fleet-replay-map/preview.gif",
+  "requiredTables": [
+    "orders",
+    "orderentries",
+    "vendingMachines",
+    "venues"
+  ],
+  "disclaimers": [
+    "Dots are placed at city/town level; simplified UK coastline derived from Natural Earth (Public Domain)."
+  ]
+}

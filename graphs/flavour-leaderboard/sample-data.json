@@ -1,0 +1,98 @@
+{
+  "isSample": true,
+  "title": "Top Flavours — Estate Volume & Momentum",
+  "subtitle": "Cumulative UK flavoured drink units across 4 quarters · Bar-Chart Race with lead-change callouts",
+  "dateRange": "Jan 1 – Dec 31, 2026 (Sample)",
+  "currency": "GBP",
+  "disclaimer": "Sample data · Flavour parsed from product names (estimated) · GBP only",
+  "periods": [
+    "Q1 2026",
+    "Q2 2026",
+    "Q3 2026",
+    "Q4 2026"
+  ],
+  "callout": {
+    "triggerT": 0.58,
+    "badge": "LEAD CHANGE · Q3",
+    "text": "Cola overtook Raspberry for #2 (+19% summer airport surge); Tropical Mango jumped #6 → #4 (+44%)."
+  },
+  "flavours": [
+    {
+      "name": "Orange",
+      "color": "#fb923c",
+      "momentum": "+11%",
+      "series": [
+        68400,
+        146200,
+        229500,
+        304800
+      ]
+    },
+    {
+      "name": "Cola",
+      "color": "#38bdf8",
+      "momentum": "+19%",
+      "series": [
+        36200,
+        81400,
+        138900,
+        184200
+      ]
+    },
+    {
+      "name": "Raspberry",
+      "color": "#f472b6",
+      "momentum": "+4%",
+      "series": [
+        43100,
+        88700,
+        131400,
+        173600
+      ]
+    },
+    {
+      "name": "Tropical Mango",
+      "color": "#fbbf24",
+      "momentum": "+44%",
+      "series": [
+        21500,
+        54800,
+        102400,
+        146900
+      ]
+    },
+    {
+      "name": "Summer Berry",
+      "color": "#a78bfa",
+      "momentum": "+15%",
+      "series": [
+        28900,
+        61200,
+        96100,
+        128400
+      ]
+    },
+    {
+      "name": "Citrus & Lime",
+      "color": "#34d399",
+      "momentum": "+9%",
+      "series": [
+        24100,
+        50900,
+        79800,
+        107200
+      ]
+    },
+    {
+      "name": "White Peach",
+      "color": "#60a5fa",
+      "momentum": "+22%",
+      "series": [
+        14800,
+        34600,
+        59200,
+        86500
+      ]
+    }
+  ]
+}

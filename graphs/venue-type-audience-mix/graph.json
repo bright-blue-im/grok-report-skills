@@ -1,0 +1,22 @@
+{
+  "id": "venue-type-audience-mix",
+  "name": "Venue-Type Audience Mix",
+  "category": "Audience & Demographics",
+  "question": "How do Bright.Blue's three inferred customer bases (Gyms, Airports, Campuses) shift across the year?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "Streamgraph with Event Light-Beams",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/venue-type-audience-mix/preview.png",
+  "previewGif": "graphs/venue-type-audience-mix/preview.gif",
+  "requiredTables": [
+    "orders",
+    "orderentries",
+    "vendingMachines",
+    "venues",
+    "vendingMachineSiteSegments"
+  ],
+  "disclaimers": [
+    "Customer bases are inferred from venue type; Bright.Blue does not store individual shopper demographics today."
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "isSample": true,
+  "title": "Calendar & Weather Behaviour Signals",
+  "subtitle": "Daily estate drink volume with UK holiday/school light-beams, lift callouts, and synchronized temperature strip",
+  "dateRange": "Jan 1 – Dec 31, 2026 (Sample)",
+  "disclaimer": "Sample data · Heat & travel drive Bright.Blue far more than retail days (Black Friday -3% vs. 38°C Heatwave +46% airports)",
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "points": [
+    {
+      "d": "Jan 5",
+      "u": 8200,
+      "temp": 7
+    },
+    {
+      "d": "Jan 15",
+      "u": 10900,
+      "temp": 6
+    },
+    {
+      "d": "Jan 25",
+      "u": 10400,
+      "temp": 7
+    },
+    {
+      "d": "Feb 5",
+      "u": 9800,
+      "temp": 8
+    },
+    {
+      "d": "Feb 15",
+      "u": 9600,
+      "temp": 9
+    },
+    {
+      "d": "Feb 25",
+      "u": 9500,
+      "temp": 10
+    },
+    {
+      "d": "Mar 5",
+      "u": 9700,
+      "temp": 11
+    },
+    {
+      "d": "Mar 15",
+      "u": 9900,
+      "temp": 12
+    },
+    {
+      "d": "Mar 25",
+      "u": 10200,
+      "temp": 13
+    },
+    {
+      "d": "Apr 5",
+      "u": 11800,
+      "temp": 15
+    },
+    {
+      "d": "Apr 15",
+      "u": 11300,
+      "temp": 16
+    },
+    {
+      "d": "Apr 25",
+      "u": 10500,
+      "temp": 15
+    },
+    {
+      "d": "May 5",
+      "u": 11600,
+      "temp": 19
+    },
+    {
+      "d": "May 15",
+      "u": 11100,
+      "temp": 18
+    },
+    {
+      "d": "May 25",
+      "u": 12900,
+      "temp": 24
+    },
+    {
+      "d": "Jun 5",
+      "u": 11800,
+      "temp": 21
+    },
+    {
+      "d": "Jun 15",
+      "u": 12600,
+      "temp": 24
+    },
+    {
+      "d": "Jun 26",
+      "u": 15400,
+      "temp": 36
+    },
+    {
+      "d": "Jul 5",
+      "u": 13200,
+      "temp": 26
+    },
+    {
+      "d": "Jul 15",
+      "u": 12800,
+      "temp": 25
+    },
+    {
+      "d": "Jul 25",
+      "u": 12400,
+      "temp": 24
+    },
+    {
+      "d": "Aug 5",
+      "u": 12100,
+      "temp": 23
+    },
+    {
+      "d": "Aug 15",
+      "u": 11900,
+      "temp": 22
+    },
+    {
+      "d": "Aug 25",
+      "u": 11700,
+      "temp": 21
+    },
+    {
+      "d": "Sep 5",
+      "u": 11200,
+      "temp": 19
+    },
+    {
+      "d": "Sep 15",
+      "u": 11600,
+      "temp": 18
+    },
+    {
+      "d": "Sep 25",
+      "u": 12300,
+      "temp": 16
+    },
+    {
+      "d": "Oct 5",
+      "u": 11400,
+      "temp": 14
+    },
+    {
+      "d": "Oct 15",
+      "u": 10900,
+      "temp": 13
+    },
+    {
+      "d": "Oct 25",
+      "u": 10600,
+      "temp": 12
+    },
+    {
+      "d": "Nov 5",
+      "u": 10200,
+      "temp": 10
+    },
+    {
+      "d": "Nov 15",
+      "u": 9900,
+      "temp": 9
+    },
+    {
+      "d": "Nov 27",
+      "u": 9400,
+      "temp": 8
+    },
+    {
+      "d": "Dec 5",
+      "u": 9600,
+      "temp": 7
+    },
+    {
+      "d": "Dec 15",
+      "u": 10100,
+      "temp": 7
+    },
+    {
+      "d": "Dec 25",
+      "u": 8900,
+      "temp": 6
+    }
+  ],
+  "events": [
+    {
+      "idx": 1,
+      "label": "Jan Fitness",
+      "lift": "+24%",
+      "color": "#38bdf8"
+    },
+    {
+      "idx": 9,
+      "label": "Easter Break",
+      "lift": "+18%",
+      "color": "#a78bfa"
+    },
+    {
+      "idx": 17,
+      "label": "38°C Heatwave",
+      "lift": "+46%",
+      "color": "#fb7185"
+    },
+    {
+      "idx": 26,
+      "label": "Uni Term Start",
+      "lift": "+31%",
+      "color": "#34d399"
+    },
+    {
+      "idx": 32,
+      "label": "Black Friday",
+      "lift": "-3%",
+      "color": "#94a3b8"
+    }
+  ]
+}

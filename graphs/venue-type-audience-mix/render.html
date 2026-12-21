@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Venue-Type Audience Mix — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .vm-kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 10px; flex-shrink: 0;
+    }
+    .vm-kpi {
+      background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .vm-kpi-left { display: flex; align-items: center; gap: 10px; }
+    .vm-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .vm-kpi-name { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .vm-kpi-sub { font-size: 11px; color: var(--text-secondary); }
+    .vm-kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; }
+    .vm-svg-wrap { flex: 1 1 auto; min-height: 0; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Audience &amp; Demographics · Streamgraph + Event Light-Beams</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="vm-kpis" id="kpis"></div>
+      <div class="vm-svg-wrap">
+        <svg id="chart" viewBox="0 0 1180 410" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>Year Progression</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const data = await GrokReport.loadData("./sample-data.json");
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const kpiWrap = document.getElementById("kpis");
+      const kpiVals = {};
+      data.segments.forEach((s) => {
+        const card = document.createElement("div");
+        card.className = "vm-kpi";
+        const [mainName, paren] = s.name.split(" (");
+        card.innerHTML = `
+          <div class="vm-kpi-left">
+            <span class="vm-dot" style="background:${s.color};box-shadow:0 0 10px ${s.color}"></span>
+            <div>
+              <div class="vm-kpi-name">${mainName}</div>
+              <div class="vm-kpi-sub">${paren ? paren.replace(")", "") : ""}</div>
+            </div>
+          </div>
+          <div class="vm-kpi-val" style="color:${s.color}" id="kpi-${s.key}">0.0%</div>
+        `;
+        kpiWrap.appendChild(card);
+        kpiVals[s.key] = card.querySelector("#kpi-" + s.key);
+      });
+
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, parent = svg) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      const padL = 48, padR = 32, topY = 66, botY = 368;
+      const W = 1180 - padL - padR;
+      const H = botY - topY;
+      const pts = data.points;
+      const maxTotal = Math.max(...pts.map((p) => p.gyms + p.airports + p.campuses)) * 1.12;
+
+      const xAt = (i) => padL + (i / (pts.length - 1)) * W;
+      const midY = (topY + botY) / 2;
+      const scaleY = (v) => (v / maxTotal) * (H * 0.92);
+
+      // Defs: gradients + reveal clip
+      const defs = el("defs");
+      data.segments.forEach((s) => {
+        const g = el("linearGradient", { id: "sg-" + s.key, x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
+        el("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": "0.86" }, g);
+        el("stop", { offset: "100%", "stop-color": s.color, "stop-opacity": "0.28" }, g);
+      });
+      const clip = el("clipPath", { id: "reveal-clip" }, defs);
+      const clipRect = el("rect", { x: padL, y: 0, width: 0, height: 410 }, clip);
+
+      // Smooth Catmull-Rom path helper
+      function smoothLine(coords) {
+        let d = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const p0 = coords[Math.max(0, i - 1)];
+          const p1 = coords[i];
+          const p2 = coords[i + 1];
+          const p3 = coords[Math.min(coords.length - 1, i + 2)];
+          const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+          const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+          const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+        }
+        return d;
+      }
+
+      // Compute centered streamgraph envelopes (wiggle-symmetric around midY)
+      const layers = ["gyms", "airports", "campuses"];
+      const layerBounds = { gyms: { top: [], bot: [] }, airports: { top: [], bot: [] }, campuses: { top: [], bot: [] } };
+      pts.forEach((p, i) => {
+        const tot = p.gyms + p.airports + p.campuses;
+        let cur = midY - scaleY(tot) / 2;
+        for (const k of layers) {
+          const h = scaleY(p[k]);
+          layerBounds[k].top.push([xAt(i), cur]);
+          layerBounds[k].bot.push([xAt(i), cur + h]);
+          cur += h;
+        }
+      });
+
+      // Subtle month gridlines + x labels
+      for (let m = 0; m < 12; m++) {
+        const gx = padL + (m / 11) * W;
+        el("line", { x1: gx, y1: topY - 8, x2: gx, y2: botY, stroke: "rgba(148,163,184,0.09)" });
+        const lbl = el("text", { x: gx, y: botY + 24, "text-anchor": "middle", fill: "#64748b", "font-size": "12", "font-family": "var(--font-mono)" });
+        lbl.textContent = data.months[m];
+      }
+
+      // Stream paths inside clipped group
+      const streamGroup = el("g", { "clip-path": "url(#reveal-clip)" });
+      data.segments.forEach((s) => {
+        const topPts = layerBounds[s.key].top;
+        const botPts = [...layerBounds[s.key].bot].reverse();
+        const pathD = smoothLine(topPts) + " L " + botPts[0][0].toFixed(1) + " " + botPts[0][1].toFixed(1) + smoothLine(botPts).slice(1) + " Z";
+        el("path", { d: pathD, fill: "url(#sg-" + s.key + ")", stroke: s.color, "stroke-width": "1.6", "stroke-opacity": "0.85" }, streamGroup);
+      });
+
+      // Leading vertical scanline
+      const scanLine = el("line", { x1: padL, y1: topY - 6, x2: padL, y2: botY, stroke: "#f8fafc", "stroke-width": "1.5", "stroke-opacity": "0.55" });
+
+      // Event Light-Beams
+      const beams = data.events.map((ev) => {
+        const bx = xAt(ev.idx);
+        const g = el("g", { opacity: "0" });
+        const beamGrad = el("linearGradient", { id: "beam-" + ev.idx, x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
+        el("stop", { offset: "0%", "stop-color": ev.color, "stop-opacity": "0.9" }, beamGrad);
+        el("stop", { offset: "100%", "stop-color": ev.color, "stop-opacity": "0.05" }, beamGrad);
+
+        el("rect", { x: bx - 10, y: topY - 12, width: 20, height: botY - topY + 12, fill: "url(#beam-" + ev.idx + ")", opacity: "0.22" }, g);
+        el("line", { x1: bx, y1: topY - 12, x2: bx, y2: botY, stroke: ev.color, "stroke-width": "1.6", "stroke-dasharray": "3 3" }, g);
+
+        // Pill at top
+        const pillW = 148;
+        const px = Math.max(padL, Math.min(1180 - padR - pillW, bx - pillW / 2));
+        el("rect", { x: px, y: 6, width: pillW, height: 42, rx: 9, fill: "#0f172a", stroke: ev.color, "stroke-width": "1.2" }, g);
+        const t1 = el("text", { x: px + pillW / 2, y: 23, "text-anchor": "middle", fill: "#f8fafc", "font-size": "11.5", "font-weight": "700" }, g);
+        t1.textContent = ev.label;
+        const t2 = el("text", { x: px + pillW / 2, y: 39, "text-anchor": "middle", fill: ev.color, "font-size": "11", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        t2.textContent = ev.delta;
+
+        return { ev, bx, g };
+      });
+
+      GrokReport.initGraph({
+        durationMs: 4200,
+        render(t) {
+          const et = GrokReport.easeInOutCubic(t);
+          const curW = Math.max(2, et * W);
+          clipRect.setAttribute("width", curW.toFixed(1));
+          const curX = padL + curW;
+          scanLine.setAttribute("x1", curX.toFixed(1));
+          scanLine.setAttribute("x2", curX.toFixed(1));
+          scanLine.setAttribute("opacity", t > 0.98 ? "0" : "0.65");
+
+          // Update KPI share counters progressively up to current point
+          const endIdx = Math.max(1, Math.min(pts.length - 1, Math.round(et * (pts.length - 1))));
+          let sg = 0, sa = 0, sc = 0;
+          for (let i = 0; i <= endIdx; i++) {
+            sg += pts[i].gyms; sa += pts[i].airports; sc += pts[i].campuses;
+          }
+          const tot = sg + sa + sc || 1;
+          kpiVals.gyms.textContent = ((sg / tot) * 100).toFixed(1) + "%";
+          kpiVals.airports.textContent = ((sa / tot) * 100).toFixed(1) + "%";
+          kpiVals.campuses.textContent = ((sc / tot) * 100).toFixed(1) + "%";
+
+          // Reveal event light-beams as scanline passes them
+          beams.forEach(({ bx, g }) => {
+            const p = GrokReport.clamp01((curX - bx + 18) / 40);
+            g.setAttribute("opacity", p.toFixed(3));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

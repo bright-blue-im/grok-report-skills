@@ -1,0 +1,19 @@
+{
+  "id": "hour-by-weekday-heatmap",
+  "name": "Hour × Weekday Demand Heatmap",
+  "category": "Sales & Revenue",
+  "question": "Which hours and weekdays drive peak vend demand across gyms, offices, and airports?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "24-Hour Radial Clock / Polar Burst",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/hour-by-weekday-heatmap/preview.png",
+  "previewGif": "graphs/hour-by-weekday-heatmap/preview.gif",
+  "requiredTables": [
+    "orders",
+    "orderentries"
+  ],
+  "disclaimers": [
+    "Timestamps converted to Europe/London local time."
+  ]
+}

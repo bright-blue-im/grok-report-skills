@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Flavour Leaderboard — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .fl-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 10px; flex-shrink: 0;
+    }
+    .fl-period-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      color: #e0f2fe; padding: 5px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .fl-callout {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 14px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.10); border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 12px; color: #fef3c7; opacity: 0; transform: translateY(-4px);
+    }
+    .fl-callout-tag {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      color: #0b1120; background: #fbbf24; padding: 2px 7px; border-radius: 6px;
+      white-space: nowrap;
+    }
+    .fl-svg-wrap { flex: 1 1 auto; min-height: 0; width: 100%; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Product &amp; Flavour · Bar-Chart Race</div>
+        <h1 class="gr-title" id="title">Flavour Leaderboard</h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="fl-topbar">
+        <div class="fl-period-badge"><span id="period-label">Q1 2026</span> · <span id="total-units">0</span> units</div>
+        <div class="fl-callout" id="callout">
+          <span class="fl-callout-tag" id="callout-tag"></span>
+          <span id="callout-text"></span>
+        </div>
+      </div>
+      <div class="fl-svg-wrap">
+        <svg id="chart" viewBox="0 0 1180 470" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>Timeline</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const data = await GrokReport.loadData("./sample-data.json");
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+      document.getElementById("callout-tag").textContent = data.callout.badge;
+      document.getElementById("callout-text").textContent = data.callout.text;
+
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, parent = svg) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      const defs = el("defs");
+      data.flavours.forEach((f, idx) => {
+        const g = el("linearGradient", { id: "grad-" + idx, x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
+        el("stop", { offset: "0%", "stop-color": f.color, "stop-opacity": "0.35" }, g);
+        el("stop", { offset: "100%", "stop-color": f.color, "stop-opacity": "0.95" }, g);
+      });
+
+      const leftX = 210, maxBarW = 730, topY = 16, rowH = 62, barH = 38;
+      const gridGroup = el("g");
+      for (let i = 0; i <= 4; i++) {
+        const gx = leftX + (maxBarW * i) / 4;
+        el("line", { x1: gx, y1: 6, x2: gx, y2: 446, stroke: "rgba(148,163,184,0.10)", "stroke-dasharray": "4 4" }, gridGroup);
+      }
+
+      const rows = data.flavours.map((f, idx) => {
+        const g = el("g");
+        const rankBg = el("rect", { x: 8, y: 6, width: 28, height: 26, rx: 7, fill: "rgba(148,163,184,0.12)" }, g);
+        const rankTxt = el("text", { x: 22, y: 24, "text-anchor": "middle", fill: "#94a3b8", "font-size": "13", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        const labelTxt = el("text", { x: 48, y: 24, fill: "#f8fafc", "font-size": "15", "font-weight": "600" }, g);
+        labelTxt.textContent = f.name;
+
+        el("rect", { x: leftX, y: 0, width: maxBarW, height: barH, rx: 9, fill: "rgba(148,163,184,0.06)" }, g);
+        const bar = el("rect", { x: leftX, y: 0, width: 0, height: barH, rx: 9, fill: "url(#grad-" + idx + ")" }, g);
+        const cap = el("rect", { x: leftX, y: 0, width: 4, height: barH, rx: 2, fill: f.color }, g);
+
+        const valTxt = el("text", { x: leftX + 12, y: 24, fill: "#f8fafc", "font-size": "14.5", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        const shareTxt = el("text", { x: leftX + 115, y: 24, fill: "#94a3b8", "font-size": "13", "font-family": "var(--font-mono)" }, g);
+        const momBg = el("rect", { x: 1098, y: 7, width: 68, height: 24, rx: 12, fill: "rgba(52,211,153,0.14)", stroke: "rgba(52,211,153,0.38)" }, g);
+        const momTxt = el("text", { x: 1132, y: 23, "text-anchor": "middle", fill: "#34d399", "font-size": "12", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        momTxt.textContent = f.momentum;
+
+        return { f, idx, g, rankBg, rankTxt, bar, cap, valTxt, shareTxt, momBg, momTxt };
+      });
+
+      const periodEl = document.getElementById("period-label");
+      const totalEl = document.getElementById("total-units");
+      const calloutEl = document.getElementById("callout");
+
+      function interpSeries(series, t) {
+        const scaled = t * (series.length - 1);
+        const i0 = Math.floor(scaled);
+        const i1 = Math.min(series.length - 1, i0 + 1);
+        const frac = GrokReport.easeInOutCubic(scaled - i0);
+        return series[i0] + (series[i1] - series[i0]) * frac;
+      }
+
+      GrokReport.initGraph({
+        durationMs: 4200,
+        render(t) {
+          const entryScale = GrokReport.easeOutCubic(Math.min(1, t / 0.18));
+          const pIdx = Math.min(data.periods.length - 1, Math.floor(t * data.periods.length));
+          periodEl.textContent = data.periods[pIdx];
+
+          const vals = rows.map((r) => ({ r, val: interpSeries(r.f.series, t) * entryScale }));
+          const total = vals.reduce((s, x) => s + x.val, 0) || 1;
+          const maxVal = Math.max(...vals.map((x) => x.val), 1);
+
+          // Rank smoothly by sorting current value
+          const sorted = [...vals].sort((a, b) => b.val - a.val);
+          const rankMap = new Map();
+          sorted.forEach((item, rank) => rankMap.set(item.r.idx, rank));
+
+          totalEl.textContent = GrokReport.fmtNum(total);
+
+          vals.forEach(({ r, val }) => {
+            const rank = rankMap.get(r.idx);
+            const y = topY + rank * rowH;
+            r.g.setAttribute("transform", `translate(0, ${y.toFixed(1)})`);
+            r.rankTxt.textContent = "#" + (rank + 1);
+            r.rankTxt.setAttribute("fill", rank === 0 ? "#fbbf24" : rank === 1 ? "#38bdf8" : "#94a3b8");
+
+            const bw = Math.max(4, (val / maxVal) * maxBarW);
+            r.bar.setAttribute("width", bw.toFixed(1));
+            r.cap.setAttribute("x", (leftX + bw - 4).toFixed(1));
+
+            const labelX = leftX + bw + 14;
+            r.valTxt.setAttribute("x", labelX.toFixed(1));
+            r.valTxt.textContent = GrokReport.fmtNum(val);
+
+            const share = (val / total) * 100;
+            r.shareTxt.setAttribute("x", (labelX + 78).toFixed(1));
+            r.shareTxt.textContent = share.toFixed(1) + "%";
+          });
+
+          const cProg = GrokReport.clamp01((t - data.callout.triggerT) / 0.14);
+          calloutEl.style.opacity = cProg.toFixed(3);
+          calloutEl.style.transform = `translateY(${((1 - cProg) * -6).toFixed(1)}px)`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

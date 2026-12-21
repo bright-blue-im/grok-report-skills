@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Calendar & Weather Behaviour Signals — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .cb-svg-wrap { flex: 1 1 auto; min-height: 0; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Audience &amp; Demographics · Event Light-Beams + Weather Strip</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="cb-svg-wrap">
+        <svg id="chart" viewBox="0 0 1180 480" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>365-Day Cascade</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const data = await GrokReport.loadData("./sample-data.json");
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, parent = svg) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      const padL = 62, padR = 28, topY = 66, botY = 360;
+      const W = 1180 - padL - padR;
+      const H = botY - topY;
+      const pts = data.points;
+      const maxU = 17000, minU = 6000;
+
+      const xAt = (i) => padL + (i / (pts.length - 1)) * W;
+      const yAt = (u) => botY - ((u - minU) / (maxU - minU)) * H;
+
+      const defs = el("defs");
+      const areaGrad = el("linearGradient", { id: "cb-area", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
+      el("stop", { offset: "0%", "stop-color": "#38bdf8", "stop-opacity": "0.42" }, areaGrad);
+      el("stop", { offset: "100%", "stop-color": "#38bdf8", "stop-opacity": "0.02" }, areaGrad);
+
+      const clip = el("clipPath", { id: "cb-clip" }, defs);
+      const clipRect = el("rect", { x: padL, y: 0, width: 0, height: 480 }, clip);
+
+      // Horizontal gridlines & Y ticks
+      [8000, 10000, 12000, 14000, 16000].forEach((val) => {
+        const gy = yAt(val);
+        el("line", { x1: padL, y1: gy, x2: padL + W, y2: gy, stroke: "rgba(148,163,184,0.10)", "stroke-dasharray": "4 4" });
+        const lbl = el("text", { x: padL - 10, y: gy + 4, "text-anchor": "end", fill: "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" });
+        lbl.textContent = (val / 1000).toFixed(0) + "k";
+      });
+
+      // Baseline average line
+      const avgU = pts.reduce((s, p) => s + p.u, 0) / pts.length;
+      el("line", { x1: padL, y1: yAt(avgU), x2: padL + W, y2: yAt(avgU), stroke: "rgba(148,163,184,0.35)", "stroke-dasharray": "6 4" });
+      const avgTxt = el("text", { x: padL + W - 4, y: yAt(avgU) - 6, "text-anchor": "end", fill: "#94a3b8", "font-size": "11", "font-family": "var(--font-mono)" });
+      avgTxt.textContent = "Annual avg " + GrokReport.fmtNum(avgU) + " units/day";
+
+      // Build smooth path
+      const coords = pts.map((p, i) => [xAt(i), yAt(p.u)]);
+      let lineD = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[Math.max(0, i - 1)], p1 = coords[i], p2 = coords[i + 1], p3 = coords[Math.min(coords.length - 1, i + 2)];
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        lineD += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      const areaD = lineD + ` L ${(padL + W).toFixed(1)} ${botY} L ${padL} ${botY} Z`;
+
+      const lineGroup = el("g", { "clip-path": "url(#cb-clip)" });
+      el("path", { d: areaD, fill: "url(#cb-area)" }, lineGroup);
+      el("path", { d: lineD, fill: "none", stroke: "#38bdf8", "stroke-width": "2.8" }, lineGroup);
+
+      // Weather Strip (bottom thermal ribbon)
+      const stripY = 398, stripH = 26;
+      const stripTitle = el("text", { x: padL, y: stripY - 8, fill: "#94a3b8", "font-size": "11", "font-weight": "600" });
+      stripTitle.textContent = "UK MEAN MAX TEMP STRIP (°C) — Cool 6°C → Heatwave 36°C";
+
+      function tempColor(t) {
+        if (t >= 30) return "#fb7185";
+        if (t >= 23) return "#fb923c";
+        if (t >= 18) return "#fbbf24";
+        if (t >= 13) return "#34d399";
+        if (t >= 9)  return "#38bdf8";
+        return "#3b82f6";
+      }
+
+      const cellW = W / pts.length;
+      const weatherCells = pts.map((p, i) => {
+        const rect = el("rect", {
+          x: (padL + i * cellW + 1).toFixed(1),
+          y: stripY,
+          width: Math.max(4, cellW - 2.5).toFixed(1),
+          height: stripH,
+          rx: 4,
+          fill: tempColor(p.temp),
+          opacity: "0"
+        });
+        return { rect, i };
+      });
+
+      // Month labels below weather strip
+      for (let m = 0; m < 12; m++) {
+        const mx = padL + ((m + 0.5) / 12) * W;
+        const ml = el("text", { x: mx, y: stripY + stripH + 20, "text-anchor": "middle", fill: "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" });
+        ml.textContent = data.months[m];
+      }
+
+      // Event Light-Beams & Lift Callouts
+      const beams = data.events.map((ev) => {
+        const bx = xAt(ev.idx);
+        const by = yAt(pts[ev.idx].u);
+        const g = el("g", { opacity: "0" });
+        el("rect", { x: bx - 12, y: topY - 10, width: 24, height: botY - topY + 10, fill: ev.color, opacity: "0.10" }, g);
+        el("line", { x1: bx, y1: topY - 10, x2: bx, y2: botY, stroke: ev.color, "stroke-width": "1.6", "stroke-dasharray": "3 3" }, g);
+        el("circle", { cx: bx, cy: by, r: 6, fill: "#070b14", stroke: ev.color, "stroke-width": "2.6" }, g);
+
+        const pillW = 136;
+        const px = Math.max(padL, Math.min(padL + W - pillW, bx - pillW / 2));
+        el("rect", { x: px, y: 6, width: pillW, height: 42, rx: 9, fill: "#0f172a", stroke: ev.color, "stroke-width": "1.2" }, g);
+        const t1 = el("text", { x: px + pillW / 2, y: 23, "text-anchor": "middle", fill: "#f8fafc", "font-size": "11.5", "font-weight": "700" }, g);
+        t1.textContent = ev.label;
+        const t2 = el("text", { x: px + pillW / 2, y: 39, "text-anchor": "middle", fill: ev.color, "font-size": "12", "font-weight": "700", "font-family": "var(--font-mono)" }, g);
+        t2.textContent = ev.lift;
+
+        return { bx, g };
+      });
+
+      const leadDot = el("circle", { cx: padL, cy: yAt(pts[0].u), r: 5, fill: "#f8fafc", stroke: "#38bdf8", "stroke-width": "2.5" });
+
+      GrokReport.initGraph({
+        durationMs: 4200,
+        render(t) {
+          const et = GrokReport.easeInOutCubic(t);
+          const curW = Math.max(2, et * W);
+          clipRect.setAttribute("width", curW.toFixed(1));
+          const curX = padL + curW;
+
+          const fIdx = et * (pts.length - 1);
+          const i0 = Math.floor(fIdx), i1 = Math.min(pts.length - 1, i0 + 1);
+          const frac = fIdx - i0;
+          const interpU = pts[i0].u + (pts[i1].u - pts[i0].u) * frac;
+          leadDot.setAttribute("cx", curX.toFixed(1));
+          leadDot.setAttribute("cy", yAt(interpU).toFixed(1));
+          leadDot.setAttribute("opacity", t > 0.98 ? "0" : "1");
+
+          weatherCells.forEach(({ rect, i }) => {
+            const p = GrokReport.clamp01((et * pts.length - i) / 2.2);
+            rect.setAttribute("opacity", (p * 0.9).toFixed(3));
+          });
+
+          beams.forEach(({ bx, g }) => {
+            const p = GrokReport.clamp01((curX - bx + 16) / 36);
+            g.setAttribute("opacity", p.toFixed(3));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

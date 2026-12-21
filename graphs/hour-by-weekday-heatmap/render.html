@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hour × Weekday Demand Heatmap — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .hm-peaks {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-bottom: 12px; flex-shrink: 0;
+    }
+    .hm-peak {
+      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 8px 12px; opacity: 0.25;
+      transition: border-color 0.2s ease;
+    }
+    .hm-peak-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+    .hm-peak-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .hm-peak-win { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+    .hm-peak-note { font-size: 11px; color: var(--text-secondary); }
+    .hm-svg-wrap { flex: 1 1 auto; min-height: 0; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Sales &amp; Revenue · Glowing 7×24 Matrix</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="hm-peaks" id="peaks"></div>
+      <div class="hm-svg-wrap">
+        <svg id="chart" viewBox="0 0 1180 390" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <span>Low</span>
+          <span style="display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,#111c33,#1d4ed8,#38bdf8,#34d399,#fbbf24);"></span>
+          <span>Peak</span>
+        </span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const data = await GrokReport.loadData("./sample-data.json");
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const peaksWrap = document.getElementById("peaks");
+      const peakEls = data.peaks.map((pk) => {
+        const div = document.createElement("div");
+        div.className = "hm-peak";
+        div.style.borderLeft = "3px solid " + pk.color;
+        div.innerHTML = `
+          <div class="hm-peak-top">
+            <span class="hm-peak-title">${pk.title}</span>
+            <span class="hm-peak-win" style="color:${pk.color}">${pk.window}</span>
+          </div>
+          <div class="hm-peak-note">${pk.note}</div>
+        `;
+        peaksWrap.appendChild(div);
+        return { pk, el: div };
+      });
+
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, parent = svg) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      const padL = 66, topY = 26, cellW = 45, cellH = 44, gap = 4;
+      const flat = data.matrix.flat();
+      const maxV = Math.max(...flat), minV = Math.min(...flat);
+
+      function heatColor(norm) {
+        if (norm > 0.84) return "#fbbf24";
+        if (norm > 0.65) return "#34d399";
+        if (norm > 0.44) return "#38bdf8";
+        if (norm > 0.24) return "#2563eb";
+        return "#162442";
+      }
+
+      // Hour column headers
+      for (let h = 0; h < 24; h++) {
+        const cx = padL + h * cellW + (cellW - gap) / 2;
+        const lbl = el("text", { x: cx, y: 16, "text-anchor": "middle", fill: h % 3 === 0 ? "#cbd5e1" : "#64748b", "font-size": "11.5", "font-family": "var(--font-mono)" });
+        lbl.textContent = String(h).padStart(2, "0");
+      }
+
+      // Day labels & cells
+      const cells = [];
+      for (let d = 0; d < 7; d++) {
+        const ry = topY + d * cellH;
+        const dl = el("text", { x: padL - 14, y: ry + (cellH - gap) / 2 + 5, "text-anchor": "end", fill: "#cbd5e1", "font-size": "13.5", "font-weight": "600" });
+        dl.textContent = data.days[d];
+
+        for (let h = 0; h < 24; h++) {
+          const val = data.matrix[d][h];
+          const norm = (val - minV) / (maxV - minV || 1);
+          const color = heatColor(norm);
+          const x = padL + h * cellW;
+          const rect = el("rect", {
+            x, y: ry, width: cellW - gap, height: cellH - gap, rx: 7,
+            fill: color,
+            opacity: "0.08",
+            stroke: norm > 0.82 ? "rgba(251,191,36,0.75)" : "rgba(148,163,184,0.08)",
+            "stroke-width": norm > 0.82 ? "1.4" : "0.8"
+          });
+          const txt = el("text", {
+            x: x + (cellW - gap) / 2,
+            y: ry + (cellH - gap) / 2 + 4,
+            "text-anchor": "middle",
+            fill: norm > 0.65 ? "#070b14" : "#e2e8f0",
+            "font-size": "10.5",
+            "font-weight": norm > 0.65 ? "700" : "500",
+            "font-family": "var(--font-mono)",
+            opacity: "0"
+          });
+          txt.textContent = val;
+          cells.push({ h, norm, rect, txt });
+        }
+      }
+
+      const sweepLine = el("rect", { x: padL, y: topY - 4, width: cellW - gap, height: 7 * cellH, rx: 7, fill: "rgba(56,189,248,0.14)", stroke: "#38bdf8", "stroke-width": "1.5" });
+
+      GrokReport.initGraph({
+        durationMs: 4000,
+        render(t) {
+          const et = GrokReport.easeInOutCubic(t);
+          const curHour = et * 24;
+          const sweepX = padL + Math.min(23, curHour) * cellW;
+          sweepLine.setAttribute("x", sweepX.toFixed(1));
+          sweepLine.setAttribute("opacity", t > 0.97 ? "0" : "0.85");
+
+          cells.forEach(({ h, norm, rect, txt }) => {
+            const p = GrokReport.clamp01((curHour - h + 0.5) / 1.5);
+            const baseAlpha = 0.25 + norm * 0.72;
+            rect.setAttribute("opacity", (0.07 + p * (baseAlpha - 0.07)).toFixed(3));
+            txt.setAttribute("opacity", (p * (norm > 0.45 ? 0.95 : 0.62)).toFixed(3));
+          });
+
+          peakEls.forEach(({ pk, el: card }) => {
+            const p = GrokReport.clamp01((curHour - pk.hourStart + 1) / 2.2);
+            card.style.opacity = (0.22 + p * 0.78).toFixed(3);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

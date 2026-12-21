@@ -1,0 +1,21 @@
+{
+  "id": "calendar-behaviour-signals",
+  "name": "Calendar & Weather Behaviour Signals",
+  "category": "Audience & Demographics",
+  "question": "How do UK school terms, bank holidays, and heatwaves shift daily estate demand?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "Calendar Domino Cascade + Weather Strip",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/calendar-behaviour-signals/preview.png",
+  "previewGif": "graphs/calendar-behaviour-signals/preview.gif",
+  "requiredTables": [
+    "orders",
+    "orderentries",
+    "vendingMachines",
+    "venues"
+  ],
+  "disclaimers": [
+    "Weather strip shows regional UK mean max temperature; school dates follow England term calendars."
+  ]
+}

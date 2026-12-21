@@ -1,0 +1,735 @@
+{
+  "version": "1.0.0",
+  "name": "Grok Report Skills",
+  "updatedAt": "2026-12-21",
+  "counts": {
+    "total": 35,
+    "ready": 6,
+    "planned": 26,
+    "comingSoon": 3,
+    "visualStyles": 11
+  },
+  "visualStyles": [
+    {
+      "id": "sankey-flow-river",
+      "name": "Animated Sankey / Flow River",
+      "motion": "Glowing Bezier streams with pulsing particles flowing left-to-right and branching into drop-off exits.",
+      "bestFor": "Session funnels, conversion paths, budget allocation, and customer journey drop-offs.",
+      "usedIn": [
+        "shopper-session-funnel"
+      ]
+    },
+    {
+      "id": "radial-24h-clock",
+      "name": "24-Hour Radial Clock / Polar Burst",
+      "motion": "Circular 24-hour dial that sweeps clockwise, blooming radial bars at peak demand hours.",
+      "bestFor": "Intraday trading rhythms, peak-hour concentration, and circadian venue demand.",
+      "usedIn": [
+        "radial-24h-clock"
+      ]
+    },
+    {
+      "id": "isometric-planogram",
+      "name": "Isometric Machine Planogram Heatmap",
+      "motion": "3D-tilted shelf grid illuminating slot-by-slot by sell-through velocity and out-of-stock risk.",
+      "bestFor": "Eye-level vs. bottom-shelf slot performance, planogram optimization, and restock prioritization.",
+      "usedIn": [
+        "isometric-planogram",
+        "slot-planogram-performance"
+      ]
+    },
+    {
+      "id": "bar-chart-race",
+      "name": "Bar-Chart Race with Lead-Change Callouts",
+      "motion": "Smoothly interpolating ranked horizontal bars with live rank-order swaps and momentum pills.",
+      "bestFor": "Flavour leaderboards, top venues, brand share races, and category rankings over time.",
+      "usedIn": [
+        "flavour-leaderboard",
+        "top-venues-ranking"
+      ]
+    },
+    {
+      "id": "bump-chart-ribbons",
+      "name": "Animated Bump Chart (Rank Ribbons)",
+      "motion": "Glowing rank ribbons weaving across weeks or months to highlight climbs, drops, and crossovers.",
+      "bestFor": "Weekly SKU rank changes, operator standings, and seasonal flavour shifts.",
+      "usedIn": [
+        "bump-chart-ribbons"
+      ]
+    },
+    {
+      "id": "force-bubble-drift",
+      "name": "Force-Bubble Drift (Price vs. Volume)",
+      "motion": "Sized bubbles drifting along motion trails as price elasticity and unit volume shift.",
+      "bestFor": "Price-vs-volume scatter, promotional elasticity, and margin/velocity quadrants.",
+      "usedIn": [
+        "price-vs-volume"
+      ]
+    },
+    {
+      "id": "streamgraph-light-beams",
+      "name": "Streamgraph with Event Light-Beams",
+      "motion": "Organic flowing stacked areas sliced by vertical glowing event beams (heatwaves, holidays, terms).",
+      "bestFor": "Audience mix shifts across venue types and macro event impact over time.",
+      "usedIn": [
+        "venue-type-audience-mix"
+      ]
+    },
+    {
+      "id": "copurchase-constellation",
+      "name": "Co-Purchase Arc Constellation",
+      "motion": "Radial product nodes connected by glowing affinity arcs weighted by basket co-occurrence.",
+      "bestFor": "Multi-line basket affinity, cross-sell bundles, and snack-plus-drink pairings.",
+      "usedIn": [
+        "copurchase-constellation",
+        "basket-copurchase"
+      ]
+    },
+    {
+      "id": "ridgeline-joyplot",
+      "name": "Ridge-Line Joyplot",
+      "motion": "Layered translucent density waves cascading down by category, region, or weekday.",
+      "bestFor": "Comparing hourly demand shapes across venue types, days of week, or product families.",
+      "usedIn": [
+        "ridgeline-joyplot"
+      ]
+    },
+    {
+      "id": "morphing-marimekko",
+      "name": "Morphing Marimekko / Mosaic Grid",
+      "motion": "Variable-width and variable-height tiles morphing smoothly to show two-dimensional share.",
+      "bestFor": "Category mix × venue type share, operator × currency revenue breakdown.",
+      "usedIn": [
+        "marimekko-mosaic",
+        "category-mix"
+      ]
+    },
+    {
+      "id": "calendar-domino-weather",
+      "name": "Calendar Domino Cascade + Weather Strip",
+      "motion": "Daily timeline and cells cascading forward alongside a synchronized weather/event strip and lift callouts.",
+      "bestFor": "Year-long seasonality, heatwave/holiday lift analysis, and behavioural shifts.",
+      "usedIn": [
+        "calendar-behaviour-signals",
+        "calendar-year-heatmap"
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "id": "calendar-behaviour-signals",
+      "name": "Calendar & Weather Behaviour Signals",
+      "category": "Audience & Demographics",
+      "question": "How do UK school terms, bank holidays, and heatwaves shift daily estate demand?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "Calendar Domino Cascade + Weather Strip",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/calendar-behaviour-signals/preview.png",
+      "previewGif": "graphs/calendar-behaviour-signals/preview.gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": [
+        "Weather strip shows regional UK mean max temperature; school dates follow England term calendars."
+      ],
+      "entryHtml": "graphs/calendar-behaviour-signals/render.html",
+      "querySql": "graphs/calendar-behaviour-signals/query.sql",
+      "sampleData": "graphs/calendar-behaviour-signals/sample-data.json"
+    },
+    {
+      "id": "flavour-leaderboard",
+      "name": "Flavour Leaderboard",
+      "category": "Product, Flavour & Basket",
+      "question": "Which drink flavours lead unit volume and momentum across the estate?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/flavour-leaderboard/preview.png",
+      "previewGif": "graphs/flavour-leaderboard/preview.gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines"
+      ],
+      "disclaimers": [
+        "Flavour is parsed from product names and is an estimate.",
+        "Currencies are reported separately (GBP)."
+      ],
+      "entryHtml": "graphs/flavour-leaderboard/render.html",
+      "querySql": "graphs/flavour-leaderboard/query.sql",
+      "sampleData": "graphs/flavour-leaderboard/sample-data.json"
+    },
+    {
+      "id": "fleet-replay-map",
+      "name": "UK Fleet Sales Replay",
+      "category": "Venue & Machine Performance",
+      "question": "How do UK machine sales light up city-by-city across a full 24-hour trading day?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "UK Animated Sales Replay + Synced Stacked Bars",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/fleet-replay-map/preview.png",
+      "previewGif": "graphs/fleet-replay-map/preview.gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": [
+        "Dots are placed at city/town level; simplified UK coastline derived from Natural Earth (Public Domain)."
+      ],
+      "entryHtml": "graphs/fleet-replay-map/render.html",
+      "querySql": "graphs/fleet-replay-map/query.sql",
+      "sampleData": "graphs/fleet-replay-map/sample-data.json"
+    },
+    {
+      "id": "hour-by-weekday-heatmap",
+      "name": "Hour × Weekday Demand Heatmap",
+      "category": "Sales & Revenue",
+      "question": "Which hours and weekdays drive peak vend demand across gyms, offices, and airports?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "24-Hour Radial Clock / Polar Burst",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/hour-by-weekday-heatmap/preview.png",
+      "previewGif": "graphs/hour-by-weekday-heatmap/preview.gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": [
+        "Timestamps converted to Europe/London local time."
+      ],
+      "entryHtml": "graphs/hour-by-weekday-heatmap/render.html",
+      "querySql": "graphs/hour-by-weekday-heatmap/query.sql",
+      "sampleData": "graphs/hour-by-weekday-heatmap/sample-data.json"
+    },
+    {
+      "id": "shopper-session-funnel",
+      "name": "Shopper Session Funnel",
+      "category": "Funnel & Media",
+      "question": "How do machine interactions convert from Screen Touch through Payment to Completed Order?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Sankey / Flow River",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/shopper-session-funnel/preview.png",
+      "previewGif": "graphs/shopper-session-funnel/preview.gif",
+      "requiredTables": [
+        "events",
+        "brandPerfFunnelDaily",
+        "orders"
+      ],
+      "disclaimers": [
+        "Counts represent distinct machine sessions, not unique identified shoppers."
+      ],
+      "entryHtml": "graphs/shopper-session-funnel/render.html",
+      "querySql": "graphs/shopper-session-funnel/query.sql",
+      "sampleData": "graphs/shopper-session-funnel/sample-data.json"
+    },
+    {
+      "id": "venue-type-audience-mix",
+      "name": "Venue-Type Audience Mix",
+      "category": "Audience & Demographics",
+      "question": "How do Bright.Blue's three inferred customer bases (Gyms, Airports, Campuses) shift across the year?",
+      "status": "ready",
+      "dataReadiness": "now",
+      "visualStyle": "Streamgraph with Event Light-Beams",
+      "preferredPreview": "gif",
+      "previewPng": "graphs/venue-type-audience-mix/preview.png",
+      "previewGif": "graphs/venue-type-audience-mix/preview.gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues",
+        "vendingMachineSiteSegments"
+      ],
+      "disclaimers": [
+        "Customer bases are inferred from venue type; Bright.Blue does not store individual shopper demographics today."
+      ],
+      "entryHtml": "graphs/venue-type-audience-mix/render.html",
+      "querySql": "graphs/venue-type-audience-mix/query.sql",
+      "sampleData": "graphs/venue-type-audience-mix/sample-data.json"
+    },
+    {
+      "id": "venue-audience-profile",
+      "name": "Venue Audience Profile",
+      "category": "Audience & Demographics",
+      "question": "What is the stated audience profile, footfall, and dwell estimate for exclusive-storefront venues?",
+      "status": "planned",
+      "dataReadiness": "venue-estimate",
+      "visualStyle": "Morphing Marimekko / Mosaic Grid",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "exclusive_storefront_venues",
+        "exclusive_storefront_venue_machines"
+      ],
+      "disclaimers": [
+        "Venue-level audience estimate only; not per-shopper measured data."
+      ]
+    },
+    {
+      "id": "calendar-year-heatmap",
+      "name": "Full-Year Daily Demand Calendar",
+      "category": "Audience & Demographics",
+      "question": "How does daily vend volume distribute across all 365 days of the year?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Calendar Domino Cascade + Weather Strip",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "age-band-mix",
+      "name": "Aggregate Age-Band Mix (Jan 2027)",
+      "category": "Audience & Demographics",
+      "question": "How do purchases distribute across aggregate shopper age bands?",
+      "status": "coming-soon",
+      "dataReadiness": "jan-2027",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "projected_session_demographics_2027"
+      ],
+      "disclaimers": [
+        "Projected Jan 2027 data set — aggregate bands only with minimum cell size; not live today."
+      ]
+    },
+    {
+      "id": "gender-split-by-venue-type",
+      "name": "Aggregate Gender Split by Venue Type (Jan 2027)",
+      "category": "Audience & Demographics",
+      "question": "How does aggregate shopper gender mix vary across gyms, airports, and campuses?",
+      "status": "coming-soon",
+      "dataReadiness": "jan-2027",
+      "visualStyle": "Morphing Marimekko / Mosaic Grid",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "projected_session_demographics_2027"
+      ],
+      "disclaimers": [
+        "Projected Jan 2027 data set — aggregate bands only; race, mood, and weight intentionally excluded."
+      ]
+    },
+    {
+      "id": "dwell-and-attention",
+      "name": "Dwell Time & Gaze Attention Funnel (Jan 2027)",
+      "category": "Audience & Demographics",
+      "question": "How do passers-by convert through approach, gaze attention, dwell, and purchase?",
+      "status": "coming-soon",
+      "dataReadiness": "jan-2027",
+      "visualStyle": "Animated Sankey / Flow River",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "projected_session_demographics_2027"
+      ],
+      "disclaimers": [
+        "Projected Jan 2027 sensor/camera data set; not live today."
+      ]
+    },
+    {
+      "id": "sales-pulse-minute",
+      "name": "Minute-by-Minute Sales Pulse",
+      "category": "Sales & Revenue",
+      "question": "How do drink and snack sales pulse minute-by-minute across the trading day with click drill-downs?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Streamgraph with Event Light-Beams",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines"
+      ],
+      "disclaimers": [
+        "Currencies reported separately."
+      ]
+    },
+    {
+      "id": "daily-revenue-trend",
+      "name": "Daily Revenue & Units Trend",
+      "category": "Sales & Revenue",
+      "question": "What is the daily trajectory of gross revenue and unit sales by currency?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Calendar Domino Cascade + Weather Strip",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": [
+        "Gross includes VAT unless before-VAT is requested; currencies kept separate."
+      ]
+    },
+    {
+      "id": "average-order-value",
+      "name": "Average Order Value (AOV) Trend",
+      "category": "Sales & Revenue",
+      "question": "How is average spend per completed order trending over time?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Bump Chart (Rank Ribbons)",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "top-venues-ranking",
+      "name": "Top Venues Bar-Chart Race",
+      "category": "Venue & Machine Performance",
+      "question": "Which venues lead the estate by units and gross revenue over the selected period?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "rate-of-sale-by-venue",
+      "name": "Rate of Sale by Venue (Units / Machine / Day)",
+      "category": "Venue & Machine Performance",
+      "question": "Which venues achieve the highest rate of sale per LIVE machine per calendar day?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": [
+        "Denominator uses LIVE machines at each venue, not only machines with sales."
+      ]
+    },
+    {
+      "id": "machine-health-failures",
+      "name": "Machine Health & Vend Failure Monitor",
+      "category": "Venue & Machine Performance",
+      "question": "Which machines or venues have the most open temperature incidents or vend failures?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Isometric Machine Planogram Heatmap",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "events",
+        "machineHealthSummaries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "flavour-venue-concentration",
+      "name": "Flavour Venue Concentration vs. Network",
+      "category": "Product, Flavour & Basket",
+      "question": "Which flavours over-index at a specific venue (e.g., Manchester Airport) versus the estate average?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": [
+        "Flavour parsed from product names."
+      ]
+    },
+    {
+      "id": "category-mix",
+      "name": "Category Mix Breakdown",
+      "category": "Product, Flavour & Basket",
+      "question": "How do units and revenue split across Energy, Hydration, Protein, Snacks, and Essentials?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Morphing Marimekko / Mosaic Grid",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "basket-copurchase",
+      "name": "Basket Co-Purchase Pairs",
+      "category": "Product, Flavour & Basket",
+      "question": "Which products are most frequently bought together in multi-line orders?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Co-Purchase Arc Constellation",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "price-vs-volume",
+      "name": "Price vs. Volume Elasticity Drift",
+      "category": "Product, Flavour & Basket",
+      "question": "How does unit volume relate to retail price across categories and SKUs?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Force-Bubble Drift (Price vs. Volume)",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "brand-category-share",
+      "name": "Brand Share of Category Shelf",
+      "category": "Product, Flavour & Basket",
+      "question": "What share of category units does a brand capture on estate machines that stock it?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Streamgraph with Event Light-Beams",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "brandSalesSummaries",
+        "brandPerfShelfDaily",
+        "brands"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "product-launch-ramp",
+      "name": "New Product Launch Ramp-Up",
+      "category": "Product, Flavour & Basket",
+      "question": "How quickly do newly launched SKUs accumulate unit sales from Day 1?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Bump Chart (Rank Ribbons)",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "products"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "slot-planogram-performance",
+      "name": "Planogram Slot Performance",
+      "category": "Product, Flavour & Basket",
+      "question": "Which physical shelf rows and slot positions sell fastest inside a machine?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Isometric Machine Planogram Heatmap",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orderentries",
+        "vendingSlots",
+        "vendingMachines"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "ad-plays-vs-sales",
+      "name": "Ad Plays vs. Machine Sales Timeline",
+      "category": "Funnel & Media",
+      "question": "How do recorded ad play counts move alongside product sales over time?",
+      "status": "planned",
+      "dataReadiness": "partial",
+      "visualStyle": "Streamgraph with Event Light-Beams",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "machinePlayCounts",
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": [
+        "Ad plays are aggregate counts per machine, not yet tied directly to individual shopper sessions."
+      ]
+    },
+    {
+      "id": "offer-scans-clicks",
+      "name": "Partner Offer Scans & Click-Throughs",
+      "category": "Funnel & Media",
+      "question": "How many shoppers scan on-screen partner offers and click through by phase?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Sankey / Flow River",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "partnerOfferScans",
+        "partnerOfferClicks"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "promo-redemptions",
+      "name": "Promo Code Redemptions & Lift",
+      "category": "Funnel & Media",
+      "question": "How many promo codes are redeemed over time and what discount lift do they generate?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Bar-Chart Race with Lead-Change Callouts",
+      "preferredPreview": "png",
+      "requiredTables": [
+        "promoCodes",
+        "promoCodeUsages",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "weekly-trend-by-operator",
+      "name": "Weekly Volume Trend by Operator",
+      "category": "Growth & Cohorts",
+      "question": "How are weekly unit sales trending across top operators?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Bump Chart (Rank Ribbons)",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendors"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "sankey-flow-river",
+      "name": "Category-to-Venue Sankey Flow River",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "How does gross revenue flow from Venue Types -> Product Categories -> Top Brands?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Sankey / Flow River",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "radial-24h-clock",
+      "name": "24-Hour Radial Demand Clock",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "What does the estate's 24-hour circadian sales pulse look like on a sweeping polar dial?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "24-Hour Radial Clock / Polar Burst",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "isometric-planogram",
+      "name": "Isometric 3D Machine Planogram",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "Which eye-level and lower-deck slots drive velocity and go out of stock fastest?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Isometric Machine Planogram Heatmap",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orderentries",
+        "vendingSlots",
+        "slotStockHistory"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "bump-chart-ribbons",
+      "name": "Flavour & Brand Rank Ribbons (Bump Chart)",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "Which flavours or brands climbed or dropped in rank month by month?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Animated Bump Chart (Rank Ribbons)",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "copurchase-constellation",
+      "name": "Co-Purchase Arc Constellation",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "Which products orbit each other with the strongest multi-item basket affinity?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Co-Purchase Arc Constellation",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "ridgeline-joyplot",
+      "name": "Venue-Type Demand Ridge-Line Joyplot",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "How do hourly demand density curves compare across gyms, airports, campuses, and offices?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Ridge-Line Joyplot",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": []
+    },
+    {
+      "id": "marimekko-mosaic",
+      "name": "Morphing Category × Venue Marimekko Mosaic",
+      "category": "Wave 2 Boardroom Visuals",
+      "question": "How does category share scale simultaneously with total venue-segment revenue?",
+      "status": "planned",
+      "dataReadiness": "now",
+      "visualStyle": "Morphing Marimekko / Mosaic Grid",
+      "preferredPreview": "gif",
+      "requiredTables": [
+        "orders",
+        "orderentries",
+        "vendingMachines",
+        "venues"
+      ],
+      "disclaimers": []
+    }
+  ]
+}

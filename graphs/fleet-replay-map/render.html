@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UK Fleet Sales Replay — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .fr-grid {
+      flex: 1 1 auto; min-height: 0;
+      display: grid; grid-template-columns: 420px 1fr; gap: 18px;
+    }
+    .fr-map-card {
+      background: rgba(7, 11, 20, 0.72); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 10px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fr-clock-pill {
+      position: absolute; top: 12px; left: 12px;
+      padding: 5px 11px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.45);
+      font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #38bdf8;
+    }
+    .fr-right {
+      display: flex; flex-direction: column; gap: 14px; min-height: 0;
+    }
+    .fr-kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex-shrink: 0;
+    }
+    .fr-kpi {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .fr-kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 4px; }
+    .fr-kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text-primary); }
+    .fr-kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .fr-bars-card {
+      flex: 1 1 auto; min-height: 0;
+      background: rgba(7, 11, 20, 0.55); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px 10px; display: flex; flex-direction: column;
+    }
+    .fr-bars-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; flex-shrink: 0;
+    }
+    .fr-bars-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .fr-legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--text-secondary); }
+    .fr-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .fr-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Venue &amp; Machine Performance · UK Fleet Replay + Synced Bars</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="fr-grid">
+        <div class="fr-map-card">
+          <div class="fr-clock-pill" id="clock">00:00 UK</div>
+          <svg id="map-svg" viewBox="170 280 710 1090" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="fr-right">
+          <div class="fr-kpis">
+            <div class="fr-kpi">
+              <div class="fr-kpi-lbl">Gross Sales (GBP)</div>
+              <div class="fr-kpi-val" id="kpi-gross" style="color:#34d399">£0</div>
+              <div class="fr-kpi-sub">Cumulative incl. VAT</div>
+            </div>
+            <div class="fr-kpi">
+              <div class="fr-kpi-lbl">Completed Vends</div>
+              <div class="fr-kpi-val" id="kpi-vends" style="color:#38bdf8">0</div>
+              <div class="fr-kpi-sub">Across 24h trading day</div>
+            </div>
+            <div class="fr-kpi">
+              <div class="fr-kpi-lbl">Active Terminals</div>
+              <div class="fr-kpi-val" id="kpi-terms" style="color:#a78bfa">0</div>
+              <div class="fr-kpi-sub" id="kpi-venues">334 venues live</div>
+            </div>
+          </div>
+
+          <div class="fr-bars-card">
+            <div class="fr-bars-head">
+              <span class="fr-bars-title">Synchronized Hourly Vends by Venue Type</span>
+              <div class="fr-legend">
+                <span><i style="background:#38bdf8"></i>Gyms</span>
+                <span><i style="background:#a78bfa"></i>Airports</span>
+                <span><i style="background:#34d399"></i>Campuses</span>
+              </div>
+            </div>
+            <div style="flex:1 1 auto;min-height:0;">
+              <svg id="bars-svg" viewBox="0 0 700 280" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>24h Replay</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script>
+    (async function () {
+      const [data, coast] = await Promise.all([
+        GrokReport.loadData("./sample-data.json"),
+        fetch("../../shared/geo/uk-coast.json").then((r) => r.json())
+      ]);
+
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      document.getElementById("kpi-venues").textContent = data.totals.venues + " venues live";
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (parent, tag, attrs = {}) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        parent.appendChild(n);
+        return n;
+      };
+
+      // --- UK MAP ---
+      const mapSvg = document.getElementById("map-svg");
+      mk(mapSvg, "path", { d: coast.ie, fill: "#0f172a", stroke: "rgba(148,163,184,0.22)", "stroke-width": "2" });
+      mk(mapSvg, "path", { d: coast.uk, fill: "#16233b", stroke: "rgba(56,189,248,0.48)", "stroke-width": "2.4" });
+
+      const cityEls = data.cities.map((c) => {
+        const g = mk(mapSvg, "g");
+        const pulse = mk(g, "circle", { cx: c.x, cy: c.y, r: 8, fill: "none", stroke: c.color, "stroke-width": "3", opacity: "0" });
+        const glow = mk(g, "circle", { cx: c.x, cy: c.y, r: 10, fill: c.color, opacity: "0.22" });
+        const dot = mk(g, "circle", { cx: c.x, cy: c.y, r: 5, fill: c.color, stroke: "#f8fafc", "stroke-width": "1.6" });
+        if (c.weight >= 9) {
+          const lbl = mk(g, "text", {
+            x: c.name === "London" ? c.x + 22 : (c.name === "Manchester" || c.name === "Glasgow") ? c.x - 20 : c.x + 18,
+            y: c.name === "Manchester" ? c.y - 16 : c.y + 6,
+            "text-anchor": (c.name === "Manchester" || c.name === "Glasgow") ? "end" : "start",
+            fill: "#e2e8f0",
+            "font-size": "22",
+            "font-weight": "700",
+            "font-family": "var(--font-sans)"
+          });
+          lbl.textContent = c.name;
+        }
+        return { c, pulse, glow, dot };
+      });
+
+      // --- STACKED HOURLY BARS ---
+      const barsSvg = document.getElementById("bars-svg");
+      const padL = 40, padR = 12, topY = 14, botY = 244;
+      const bwTotal = 700 - padL - padR;
+      const colW = bwTotal / 24;
+      const maxH = Math.max(...data.hourly.map((h) => h.gyms + h.airports + h.campuses)) * 1.1;
+
+      [250, 500, 750].forEach((v) => {
+        const gy = botY - (v / maxH) * (botY - topY);
+        mk(barsSvg, "line", { x1: padL, y1: gy, x2: 700 - padR, y2: gy, stroke: "rgba(148,163,184,0.10)", "stroke-dasharray": "3 3" });
+        const lt = mk(barsSvg, "text", { x: padL - 8, y: gy + 4, "text-anchor": "end", fill: "#64748b", "font-size": "10.5", "font-family": "var(--font-mono)" });
+        lt.textContent = v;
+      });
+
+      const barCols = data.hourly.map((row, idx) => {
+        const x = padL + idx * colW + 3;
+        const w = Math.max(8, colW - 6);
+        const rGyms = mk(barsSvg, "rect", { x, y: botY, width: w, height: 0, rx: 2, fill: "#38bdf8" });
+        const rAir  = mk(barsSvg, "rect", { x, y: botY, width: w, height: 0, rx: 2, fill: "#a78bfa" });
+        const rCamp = mk(barsSvg, "rect", { x, y: botY, width: w, height: 0, rx: 2, fill: "#34d399" });
+        if (idx % 3 === 0 || idx === 23) {
+          const xl = mk(barsSvg, "text", { x: x + w / 2, y: botY + 18, "text-anchor": "middle", fill: "#64748b", "font-size": "10.5", "font-family": "var(--font-mono)" });
+          xl.textContent = String(idx).padStart(2, "0") + "h";
+        }
+        return { row, idx, rGyms, rAir, rCamp };
+      });
+
+      const totalHourlyUnits = data.hourly.reduce((s, r) => s + r.gyms + r.airports + r.campuses, 0);
+      const clockEl = document.getElementById("clock");
+      const kGross = document.getElementById("kpi-gross");
+      const kVends = document.getElementById("kpi-vends");
+      const kTerms = document.getElementById("kpi-terms");
+
+      GrokReport.initGraph({
+        durationMs: 4400,
+        render(t) {
+          const et = GrokReport.easeInOutCubic(t);
+          const curHourFloat = et * 23.98;
+          const hh = Math.floor(curHourFloat);
+          const mm = Math.floor((curHourFloat - hh) * 60);
+          clockEl.textContent = String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0") + " UK";
+
+          // Accumulate vends up to current hour
+          let accUnits = 0;
+          barCols.forEach(({ row, idx, rGyms, rAir, rCamp }) => {
+            const p = GrokReport.clamp01(curHourFloat - idx + 0.6);
+            const gH = (row.gyms / maxH) * (botY - topY) * p;
+            const aH = (row.airports / maxH) * (botY - topY) * p;
+            const cH = (row.campuses / maxH) * (botY - topY) * p;
+
+            rGyms.setAttribute("y", (botY - gH).toFixed(1));
+            rGyms.setAttribute("height", gH.toFixed(1));
+            rAir.setAttribute("y", (botY - gH - aH).toFixed(1));
+            rAir.setAttribute("height", aH.toFixed(1));
+            rCamp.setAttribute("y", (botY - gH - aH - cH).toFixed(1));
+            rCamp.setAttribute("height", cH.toFixed(1));
+
+            accUnits += (row.gyms + row.airports + row.campuses) * p;
+          });
+
+          const frac = Math.min(1, accUnits / totalHourlyUnits);
+          kGross.textContent = GrokReport.fmtGBP(data.totals.grossGbp * frac);
+          kVends.textContent = GrokReport.fmtNum(data.totals.vends * frac);
+          kTerms.textContent = GrokReport.fmtNum(data.totals.activeTerminals * Math.min(1, Math.pow(et, 0.45)));
+
+          // Animate city vend dots & ripple rings
+          cityEls.forEach(({ c, pulse, glow, dot }, idx) => {
+            const baseR = 6 + Math.sqrt(c.weight) * 3.1;
+            const scale = 0.35 + 0.65 * Math.min(1, et * 1.25);
+            dot.setAttribute("r", (baseR * scale).toFixed(1));
+            glow.setAttribute("r", (baseR * scale * 1.85).toFixed(1));
+
+            const wave = ((t * 3.2 + idx * 0.17) % 1);
+            pulse.setAttribute("r", (baseR * scale + wave * 34).toFixed(1));
+            pulse.setAttribute("opacity", (t > 0.98 ? 0 : (1 - wave) * 0.72).toFixed(2));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

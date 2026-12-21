@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "description": "11 boardroom animated visualization styles available for Grok Report Skills graphs.",
+  "styles": [
+    {
+      "id": "sankey-flow-river",
+      "name": "Animated Sankey / Flow River",
+      "motion": "Glowing Bezier streams with pulsing particles flowing left-to-right and branching into drop-off exits.",
+      "bestFor": "Session funnels, conversion paths, budget allocation, and customer journey drop-offs.",
+      "usedIn": [
+        "shopper-session-funnel"
+      ]
+    },
+    {
+      "id": "radial-24h-clock",
+      "name": "24-Hour Radial Clock / Polar Burst",
+      "motion": "Circular 24-hour dial that sweeps clockwise, blooming radial bars at peak demand hours.",
+      "bestFor": "Intraday trading rhythms, peak-hour concentration, and circadian venue demand.",
+      "usedIn": [
+        "radial-24h-clock"
+      ]
+    },
+    {
+      "id": "isometric-planogram",
+      "name": "Isometric Machine Planogram Heatmap",
+      "motion": "3D-tilted shelf grid illuminating slot-by-slot by sell-through velocity and out-of-stock risk.",
+      "bestFor": "Eye-level vs. bottom-shelf slot performance, planogram optimization, and restock prioritization.",
+      "usedIn": [
+        "isometric-planogram",
+        "slot-planogram-performance"
+      ]
+    },
+    {
+      "id": "bar-chart-race",
+      "name": "Bar-Chart Race with Lead-Change Callouts",
+      "motion": "Smoothly interpolating ranked horizontal bars with live rank-order swaps and momentum pills.",
+      "bestFor": "Flavour leaderboards, top venues, brand share races, and category rankings over time.",
+      "usedIn": [
+        "flavour-leaderboard",
+        "top-venues-ranking"
+      ]
+    },
+    {
+      "id": "bump-chart-ribbons",
+      "name": "Animated Bump Chart (Rank Ribbons)",
+      "motion": "Glowing rank ribbons weaving across weeks or months to highlight climbs, drops, and crossovers.",
+      "bestFor": "Weekly SKU rank changes, operator standings, and seasonal flavour shifts.",
+      "usedIn": [
+        "bump-chart-ribbons"
+      ]
+    },
+    {
+      "id": "force-bubble-drift",
+      "name": "Force-Bubble Drift (Price vs. Volume)",
+      "motion": "Sized bubbles drifting along motion trails as price elasticity and unit volume shift.",
+      "bestFor": "Price-vs-volume scatter, promotional elasticity, and margin/velocity quadrants.",
+      "usedIn": [
+        "price-vs-volume"
+      ]
+    },
+    {
+      "id": "streamgraph-light-beams",
+      "name": "Streamgraph with Event Light-Beams",
+      "motion": "Organic flowing stacked areas sliced by vertical glowing event beams (heatwaves, holidays, terms).",
+      "bestFor": "Audience mix shifts across venue types and macro event impact over time.",
+      "usedIn": [
+        "venue-type-audience-mix"
+      ]
+    },
+    {
+      "id": "copurchase-constellation",
+      "name": "Co-Purchase Arc Constellation",
+      "motion": "Radial product nodes connected by glowing affinity arcs weighted by basket co-occurrence.",
+      "bestFor": "Multi-line basket affinity, cross-sell bundles, and snack-plus-drink pairings.",
+      "usedIn": [
+        "copurchase-constellation",
+        "basket-copurchase"
+      ]
+    },
+    {
+      "id": "ridgeline-joyplot",
+      "name": "Ridge-Line Joyplot",
+      "motion": "Layered translucent density waves cascading down by category, region, or weekday.",
+      "bestFor": "Comparing hourly demand shapes across venue types, days of week, or product families.",
+      "usedIn": [
+        "ridgeline-joyplot"
+      ]
+    },
+    {
+      "id": "morphing-marimekko",
+      "name": "Morphing Marimekko / Mosaic Grid",
+      "motion": "Variable-width and variable-height tiles morphing smoothly to show two-dimensional share.",
+      "bestFor": "Category mix × venue type share, operator × currency revenue breakdown.",
+      "usedIn": [
+        "marimekko-mosaic",
+        "category-mix"
+      ]
+    },
+    {
+      "id": "calendar-domino-weather",
+      "name": "Calendar Domino Cascade + Weather Strip",
+      "motion": "Daily timeline and cells cascading forward alongside a synchronized weather/event strip and lift callouts.",
+      "bestFor": "Year-long seasonality, heatwave/holiday lift analysis, and behavioural shifts.",
+      "usedIn": [
+        "calendar-behaviour-signals",
+        "calendar-year-heatmap"
+      ]
+    }
+  ]
+}
