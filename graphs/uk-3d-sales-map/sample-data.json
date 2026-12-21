@@ -1,0 +1,310 @@
+{
+  "isSample": true,
+  "title": "UK 3D Sales Flythrough",
+  "subtitle": "Camera flies in over a tilted 3D UK as city sales towers rise, synced with the cumulative sales curve",
+  "dateRange": "1 – 30 Nov 2026 (Sample)",
+  "currency": "GBP",
+  "disclaimer": "Sample data · Towers at city centroids (rounded coordinates) · Coastline: ONS Countries (Dec 2023) Boundaries, OGL v3.0 · GBP only",
+  "segments": [
+    {
+      "key": "gyms",
+      "name": "Gyms",
+      "color": "#38bdf8"
+    },
+    {
+      "key": "airports",
+      "name": "Airports",
+      "color": "#a78bfa"
+    },
+    {
+      "key": "campuses",
+      "name": "Campuses & Other",
+      "color": "#34d399"
+    }
+  ],
+  "cities": [
+    {
+      "name": "London",
+      "lat": 51.51,
+      "lon": -0.13,
+      "gyms": 3120,
+      "airports": 1640,
+      "campuses": 620,
+      "venues": 38
+    },
+    {
+      "name": "Manchester",
+      "lat": 53.48,
+      "lon": -2.24,
+      "gyms": 1480,
+      "airports": 1210,
+      "campuses": 410,
+      "venues": 21
+    },
+    {
+      "name": "Birmingham",
+      "lat": 52.48,
+      "lon": -1.9,
+      "gyms": 1290,
+      "airports": 520,
+      "campuses": 330,
+      "venues": 17
+    },
+    {
+      "name": "Glasgow",
+      "lat": 55.86,
+      "lon": -4.25,
+      "gyms": 980,
+      "airports": 460,
+      "campuses": 240,
+      "venues": 12
+    },
+    {
+      "name": "Edinburgh",
+      "lat": 55.95,
+      "lon": -3.19,
+      "gyms": 760,
+      "airports": 610,
+      "campuses": 290,
+      "venues": 11
+    },
+    {
+      "name": "Leeds",
+      "lat": 53.8,
+      "lon": -1.55,
+      "gyms": 840,
+      "airports": 180,
+      "campuses": 310,
+      "venues": 10
+    },
+    {
+      "name": "Liverpool",
+      "lat": 53.41,
+      "lon": -2.99,
+      "gyms": 720,
+      "airports": 260,
+      "campuses": 230,
+      "venues": 9
+    },
+    {
+      "name": "Bristol",
+      "lat": 51.45,
+      "lon": -2.59,
+      "gyms": 690,
+      "airports": 210,
+      "campuses": 260,
+      "venues": 9
+    },
+    {
+      "name": "Newcastle",
+      "lat": 54.98,
+      "lon": -1.61,
+      "gyms": 610,
+      "airports": 190,
+      "campuses": 220,
+      "venues": 8
+    },
+    {
+      "name": "Sheffield",
+      "lat": 53.38,
+      "lon": -1.47,
+      "gyms": 560,
+      "airports": 0,
+      "campuses": 240,
+      "venues": 7
+    },
+    {
+      "name": "Nottingham",
+      "lat": 52.95,
+      "lon": -1.15,
+      "gyms": 520,
+      "airports": 140,
+      "campuses": 210,
+      "venues": 7
+    },
+    {
+      "name": "Brighton",
+      "lat": 50.82,
+      "lon": -0.14,
+      "gyms": 480,
+      "airports": 0,
+      "campuses": 190,
+      "venues": 6
+    },
+    {
+      "name": "Cardiff",
+      "lat": 51.48,
+      "lon": -3.18,
+      "gyms": 450,
+      "airports": 90,
+      "campuses": 170,
+      "venues": 6
+    },
+    {
+      "name": "Southampton",
+      "lat": 50.9,
+      "lon": -1.4,
+      "gyms": 380,
+      "airports": 160,
+      "campuses": 150,
+      "venues": 5
+    },
+    {
+      "name": "Belfast",
+      "lat": 54.6,
+      "lon": -5.93,
+      "gyms": 360,
+      "airports": 170,
+      "campuses": 120,
+      "venues": 5
+    },
+    {
+      "name": "Leicester",
+      "lat": 52.64,
+      "lon": -1.13,
+      "gyms": 340,
+      "airports": 0,
+      "campuses": 130,
+      "venues": 4
+    },
+    {
+      "name": "Aberdeen",
+      "lat": 57.15,
+      "lon": -2.09,
+      "gyms": 260,
+      "airports": 150,
+      "campuses": 80,
+      "venues": 4
+    },
+    {
+      "name": "Norwich",
+      "lat": 52.63,
+      "lon": 1.3,
+      "gyms": 230,
+      "airports": 0,
+      "campuses": 110,
+      "venues": 3
+    },
+    {
+      "name": "Plymouth",
+      "lat": 50.37,
+      "lon": -4.14,
+      "gyms": 210,
+      "airports": 0,
+      "campuses": 90,
+      "venues": 3
+    },
+    {
+      "name": "York",
+      "lat": 53.96,
+      "lon": -1.08,
+      "gyms": 190,
+      "airports": 0,
+      "campuses": 120,
+      "venues": 3
+    },
+    {
+      "name": "Oxford",
+      "lat": 51.75,
+      "lon": -1.26,
+      "gyms": 170,
+      "airports": 0,
+      "campuses": 160,
+      "venues": 3
+    },
+    {
+      "name": "Cambridge",
+      "lat": 52.21,
+      "lon": 0.12,
+      "gyms": 150,
+      "airports": 0,
+      "campuses": 170,
+      "venues": 3
+    },
+    {
+      "name": "Exeter",
+      "lat": 50.72,
+      "lon": -3.53,
+      "gyms": 140,
+      "airports": 40,
+      "campuses": 70,
+      "venues": 2
+    },
+    {
+      "name": "Inverness",
+      "lat": 57.48,
+      "lon": -4.22,
+      "gyms": 90,
+      "airports": 60,
+      "campuses": 20,
+      "venues": 2
+    }
+  ],
+  "timeline": [
+    {
+      "label": "1 Nov",
+      "grossGbp": 3470
+    },
+    {
+      "label": "3 Nov",
+      "grossGbp": 3760
+    },
+    {
+      "label": "5 Nov",
+      "grossGbp": 4000
+    },
+    {
+      "label": "7 Nov",
+      "grossGbp": 3640
+    },
+    {
+      "label": "9 Nov",
+      "grossGbp": 4360
+    },
+    {
+      "label": "11 Nov",
+      "grossGbp": 4270
+    },
+    {
+      "label": "13 Nov",
+      "grossGbp": 4970
+    },
+    {
+      "label": "15 Nov",
+      "grossGbp": 4710
+    },
+    {
+      "label": "17 Nov",
+      "grossGbp": 4850
+    },
+    {
+      "label": "19 Nov",
+      "grossGbp": 5320
+    },
+    {
+      "label": "21 Nov",
+      "grossGbp": 5110
+    },
+    {
+      "label": "23 Nov",
+      "grossGbp": 5700
+    },
+    {
+      "label": "25 Nov",
+      "grossGbp": 5510
+    },
+    {
+      "label": "27 Nov",
+      "grossGbp": 6190
+    },
+    {
+      "label": "29 Nov",
+      "grossGbp": 5920
+    },
+    {
+      "label": "30 Nov",
+      "grossGbp": 6370
+    }
+  ],
+  "avgOrderGbp": 3.0
+}

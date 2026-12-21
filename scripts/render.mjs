@@ -96,6 +96,7 @@ async function chromePdf(url, outPdf) {
       "--disable-gpu",
       "--disable-dev-shm-usage",
       "--no-pdf-header-footer",
+      "--window-size=1280,720", // match the 1280x720 screenshot viewport so canvas graphs lay out (and size their bitmap) identically in PDF
       "--virtual-time-budget=1200",
       `--print-to-pdf=${outPdf}`,
       url

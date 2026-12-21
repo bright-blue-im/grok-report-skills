@@ -1,0 +1,5 @@
+/* UK 3D Sales Flythrough — print / PDF refinements */
+@media print {
+  .td-map-card, .td-card, .td-kpi { background: #0b1220 !important; }
+  .td-legend, .td-cam-pill { background: #0b1220 !important; }
+}

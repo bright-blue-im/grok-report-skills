@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UK 3D Sales Flythrough — Grok Report Skills</title>
+  <link rel="stylesheet" href="../../shared/theme/theme.css" />
+  <link rel="stylesheet" href="./print.css" />
+  <style>
+    .td-grid {
+      flex: 1 1 auto; min-height: 0;
+      display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 16px;
+    }
+    .td-map-card {
+      position: relative; min-height: 0; overflow: hidden;
+      background: radial-gradient(600px 380px at 50% 60%, rgba(30, 58, 110, 0.35), rgba(7, 11, 20, 0.2) 70%);
+      border: 1px solid var(--border-subtle); border-radius: 16px;
+    }
+    .td-map-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .td-legend {
+      position: absolute; left: 14px; bottom: 12px; display: flex; gap: 14px;
+      font-size: 11.5px; color: var(--text-secondary);
+      background: rgba(7, 11, 20, 0.7); border: 1px solid var(--border-subtle);
+      border-radius: 999px; padding: 5px 12px;
+    }
+    .td-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .td-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    .td-cam-pill {
+      position: absolute; right: 14px; top: 12px;
+      font-family: var(--font-mono); font-size: 11px; color: #bae6fd;
+      background: rgba(7, 11, 20, 0.72); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px; padding: 4px 10px;
+    }
+    .td-right { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .td-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex-shrink: 0; }
+    .td-kpi {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .td-kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 3px; }
+    .td-kpi-val { font-family: var(--font-mono); font-size: 21px; font-weight: 700; }
+    .td-kpi-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .td-card {
+      background: rgba(7, 11, 20, 0.55); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 11px 14px 8px; display: flex; flex-direction: column; min-height: 0;
+    }
+    .td-card-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .td-card-title small { font-weight: 500; color: var(--text-muted); font-size: 11px; }
+    .td-curve { flex: 1.05 1 0; }
+    .td-rank { flex: 1.25 1 0; }
+    .td-card svg { width: 100%; flex: 1 1 auto; min-height: 0; display: block; }
+    .td-events { display: none; gap: 6px; flex-wrap: wrap; }
+    .td-events span { font-size: 10.5px; border-radius: 999px; padding: 2px 8px; border: 1px solid; }
+  </style>
+</head>
+<body>
+  <div class="gr-shell">
+    <header class="gr-header">
+      <div class="gr-title-group">
+        <div class="gr-eyebrow">Venue &amp; Machine Performance · 3D UK Flythrough + Synced Sales Graph</div>
+        <h1 class="gr-title" id="title"></h1>
+        <p class="gr-subtitle" id="subtitle"></p>
+      </div>
+      <div class="gr-controls">
+        <span class="gr-pill"><span class="gr-pill-dot"></span><span id="date-range"></span></span>
+        <span class="gr-pill gr-pill-sample" id="sample-pill" style="display:none">Sample Data</span>
+        <button class="gr-btn" id="gr-replay" type="button">↻ Replay</button>
+      </div>
+    </header>
+
+    <main class="gr-stage">
+      <div class="td-grid">
+        <div class="td-map-card">
+          <canvas id="map"></canvas>
+          <div class="td-cam-pill" id="cam-pill">Flythrough</div>
+          <div class="td-legend" id="legend"></div>
+        </div>
+        <div class="td-right">
+          <div class="td-kpis">
+            <div class="td-kpi">
+              <div class="td-kpi-lbl">Gross Sales</div>
+              <div class="td-kpi-val" id="kpi-gross" style="color:#34d399">£0</div>
+              <div class="td-kpi-sub" id="kpi-gross-sub">Incl. VAT</div>
+            </div>
+            <div class="td-kpi">
+              <div class="td-kpi-lbl">Units Sold</div>
+              <div class="td-kpi-val" id="kpi-units" style="color:#38bdf8">0</div>
+              <div class="td-kpi-sub" id="kpi-cities">0 cities</div>
+            </div>
+            <div class="td-kpi">
+              <div class="td-kpi-lbl">Top City</div>
+              <div class="td-kpi-val" id="kpi-top" style="color:#a78bfa">—</div>
+              <div class="td-kpi-sub" id="kpi-top-sub"></div>
+            </div>
+          </div>
+          <div class="td-card td-curve">
+            <div class="td-card-title"><span>Cumulative Gross Sales</span><small id="curve-sub">Synced with flythrough</small></div>
+            <div class="td-events" id="events"></div>
+            <svg id="curve" viewBox="0 0 440 170" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="td-card td-rank">
+            <div class="td-card-title"><span>Top Cities by Units</span><small>Stacked by venue type</small></div>
+            <svg id="rank" viewBox="0 0 440 230" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="gr-footer">
+      <span id="disclaimer"></span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>3D Flythrough</span>
+        <div class="gr-progress-track"><div class="gr-progress-fill" id="gr-progress"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../shared/runtime/graph-runtime.js"></script>
+  <script src="../../shared/runtime/context-overlay.js"></script>
+  <script>
+    (async function () {
+      const [data, geo] = await Promise.all([
+        GrokReport.loadData("./sample-data.json"),
+        fetch("../../shared/geo/uk-countries-lonlat.json").then((r) => r.json())
+      ]);
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("date-range").textContent = data.dateRange;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+      if (data.isSample) document.getElementById("sample-pill").style.display = "inline-flex";
+
+      const SEG = data.segments;
+      const legend = document.getElementById("legend");
+      SEG.forEach((s) => {
+        const sp = document.createElement("span");
+        sp.innerHTML = '<i style="background:' + s.color + ';box-shadow:0 0 8px ' + s.color + '"></i>' + s.name;
+        legend.appendChild(sp);
+      });
+
+      // ---------- Data prep ----------
+      const cities = data.cities.map((c) => {
+        const total = SEG.reduce((s, g) => s + (c[g.key] || 0), 0);
+        return Object.assign({}, c, { total });
+      }).sort((a, b) => b.total - a.total);
+      const totalUnits = cities.reduce((s, c) => s + c.total, 0);
+      const avgOrder = data.avgOrderGbp || 3;
+      const totalGross = Math.round(totalUnits * avgOrder);
+      const maxCity = cities[0].total;
+      document.getElementById("kpi-cities").textContent = cities.length + " cities";
+      document.getElementById("kpi-top").textContent = cities[0].name;
+
+      const tl = data.timeline;
+      const tlTotal = tl.reduce((s, p) => s + p.grossGbp, 0) || 1;
+      let acc = 0;
+      const cum = tl.map((p) => { acc += p.grossGbp; return acc / tlTotal; });
+
+      // ---------- Projection ----------
+      const LAT0 = 54.6, LON0 = -3.2;
+      const KX = Math.cos((LAT0 * Math.PI) / 180);
+      const proj = (lon, lat) => [(lon - LON0) * KX * 100, -(lat - LAT0) * 100];
+
+      const COUNTRY_FILL = {
+        "England": ["#1b2c4a", "#101b31"],
+        "Scotland": ["#1a2f47", "#0f1c2e"],
+        "Wales": ["#1c2b45", "#101a2d"],
+        "Northern Ireland": ["#1a2a42", "#0f192b"]
+      };
+      const lands = [];
+      for (const [name, rings] of Object.entries(geo.countries)) {
+        rings.forEach((ring) => {
+          const pts = ring.map(([lon, lat]) => proj(lon, lat));
+          if (pts.length > 2 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts.pop();
+          lands.push({ name, pts });
+        });
+      }
+      // bounds for fitting
+      const allPts = lands.flatMap((l) => l.pts);
+      const bx0 = Math.min(...allPts.map((p) => p[0])), bx1 = Math.max(...allPts.map((p) => p[0]));
+      const by0 = Math.min(...allPts.map((p) => p[1])), by1 = Math.max(...allPts.map((p) => p[1]));
+      const cxm = (bx0 + bx1) / 2, cym = (by0 + by1) / 2;
+
+      const canvas = document.getElementById("map");
+      const ctx = canvas.getContext("2d");
+      let CW = 0, CH = 0;
+      let lastCW = -1, lastCH = -1;
+      let labelLayout = null; // computed at the final hero frame so labels never jump between frames
+      function sizeCanvas() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        const dpr = 2; // fixed supersampling so screen, GIF and PDF export match on any display
+        CW = r.width; CH = r.height;
+        if (CW !== lastCW || CH !== lastCH) labelLayout = null; // recompute label placement when the canvas size changes (e.g. print layout)
+        canvas.width = Math.round(CW * dpr); canvas.height = Math.round(CH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sizeCanvas();
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const ease = (t) => GrokReport.easeInOutCubic(t);
+      const clamp01 = GrokReport.clamp01;
+
+      // Camera keyframes: overview -> dive in -> settle on hero angle with slow orbit
+      const KEYS = [
+        { t: 0.00, tilt: 14, yaw: -24, zoom: 0.62, tx: 0,  ty: 0 },
+        { t: 0.24, tilt: 30, yaw: -14, zoom: 0.92, tx: 10, ty: -20 },
+        { t: 0.54, tilt: 48, yaw: -3,  zoom: 1.22, tx: 12, ty: 18 },
+        { t: 0.80, tilt: 54, yaw: 8,   zoom: 1.04, tx: 4,  ty: 8 },
+        { t: 1.00, tilt: 56, yaw: 15,  zoom: 1.00, tx: 0,  ty: 6 }
+      ];
+      function camera(t) {
+        let i = 0;
+        while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
+        const a = KEYS[i], b = KEYS[i + 1];
+        const u = ease(clamp01((t - a.t) / (b.t - a.t)));
+        return { tilt: lerp(a.tilt, b.tilt, u), yaw: lerp(a.yaw, b.yaw, u), zoom: lerp(a.zoom, b.zoom, u), tx: lerp(a.tx, b.tx, u), ty: lerp(a.ty, b.ty, u) };
+      }
+
+      function makeProjector(cam) {
+        const tilt = (cam.tilt * Math.PI) / 180, yaw = (cam.yaw * Math.PI) / 180;
+        yawRad = yaw;
+        const ct = Math.cos(tilt), st = Math.sin(tilt), cy = Math.cos(yaw), sy = Math.sin(yaw);
+        // fit: projected vertical extent ~ (north span) * cos(tilt) + thickness
+        const spanY = (by1 - by0), spanX = (bx1 - bx0) + 90;
+        const fit = Math.min((CW * 0.86) / spanX, (CH * 0.84) / (spanY * Math.cos((cam.tilt * Math.PI) / 180) + 150));
+        const s = fit * cam.zoom;
+        const ox = CW * 0.5 + cam.tx, oy = CH * 0.53 + cam.ty;
+        return function (x, y, z) {
+          const X = x - cxm, Y = y - cym;
+          const xr = X * cy - Y * sy;
+          const yr = X * sy + Y * cy;
+          return [ox + xr * s, oy + yr * ct * s - z * st * s, yr];
+        };
+      }
+
+      function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+      function shade(hex, f, a = 1) { const [r, g, b] = hexRgb(hex); return "rgba(" + Math.round(r * f) + "," + Math.round(g * f) + "," + Math.round(b * f) + "," + a + ")"; }
+
+      let yawRad = 0;
+      const THICK = 9;           // land slab thickness (map units)
+      const MAX_TOWER = 230;     // tallest tower height
+      const TOWER_W = 8;
+
+      function drawPoly(P, pts, z, fill, stroke, lw) {
+        ctx.beginPath();
+        pts.forEach((p, i) => { const q = P(p[0], p[1], z); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); });
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+      }
+
+      // Painter order for land: far (large yr) first
+      const landOrder = lands.map((l) => l).sort((a, b) => {
+        const ay = a.pts.reduce((s, p) => s + p[1], 0) / a.pts.length;
+        const by = b.pts.reduce((s, p) => s + p[1], 0) / b.pts.length;
+        return by - ay;
+      });
+
+      function drawLand(P, cam, appear) {
+        // drop shadow under slabs
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 14;
+        landOrder.forEach((l) => drawPoly(P, l.pts, -THICK, "rgba(5,9,18,0.9)"));
+        ctx.restore();
+
+        landOrder.forEach((l) => {
+          const pts = l.pts;
+          // side walls: edges facing the viewer (projected downward on screen)
+          const walls = [];
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length];
+            const a0 = P(a[0], a[1], 0), b0 = P(b[0], b[1], 0);
+            const a1 = P(a[0], a[1], -THICK), b1 = P(b[0], b[1], -THICK);
+            const midTop = (a0[1] + b0[1]) / 2, midBot = (a1[1] + b1[1]) / 2;
+            if (midBot <= midTop) continue; // back-facing wall hidden
+            walls.push({ a0, b0, a1, b1, d: (a0[2] + b0[2]) / 2, dx: b0[0] - a0[0] });
+          }
+          walls.sort((w1, w2) => w2.d - w1.d);
+          walls.forEach((w) => {
+            ctx.beginPath();
+            ctx.moveTo(w.a0[0], w.a0[1]); ctx.lineTo(w.b0[0], w.b0[1]);
+            ctx.lineTo(w.b1[0], w.b1[1]); ctx.lineTo(w.a1[0], w.a1[1]);
+            ctx.closePath();
+            const g = ctx.createLinearGradient(0, Math.min(w.a0[1], w.b0[1]), 0, Math.max(w.a1[1], w.b1[1]));
+            g.addColorStop(0, "#1e3a63"); g.addColorStop(1, "#0a1426");
+            ctx.fillStyle = g; ctx.fill();
+          });
+          const [top] = COUNTRY_FILL[l.name] || COUNTRY_FILL.England;
+          const q0 = P(0, by1, 0), q1 = P(0, by0, 0);
+          const grad = ctx.createLinearGradient(0, q0[1], 0, q1[1]);
+          grad.addColorStop(0, shade(top, 1.15, appear));
+          grad.addColorStop(1, shade(top, 0.85, appear));
+          drawPoly(P, pts, 0, grad, "rgba(125, 211, 252, " + (0.75 * appear).toFixed(3) + ")", 1.3);
+        });
+
+        // subtle graticule glow lines on the top surface (clipped to land via composite)
+        ctx.save();
+        ctx.beginPath();
+        lands.forEach((l) => l.pts.forEach((p, i) => { const q = P(p[0], p[1], 0); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }));
+        ctx.clip();
+        ctx.strokeStyle = "rgba(148,163,184,0.07)"; ctx.lineWidth = 1;
+        for (let lat = 50; lat <= 60; lat += 1) {
+          const a = proj(-9, lat), b = proj(3, lat);
+          const p1 = P(a[0], a[1], 0), p2 = P(b[0], b[1], 0);
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        }
+        for (let lon = -8; lon <= 2; lon += 1) {
+          const a = proj(lon, 49), b = proj(lon, 61.5);
+          const p1 = P(a[0], a[1], 0), p2 = P(b[0], b[1], 0);
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Tower growth schedule: south-to-north sweep as the camera dives in
+      const lats = cities.map((c) => c.lat);
+      const latMin = Math.min(...lats), latMax = Math.max(...lats);
+      cities.forEach((c) => {
+        const f = (c.lat - latMin) / (latMax - latMin || 1);
+        c.growStart = 0.20 + f * 0.42;
+        c.xy = proj(c.lon, c.lat);
+      });
+      function towerProgress(c, t) {
+        return GrokReport.easeOutCubic(clamp01((t - c.growStart) / 0.22));
+      }
+
+      function drawTower(P, c, h, alpha) {
+        if (h <= 0.2) return;
+        const [x, y] = c.xy;
+        const w = TOWER_W * (0.8 + 0.4 * Math.sqrt(c.total / maxCity));
+        const corners = [[x - w, y - w], [x + w, y - w], [x + w, y + w], [x - w, y + w]];
+        // glow pool at base
+        const base = P(x, y, 0);
+        const pool = ctx.createRadialGradient(base[0], base[1], 0, base[0], base[1], w * 4.2);
+        const col = SEG[0].color;
+        pool.addColorStop(0, shade(col, 1, 0.32 * alpha)); pool.addColorStop(1, shade(col, 1, 0));
+        ctx.fillStyle = pool;
+        ctx.beginPath(); ctx.ellipse(base[0], base[1], w * 4.2, w * 2.4, 0, 0, Math.PI * 2); ctx.fill();
+
+        // stacked segments
+        let z0 = 0;
+        const segs = [];
+        SEG.forEach((s) => {
+          const v = c[s.key] || 0;
+          if (v <= 0) return;
+          const hz = (v / c.total) * h;
+          segs.push({ s, z0, z1: z0 + hz });
+          z0 += hz;
+        });
+        segs.forEach(({ s, z0, z1 }) => {
+          // side faces visible to viewer
+          const faces = [];
+          for (let i = 0; i < 4; i++) {
+            const a = corners[i], b = corners[(i + 1) % 4];
+            const a0 = P(a[0], a[1], z0), b0 = P(b[0], b[1], z0);
+            const a1 = P(a[0], a[1], z1), b1 = P(b[0], b[1], z1);
+            // outward normal of this edge (corners run counter-clockwise): (dy, -dx)
+            const nx = b[1] - a[1], ny = -(b[0] - a[0]);
+            // camera looks from the south; its horizontal view direction in map space is (sin yaw, cos yaw)
+            if (nx * Math.sin(yawRad) + ny * Math.cos(yawRad) <= 0) continue;
+            faces.push({ a0, b0, a1, b1, d: (a0[2] + b0[2]) / 2 });
+          }
+          faces.sort((f1, f2) => f2.d - f1.d);
+          faces.forEach((f, k) => {
+            ctx.beginPath();
+            ctx.moveTo(f.a0[0], f.a0[1]); ctx.lineTo(f.b0[0], f.b0[1]);
+            ctx.lineTo(f.b1[0], f.b1[1]); ctx.lineTo(f.a1[0], f.a1[1]);
+            ctx.closePath();
+            const g = ctx.createLinearGradient(0, Math.min(f.a1[1], f.b1[1]), 0, Math.max(f.a0[1], f.b0[1]));
+            const lit = 1.0 - k * 0.22;
+            g.addColorStop(0, shade(s.color, 0.95 * lit, alpha));
+            g.addColorStop(1, shade(s.color, 0.55 * lit, alpha));
+            ctx.fillStyle = g; ctx.fill();
+            ctx.strokeStyle = shade(s.color, 0.5, 0.6 * alpha); ctx.lineWidth = 0.6; ctx.stroke();
+          });
+        });
+        // top cap
+        ctx.save();
+        ctx.shadowColor = shade(segs.length ? segs[segs.length - 1].s.color : col, 1, 0.9);
+        ctx.shadowBlur = 0;
+        const topCol = segs.length ? segs[segs.length - 1].s.color : col;
+        drawPoly(P, corners, h, shade(topCol, 1.25, alpha), "rgba(248,250,252," + (0.7 * alpha).toFixed(3) + ")", 0.8);
+        ctx.restore();
+      }
+
+      const LABEL_COUNT = 9;
+      // Preferred label placement per city: [dx, dy] in label-size units relative to the tower top.
+      const LABEL_PREF = {
+        "London": [1.25, 0.1], "Manchester": [-1.35, -0.2], "Birmingham": [1.3, 0.35],
+        "Glasgow": [-1.3, -0.55], "Edinburgh": [1.3, -0.75], "Leeds": [1.35, -0.15],
+        "Liverpool": [-1.35, 0.55], "Bristol": [-1.3, 0.2], "Newcastle": [1.45, -0.35]
+      };
+      // labelLayout declared above (near lastCW) so sizeCanvas can reset it // computed once at the final hero frame so labels never jump between frames
+
+      function computeLabelLayout(P) {
+        const cand = cities.slice(0, LABEL_COUNT).map((c, i) => {
+          const h = MAX_TOWER * Math.pow(c.total / maxCity, 0.8);
+          const top = P(c.xy[0], c.xy[1], h);
+          ctx.font = "700 13px Inter, -apple-system, Segoe UI, sans-serif";
+          const wName = ctx.measureText(c.name).width;
+          ctx.font = "600 11.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+          const wVal = ctx.measureText(GrokReport.fmtNum(c.total)).width;
+          return { c, i, top, w: Math.max(wName, wVal) + 18, h: 36 };
+        });
+        const placed = [];
+        const hits = (x, y, w, h) =>
+          placed.some((b) => x < b.x + b.w + 5 && x + w + 5 > b.x && y < b.y + b.h + 5 && y + h + 5 > b.y) ||
+          cand.some((o) => Math.abs(o.top[0] - (x + w / 2)) < w / 2 + 7 && o.top[1] > y - 4 && o.top[1] < y + h + 26 && o.c !== undefined && false);
+        cand.forEach((L) => {
+          const pref = LABEL_PREF[L.c.name] || [1.2, -0.4];
+          const opts = [pref, [pref[0], pref[1] - 1.1], [pref[0], pref[1] + 1.1], [-pref[0], pref[1]], [pref[0] * 1.6, pref[1] - 0.5], [-pref[0], pref[1] - 1.1], [0, -1.9], [0, 1.6], [-pref[0], pref[1] + 1.1], [pref[0] * 2.1, pref[1]]];
+          let best = null;
+          for (const [dx, dy] of opts) {
+            let x = L.top[0] + dx * L.w - L.w / 2;
+            let y = L.top[1] + dy * L.h - L.h / 2 - 6;
+            x = Math.max(6, Math.min(CW - L.w - 6, x));
+            y = Math.max(6, Math.min(CH - L.h - 6, y));
+            if (!hits(x, y, L.w, L.h)) { best = [x, y]; break; }
+          }
+          if (!best) best = [Math.max(6, L.top[0] - L.w / 2), Math.max(6, L.top[1] - L.h - 14)];
+          placed.push({ x: best[0], y: best[1], w: L.w, h: L.h, L });
+        });
+        return placed;
+      }
+
+      function drawLabels(P, t) {
+        if (!labelLayout) {
+          const hero = makeProjector(camera(1));
+          labelLayout = computeLabelLayout(hero);
+        }
+        // Map final-frame label positions onto the current camera by offset from each tower top at the hero frame.
+        const hero = makeProjector(camera(1));
+        labelLayout.forEach(({ x, y, w, h, L }) => {
+          const c = L.c;
+          const appear = clamp01((t - c.growStart - 0.14) / 0.08);
+          if (appear <= 0.01) return;
+          const gp = towerProgress(c, t);
+          const hgt = MAX_TOWER * Math.pow(c.total / maxCity, 0.8) * gp;
+          const top = P(c.xy[0], c.xy[1], hgt);
+          const heroTop = hero(c.xy[0], c.xy[1], MAX_TOWER * Math.pow(c.total / maxCity, 0.8));
+          const bx = x + (top[0] - heroTop[0]);
+          const by = y + (top[1] - heroTop[1]);
+          ctx.save();
+          ctx.globalAlpha = appear;
+          // leader from nearest point on label box to tower top
+          const lx = Math.max(bx, Math.min(bx + w, top[0]));
+          const ly = top[1] < by ? by : (top[1] > by + h ? by + h : by + h / 2);
+          ctx.strokeStyle = "rgba(226,232,240,0.55)"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(top[0], top[1] - 2); ctx.stroke();
+          const accent = L.i === 0 ? "#fbbf24" : "#38bdf8";
+          ctx.fillStyle = "rgba(8, 13, 26, 0.9)";
+          ctx.strokeStyle = accent; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(bx, by, w, h, 7); ctx.fill(); ctx.stroke();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f8fafc"; ctx.font = "700 13px Inter, -apple-system, Segoe UI, sans-serif";
+          ctx.fillText(c.name, bx + w / 2, by + 15);
+          ctx.fillStyle = accent; ctx.font = "600 11.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+          ctx.fillText(GrokReport.fmtNum(c.total * gp), bx + w / 2, by + 29.5);
+          ctx.restore();
+        });
+      }
+
+      function renderMap(t) {
+        sizeCanvas();
+        ctx.clearRect(0, 0, CW, CH);
+        // Paint an opaque backdrop into the canvas itself: Chrome's PDF export drops CSS
+        // backgrounds behind a transparent canvas and rasterises it onto white.
+        ctx.fillStyle = "#080d19";
+        ctx.fillRect(0, 0, CW, CH);
+        const bg = ctx.createRadialGradient(CW * 0.5, CH * 0.6, 0, CW * 0.5, CH * 0.6, Math.max(CW, CH) * 0.62);
+        bg.addColorStop(0, "rgba(30, 58, 110, 0.38)");
+        bg.addColorStop(1, "rgba(7, 11, 20, 0)");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, CW, CH);
+        const cam = camera(t);
+        const P = makeProjector(cam);
+        const appear = clamp01(t / 0.12) * 0.4 + 0.6;
+        drawLand(P, cam, appear);
+        // towers far-to-near
+        const order = cities.map((c) => ({ c, d: P(c.xy[0], c.xy[1], 0)[2] })).sort((a, b) => b.d - a.d);
+        order.forEach(({ c }) => {
+          const gp = towerProgress(c, t);
+          const h = MAX_TOWER * Math.pow(c.total / maxCity, 0.8) * gp;
+          drawTower(P, c, h, 1);
+        });
+        drawLabels(P, t);
+        const pill = document.getElementById("cam-pill");
+        pill.textContent = t < 0.26 ? "Overview" : t < 0.8 ? "Diving in · " + Math.round(cam.zoom * 100) + "%" : "Hero angle · orbit " + Math.round(cam.yaw) + "°";
+      }
+
+      // ---------- Synced cumulative sales curve (SVG) ----------
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (parent, tag, attrs = {}, text) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        if (text !== undefined) n.textContent = text;
+        parent.appendChild(n);
+        return n;
+      };
+      const curve = document.getElementById("curve");
+      const cL = 40, cR = 428, cT = 14, cB = 142;
+      const cx = (i) => cL + (i / (tl.length - 1)) * (cR - cL);
+      const cyv = (f) => cB - f * (cB - cT);
+      [0, 0.5, 1].forEach((f) => {
+        mk(curve, "line", { x1: cL, y1: cyv(f), x2: cR, y2: cyv(f), stroke: "rgba(148,163,184,0.12)", "stroke-dasharray": "3 3" });
+        mk(curve, "text", { x: cL - 6, y: cyv(f) + 4, "text-anchor": "end", fill: "#64748b", "font-size": "10", "font-family": "var(--font-mono)" }, "£" + Math.round((f * tlTotal) / 1000) + "k");
+      });
+      [0, Math.floor((tl.length - 1) / 2), tl.length - 1].forEach((i) => {
+        mk(curve, "text", { x: cx(i), y: cB + 18, "text-anchor": i === 0 ? "start" : i === tl.length - 1 ? "end" : "middle", fill: "#64748b", "font-size": "10.5", "font-family": "var(--font-mono)" }, tl[i].label);
+      });
+      const cdefs = mk(curve, "defs");
+      const cg = mk(cdefs, "linearGradient", { id: "td-cg", x1: "0", y1: "0", x2: "0", y2: "1" });
+      mk(cg, "stop", { offset: "0%", "stop-color": "#34d399", "stop-opacity": "0.45" });
+      mk(cg, "stop", { offset: "100%", "stop-color": "#34d399", "stop-opacity": "0.02" });
+      const cclip = mk(cdefs, "clipPath", { id: "td-cclip" });
+      const cclipRect = mk(cclip, "rect", { x: cL, y: 0, width: 0, height: 170 });
+      const ptsC = [[cL, cyv(0)]].concat(cum.map((f, i) => [cx(i), cyv(f)]));
+      const lineD = ptsC.map((p, i) => (i ? "L " : "M ") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      const grp = mk(curve, "g", { "clip-path": "url(#td-cclip)" });
+      mk(grp, "path", { d: lineD + " L " + cR + " " + cB + " L " + cL + " " + cB + " Z", fill: "url(#td-cg)" });
+      mk(grp, "path", { d: lineD, fill: "none", stroke: "#34d399", "stroke-width": "2.4" });
+      const cDot = mk(curve, "circle", { r: 4.5, fill: "#f8fafc", stroke: "#34d399", "stroke-width": "2.4" });
+      const cTag = mk(curve, "g");
+      const cTagRect = mk(cTag, "rect", { width: 70, height: 20, rx: 6, fill: "#0f172a", stroke: "#34d399", "stroke-width": "1" });
+      const cTagText = mk(cTag, "text", { "text-anchor": "middle", fill: "#34d399", "font-size": "11", "font-weight": "700", "font-family": "var(--font-mono)" });
+
+      // Optional context hook: show verified context events as chips above the curve.
+      if (data.contextOverlay && Array.isArray(data.contextOverlay.events) && data.contextOverlay.events.length) {
+        const wrap = document.getElementById("events");
+        wrap.style.display = "flex";
+        const colors = (window.GrokContextOverlay && GrokContextOverlay.CATEGORY_COLORS) || {};
+        data.contextOverlay.events.slice(0, 4).forEach((ev) => {
+          const col = ev.color || colors[ev.category] || "#94a3b8";
+          const sp = document.createElement("span");
+          sp.style.color = col; sp.style.borderColor = col;
+          sp.textContent = (ev.date ? ev.date.slice(5) + " · " : "") + ev.label + (ev.liftLabel ? " " + ev.liftLabel : "");
+          if (ev.sourceUrl) sp.title = ev.sourceUrl;
+          wrap.appendChild(sp);
+        });
+      }
+
+      // ---------- Top cities ranking ----------
+      const rank = document.getElementById("rank");
+      const TOPN = 7;
+      const rL = 92, rR = 372;
+      const rowH = 230 / TOPN;
+      const rankMax = cities[0].total * 1.02;
+      const rows = cities.slice(0, TOPN).map((c, i) => {
+        const y = i * rowH + 6;
+        const bh = Math.min(20, rowH - 9);
+        mk(rank, "text", { x: rL - 10, y: y + bh / 2 + 4, "text-anchor": "end", fill: i === 0 ? "#fbbf24" : "#e2e8f0", "font-size": "12", "font-weight": "600" }, c.name);
+        mk(rank, "rect", { x: rL, y, width: rR - rL, height: bh, rx: 4, fill: "rgba(148,163,184,0.08)" });
+        const rects = SEG.map((s) => ({ s, r: mk(rank, "rect", { x: rL, y, width: 0, height: bh, fill: s.color, opacity: "0.92" }) }));
+        const val = mk(rank, "text", { x: rL + 6, y: y + bh / 2 + 4, fill: "#f8fafc", "font-size": "11", "font-weight": "700", "font-family": "var(--font-mono)" }, "0");
+        return { c, rects, val, y, bh };
+      });
+
+      const kGross = document.getElementById("kpi-gross");
+      const kUnits = document.getElementById("kpi-units");
+      const kTopSub = document.getElementById("kpi-top-sub");
+
+      GrokReport.initGraph({
+        durationMs: 6500,
+        render(t) {
+          window.__GR_LAST_T__ = t;
+          renderMap(t);
+
+          // progress along the sales period follows the flythrough
+          const p = ease(clamp01((t - 0.08) / 0.86));
+          const fi = p * (tl.length - 1);
+          const i0 = Math.floor(fi), i1 = Math.min(tl.length - 1, i0 + 1);
+          const cumNow = cum[i0] + (cum[i1] - cum[i0]) * (fi - i0);
+          const xNow = cL + (fi / (tl.length - 1)) * (cR - cL - cL) * (tl.length - 1) / (tl.length - 1);
+          cclipRect.setAttribute("width", Math.max(0, xNow - cL + 1).toFixed(1));
+          cDot.setAttribute("cx", xNow.toFixed(1));
+          cDot.setAttribute("cy", cyv(cumNow).toFixed(1));
+          const tagX = Math.max(cL, Math.min(cR - 70, xNow - 35));
+          const tagY = Math.max(0, cyv(cumNow) - 28);
+          cTagRect.setAttribute("x", tagX.toFixed(1)); cTagRect.setAttribute("y", tagY.toFixed(1));
+          cTagText.setAttribute("x", (tagX + 35).toFixed(1)); cTagText.setAttribute("y", (tagY + 14).toFixed(1));
+          cTagText.textContent = GrokReport.fmtGBP(tlTotal * cumNow);
+          cDot.setAttribute("opacity", p <= 0 ? "0" : "1");
+          cTag.setAttribute("opacity", p <= 0 ? "0" : "1");
+
+          // KPIs + ranking follow tower growth
+          let shownUnits = 0;
+          cities.forEach((c) => { shownUnits += c.total * towerProgress(c, t); });
+          const frac = totalUnits ? shownUnits / totalUnits : 0;
+          kGross.textContent = GrokReport.fmtGBP(totalGross * frac);
+          kUnits.textContent = GrokReport.fmtNum(shownUnits);
+          kTopSub.textContent = Math.round((cities[0].total / totalUnits) * 100) + "% of units";
+
+          rows.forEach(({ c, rects, val }) => {
+            const gp = towerProgress(c, t);
+            let x = rL;
+            rects.forEach(({ s, r }) => {
+              const w = ((c[s.key] || 0) / rankMax) * (rR - rL) * gp;
+              r.setAttribute("x", x.toFixed(1));
+              r.setAttribute("width", Math.max(0, w).toFixed(1));
+              x += w;
+            });
+            val.setAttribute("x", (x + 6).toFixed(1));
+            val.textContent = GrokReport.fmtNum(c.total * gp);
+          });
+        }
+      });
+
+      window.addEventListener("resize", () => renderMap(window.__GR_LAST_T__ ?? 1));
+    })();
+  </script>
+</body>
+</html>

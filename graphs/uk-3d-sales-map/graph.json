@@ -1,0 +1,20 @@
+{
+  "id": "uk-3d-sales-map",
+  "name": "UK 3D Sales Flythrough",
+  "category": "Venue & Machine Performance",
+  "question": "Where across the UK are sales concentrated, and how did cumulative sales build over the period?",
+  "status": "ready",
+  "dataReadiness": "now",
+  "visualStyle": "3D UK Flythrough + Extruded Sales Towers + Synced Sales Curve",
+  "preferredPreview": "gif",
+  "previewPng": "graphs/uk-3d-sales-map/preview.png",
+  "previewGif": "graphs/uk-3d-sales-map/preview.gif",
+  "entryHtml": "graphs/uk-3d-sales-map/render.html",
+  "querySql": "graphs/uk-3d-sales-map/query.sql",
+  "sampleData": "graphs/uk-3d-sales-map/sample-data.json",
+  "requiredTables": ["orders", "orderentries", "vendingMachines", "venues", "addresses"],
+  "disclaimers": [
+    "Towers are placed at city centroids (rounded coordinates), not individual machine locations.",
+    "Coastline simplified from ONS Countries (December 2023) Boundaries UK, Open Government Licence v3.0."
+  ]
+}
