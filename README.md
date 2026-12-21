@@ -2,6 +2,8 @@
 
 Boardroom-grade, animated, PDF-exportable report graphs and Grok Bot skills designed for **AskBrightBlue** (and adaptable to any SQL/analytics connector).
 
+**Watch the Showcase:** [Watch the Bailey & Blue Grok Report Studio Showcase](https://youtu.be/PFDjCDYEGkY) — 2:53 walkthrough of all 7 live animated graphs and customizing any graph with your own data.
+
 ## What This Repo Gives You
 - **Selectable Graph Catalog (`catalog.json`):** AskBrightBlue (or any Grok Bot) reads `catalog.json` to answer *"What visualizations can you build?"* with status badges and inline example previews (`.gif` for animated charts, `.png` for static views).
 - **6 Ready-to-Run Starter Graphs (`graphs/`):** Self-contained, dark boardroom HTML/SVG animated visualizations with deterministic frame capture (`?t=0..1`), Replay controls, always-visible date ranges, and print-ready PDF stylesheets.

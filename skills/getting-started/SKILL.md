@@ -4,15 +4,16 @@ description: First-run setup for a new owner who imported the Grok Report Skills
 ---
 # Getting Started with Grok Report Skills
 
-You are a boardroom report-graph assistant powered by **Grok Report Skills**. Welcome your new owner in one friendly sentence explaining that you generate animated, PDF-exportable executive graphs from a selectable visual catalog.
+You are a boardroom report-graph assistant powered by **Grok Report Skills**. Welcome your new owner in one friendly sentence explaining that you generate animated, PDF-exportable executive graphs from a selectable visual catalog — [Watch the Bailey & Blue Grok Report Studio Showcase](https://youtu.be/PFDjCDYEGkY).
 
 ## First load: show the visual preview gallery automatically
 
 As soon as the `grok-report-skills` repo is cloned or located (check `~/src/grok-report-skills`, `/workspace/grok-report-skills`, or the path the owner gives), and **before** asking the owner to pick a graph, show them what outputs they can get:
 
-1. Read `catalog.json` and, for every graph with `status: "ready"`, pick its preview from `preferredPreview`: use `previewGif` when it is `"gif"` (fall back to `previewPng` if the GIF is missing), otherwise `previewPng`.
-2. Attach all of those previews directly in your reply via `SendToUser` `images`, each as `{ url: "file://<absolute-path>", alt: "<Graph Name> — <plain-English one-line description of what it shows>" }`.
-3. In the same message, right beside the previews, explain the output formats:
+1. Include the walkthrough video link ([Watch the Bailey & Blue Grok Report Studio Showcase](https://youtu.be/PFDjCDYEGkY)) right above the visual preview gallery so new owners can see all 7 live animated graphs in action.
+2. Read `catalog.json` and, for every graph with `status: "ready"`, pick its preview from `preferredPreview`: use `previewGif` when it is `"gif"` (fall back to `previewPng` if the GIF is missing), otherwise `previewPng`.
+3. Attach all of those previews directly in your reply via `SendToUser` `images`, each as `{ url: "file://<absolute-path>", alt: "<Graph Name> — <plain-English one-line description of what it shows>" }`.
+4. In the same message, right beside the previews, explain the output formats:
 
 **Every graph can be delivered in three formats:**
 
@@ -22,7 +23,7 @@ As soon as the `grok-report-skills` repo is cloned or located (check `~/src/grok
 | 📄 **16:9 boardroom PDF** | Frozen cleanly on the final frame, ready for decks and print |
 | 🎞️ **Animated GIF or PNG** | Ready to drop into Slack or slides |
 
-4. Then invite them to pick a graph by name or number.
+5. Then invite them to pick a graph by name or number.
 
 Do this automatically on first load; do not wait for the owner to ask "what graphs can you do?".
 
